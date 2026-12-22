@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Employee Self Service Portal (Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f3f5;--card:#ffffff;--ink:#17171c;--mute:#6f6f78;--line:#e7e7ec;--brand:#4a3d8f;--on:#fff;--ok:#1b7a49;--okb:#e3f3ea;--warn:#a85f00;--warnb:#fdf0dc;--bad:#b3261e;--badb:#fbe5e3;--info:#2a5d9f;--infob:#e5eefa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a14;--card:#171326;--ink:#eef0f7;--mute:#a3a0b8;--line:#2c2842;--brand:#9a8ce8;--ok:#5fcf93;--okb:#16301f;--warn:#f0b35a;--warnb:#3a2a10;--bad:#ff8a82;--badb:#3b1715;--info:#8db8f0;--infob:#162536}}
+:root[data-theme="dark"]{--bg:#0c0a14;--card:#171326;--ink:#eef0f7;--mute:#a3a0b8;--line:#2c2842;--brand:#9a8ce8;--ok:#5fcf93;--okb:#16301f;--warn:#f0b35a;--warnb:#3a2a10;--bad:#ff8a82;--badb:#3b1715;--info:#8db8f0;--infob:#162536}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 340px at 50% -120px,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%) no-repeat,var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,Arial,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:14px 16px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#241d52,#4a3d8f 60%,#7a6bc4);box-shadow:0 12px 28px -14px rgba(74,61,143,.55)}
+.logo{display:flex;align-items:center}.logo img{height:22px;width:auto;display:block}.sheet .logo{background:#4a3d8f;border-radius:8px;padding:7px 12px}
+.hello{flex:1;line-height:1.3;color:#fff}.hello b{display:block;font-size:17px}.hello small{color:rgba(255,255,255,.82)}
+.badge{font-size:12px;background:rgba(255,255,255,.2);color:#fff;padding:4px 12px;border-radius:99px}
+h2{font-size:17px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}h2::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--brand)}
+.hero{padding:22px 4px 8px;text-align:center}
+.clock{font-size:42px;font-weight:700;font-variant-numeric:tabular-nums}
+.date{color:var(--mute);margin-bottom:16px}
+.punch{width:150px;height:150px;border-radius:50%;border:0;background:var(--brand);color:var(--on);font:700 18px inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 0 8px color-mix(in srgb,var(--brand) 16%,transparent)}
+.punch.out{background:var(--ink);color:var(--bg);box-shadow:0 0 0 8px color-mix(in srgb,var(--ink) 12%,transparent)}
+.punch.done{background:var(--okb);color:var(--ok);box-shadow:none;cursor:default}
+.punchinfo{margin-top:16px;color:var(--mute);font-size:14px}
+.row{display:flex;gap:12px}
+.stat{flex:1;padding:14px 0;border-top:2px solid color-mix(in srgb,var(--brand) 35%,var(--line))}
+.stat b{font-size:26px}.stat span{color:var(--mute);font-size:13px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;border:0;background:var(--brand);color:var(--on);font:700 15px inherit;font-family:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.list{background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(36,29,82,.06)}
+.item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .t{flex:1;line-height:1.35}.item .t small{display:block;color:var(--mute)}
+.chip{font-size:12px;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.c-ok{background:var(--okb);color:var(--ok)}.c-warn{background:var(--warnb);color:var(--warn)}.c-bad{background:var(--badb);color:var(--bad)}.c-info{background:var(--infob);color:var(--info)}
+label{display:block;margin:12px 0 4px;color:var(--mute);font-size:13px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 16px;margin-bottom:6px}
+.form .btn{margin-top:16px}
+nav{position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:130px;background:none;border:0;color:var(--mute);font:500 12px inherit;font-family:inherit;padding:6px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{color:var(--brand);font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:flex-end;justify-content:center}
+#modal.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:85%;overflow:auto}
+.letter{white-space:pre-line;line-height:1.8;border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.empty{padding:22px;text-align:center;color:var(--mute)}
+.seg{display:flex;background:var(--line);border-radius:10px;padding:3px;margin:14px 0 4px}.seg button{flex:1;border:0;background:none;color:var(--mute);font:500 14px inherit;font-family:inherit;padding:8px;border-radius:8px;cursor:pointer}.seg button.on{background:var(--card);color:var(--ink);font-weight:700}.note{color:var(--mute);font-size:13px}
+.act{display:flex;gap:6px}.act button{border:0;cursor:pointer;font:inherit;font-size:13px;padding:6px 12px;border-radius:99px}
+html{-webkit-text-size-adjust:100%}
+body{font-size:clamp(15px,.3vw + 13.8px,17px)}
+@media (max-width:380px){.wrap{padding:12px 12px 104px}.clock{font-size:36px}.punch{width:128px;height:128px;font-size:16px}.stat b{font-size:22px}nav button{font-size:11px}}
+@media (min-width:700px){.wrap{max-width:760px;padding:24px 24px 120px}.clock{font-size:52px}.stat b{font-size:30px}h2{font-size:19px}#modal{align-items:center}.sheet{border-radius:18px}}
+@media (min-width:960px){nav{inset:0 auto 0 0;width:230px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 12px 20px}nav button{flex:none;max-width:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:11px 14px;border-radius:10px}nav button.on{background:color-mix(in srgb,var(--brand) 10%,transparent)}.wrap{margin:0 0 0 230px;max-width:none;padding:28px clamp(24px,4vw,64px) 48px}.wrap>*{max-width:880px;margin-left:auto;margin-right:auto}#toast{bottom:28px;left:calc(50% + 115px)}}
+@media (hover:hover){.btn:hover{filter:brightness(1.07)}.btn.ghost:hover{background:var(--line)}nav button:hover{color:var(--ink)}.item:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}}
+@media (max-height:480px) and (orientation:landscape) and (max-width:959px){.wrap{padding-bottom:70px}nav button{flex-direction:row;gap:6px;padding:4px 0}nav svg{width:20px;height:20px}.hero{padding-top:8px}.punch{width:110px;height:110px}.clock{font-size:34px}}
+.feat{border-radius:16px;padding:20px;color:#fff;background:linear-gradient(135deg,#241d52,#4a3d8f 60%,#7a6bc4);display:flex;flex-direction:column;gap:4px;margin-bottom:6px}.feat small{opacity:.85;text-transform:uppercase;letter-spacing:.08em}.feat b{font-size:22px}.feat span{opacity:.92;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tool{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--ink);font:inherit;cursor:pointer}.tool i{flex:none;width:36px;height:36px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.tool span{line-height:1.25;font-size:14px}.tool small{display:block;color:var(--mute);font-size:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (min-width:700px){.tools{grid-template-columns:repeat(3,1fr)}}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#241d52,#4a3d8f);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .lk{display:flex;flex-direction:column;align-items:center;width:min(270px,64vw)}
+#splash img{display:block;width:76px;height:76px}
+#s2{animation:wd .9s cubic-bezier(.2,.8,.2,1) both}
+#s1{animation:sw .8s .7s cubic-bezier(.2,.8,.2,1) both}
+#s3{animation:cx 1s 1.5s steps(14,end) both}
+@keyframes wd{from{opacity:0;transform:scale(2.6)}to{opacity:1;transform:none}}
+@keyframes sw{from{opacity:0;transform:translateY(-26px) rotate(-10deg)}to{opacity:1;transform:none}}
+@keyframes cx{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#splash img{animation:none}#splash{transition:none}}
+/* Clean app style: grey canvas, white rounded cards, pill bars, floating nav */
+body{background:var(--bg);font-family:"Plus Jakarta Sans","IBM Plex Sans",system-ui,Arial,sans-serif}
+.wrap{padding-bottom:130px}
+header{background:none;box-shadow:none;color:var(--ink);padding:0;margin:0 0 14px;gap:10px;justify-content:flex-start}
+.hi,.tt,.rb{background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px -12px rgba(0,0,0,.28)}
+.hi{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 18px 8px 10px;border-radius:99px;min-width:0}
+.hi small{display:block;color:var(--mute);font-size:13px;line-height:1.2}.hi b{display:block;font-size:17px;line-height:1.25}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--brand);display:grid;place-items:center;color:#fff}.av img{width:22px;height:auto;display:block}
+.tt{flex:1;text-align:center;padding:17px;border-radius:99px;color:var(--brand);font-weight:700;font-size:20px}
+.rb{flex:none;width:60px;height:60px;border-radius:50%;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:inline-block;margin:0 0 14px;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:700;background:var(--card);color:var(--brand);border:1px solid var(--line);letter-spacing:0}
+h2{font-size:20px;font-weight:800;margin:26px 4px 12px;display:block}h2::before{display:none}
+.card{background:var(--card);border-radius:30px;padding:22px 20px;margin:0 0 16px;box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
+.card h3{font-size:19px;font-weight:800;margin:0 0 14px}
+.today{display:flex;flex-direction:column;gap:18px}.today .clock{font-size:30px;font-weight:800;margin:0}.today .date{margin:2px 0 0;color:var(--mute)}.punchinfo{margin:6px 0 0}
+.gpill{display:flex;align-items:center;justify-content:space-between;width:100%;height:64px;border:0;border-radius:99px;padding:0 8px 0 28px;color:#fff;font:700 17px inherit;font-family:inherit;background:linear-gradient(90deg,#3a2f7a,#1a1440);cursor:pointer}
+.gpill i{font-style:normal;width:48px;height:48px;border-radius:50%;background:#1b1118;display:grid;place-items:center;font-size:22px}
+.gpill.dark{background:linear-gradient(90deg,#2d2533,#12090f)}
+.gpill.done{background:var(--okb);color:var(--ok);justify-content:center;padding:0;cursor:default}
+.scroller{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+.tile{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:600 13px inherit;font-family:inherit;text-align:center;cursor:pointer;padding:0;line-height:1.25}
+.ti{width:100%;height:72px;border-radius:22px;display:grid;place-items:center}.ti svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.c1{background:color-mix(in srgb,var(--brand) 12%,var(--card));color:var(--brand)}
+.c2{background:color-mix(in srgb,var(--info) 14%,var(--card));color:var(--info)}
+.c3{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}
+.c4{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}.grid .tile{width:auto}
+.status{border-radius:30px;padding:22px 20px;margin:0 0 16px;background:color-mix(in srgb,var(--brand) 11%,var(--card))}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:22px}.sh b{flex:1;font-size:19px;font-weight:800}
+.dot{width:12px;height:12px;border-radius:50%;background:#12b34a}
+.circ{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand);font-size:24px;cursor:pointer;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two small{display:block;color:var(--mute)}
+.n{display:block;font-size:22px;font-weight:800;color:var(--ink)}.n.r{color:var(--brand)}
+.bar.dk i{background:var(--ink)}
+.upd{color:var(--mute);margin:16px 0}
+.bill{display:flex;align-items:center;gap:12px;width:100%;height:62px;border:0;border-radius:99px;padding:0 8px 0 26px;color:#fff;background:linear-gradient(90deg,#3a2f7a,#120e2a);font:700 17px inherit;font-family:inherit;cursor:pointer}
+.bill b{font-size:24px}.bill small{font-size:13px}.bill span{flex:1;text-align:right}.bill i{width:46px;height:46px;border-radius:50%;background:#171018;display:grid;place-items:center;font-style:normal;font-size:22px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px}
+.ban{flex:none;width:86%;scroll-snap-align:center;border-radius:26px;padding:22px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background:linear-gradient(135deg,#a30007,#4a3d8f)}
+.ban.b1{background:linear-gradient(135deg,#1a1440,#3a2f7a)}.ban.b2{background:linear-gradient(135deg,#4a3d8f,#7a6bc4)}
+.ban small{opacity:.85;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.ban b{font-size:22px;line-height:1.2}.ban span{opacity:.85;font-size:13px}.ban.tall{width:auto;margin-bottom:16px}
+.dots{display:flex;justify-content:center;gap:8px;margin:12px 0}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{width:34px;border-radius:9px;background:var(--brand)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.ch h3{margin:0}
+.lnk{background:none;border:0;color:var(--brand);font:700 15px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+.prof{display:flex;align-items:center;gap:16px}.av.big{width:76px;height:76px;font-size:26px;font-weight:800}.prof b{display:block;font-size:20px}.prof small{color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.big3{border:0;border-radius:24px;padding:16px 12px;min-height:116px;text-align:left;font:800 15px inherit;font-family:inherit;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.big3 svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.big3 b{color:var(--ink)}
+.row2{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 16px;margin:0 0 12px;color:var(--ink);font:600 16px inherit;font-family:inherit;cursor:pointer;text-align:left}
+.row2 .ti{width:44px;height:44px;border-radius:14px;flex:none}.row2 .ti svg{width:24px;height:24px}.row2>span:nth-child(2){flex:1}.row2 i{font-style:normal;color:var(--mute);font-size:22px}
+.back{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;color:var(--brand);font:700 14px inherit;font-family:inherit;cursor:pointer;margin:0 0 6px}
+.list,.form{border-radius:28px;box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
+.item{padding:15px 20px}
+.tool{border-radius:22px}.sheet{border-radius:28px 28px 0 0}
+.feat{border-radius:30px;padding:26px;min-height:200px;justify-content:flex-end;background:linear-gradient(180deg,#8a0003,#2b0000)}
+.feat b{font-size:24px}
+.btn{border-radius:99px;letter-spacing:0;text-transform:none;font-size:16px;padding:16px;background:linear-gradient(90deg,#3a2f7a,#241d52)}
+.btn.ghost{background:transparent;border:1.5px solid var(--brand);color:var(--brand)}
+label{text-transform:none;letter-spacing:0;font-size:13px}
+.seg,.seg button{border-radius:99px}
+input,select,textarea{border-radius:16px}
+.stat{border:0;border-radius:22px;padding:16px;background:var(--card)}.stat b{font-size:26px;font-weight:800}
+.lead .t{flex:0 1 auto}.ld{flex:1;border-bottom:2px dotted var(--line);margin:0 12px;align-self:center;height:0}
+@media (max-width:959px){nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:40px;border:1px solid var(--line);box-shadow:0 16px 40px -14px rgba(36,29,82,.35)}nav button{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;padding:8px 0;border-radius:28px}nav button.on{background:color-mix(in srgb,var(--brand) 9%,transparent);color:var(--brand);font-weight:700}}
+@media (min-width:960px){nav button{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}.tile{width:auto}.scroller .tile{width:110px}}
+.demo{display:block;width:100%;margin:0 0 10px;padding:7px 10px;border:0;border-radius:99px;background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn);font:700 11px inherit;font-family:inherit;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.demo-foot{text-align:center;margin:28px 8px 0;line-height:1.5}
+#splash .dm{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0;text-align:center;color:rgba(255,255,255,.88);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.pn{margin-top:16px;text-align:center;color:#fff;font:700 21px/1.35 "Plus Jakarta Sans",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+<!-- Home-screen app (PWA). Relative paths keep the manifest and the service
+     worker inside this folder, so the portfolio's worker at the site root is
+     untouched. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a3d8f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0605" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="application-name" content="Self Service">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Self Service">
+</head>
+<body>
+<div id="splash"><div class="lk"><img id="s1" alt=""><div class="pn">Employee Self Service</div></div><p class="dm">Demo version — for testing only</p></div>
+<div class="wrap">
+  <button class="demo" onclick="demoInfo()">Demo version — for testing only</button>
+  <header>
+    <div class="hi"><span class="av"><img id="lg" alt=""></span><div><small id="hs"></small><b id="hi"></b></div></div>
+    <div class="tt" id="tt"></div>
+    <button class="rb" onclick="toast('No new notifications')" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 004 0"/></svg></button>
+  </header>
+  <button class="badge" id="role" onclick="swap()"></button>
+  <main id="view"></main>
+</div>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<div id="modal"></div>
+
+<script>
+const LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiM0YTNkOGYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjI0LjUiIHI9IjguNiIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik0xNi4yIDUxLjVjMC04LjcgNy4xLTE1LjggMTUuOC0xNS44czE1LjggNy4xIDE1LjggMTUuOHoiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=';
+const PARTS=[LOGO];
+const DEMO_TXT='This prototype is not connected to any live server, database, company system, or external service. All features, requests, and calculations are for demonstration only.';
+const DEMO_FOOT='<p class="note demo-foot"><b>DEMO VERSION — FOR TESTING ONLY</b><br>'+DEMO_TXT+'</p>';
+const L='en-GB',KEY='ess-demo-v1';
+document.getElementById('lg').src=PARTS[0];
+(function(){const sp=document.getElementById('splash');if(!sp)return;try{if(sessionStorage.getItem('ess-sp')){sp.remove();return}sessionStorage.setItem('ess-sp','1')}catch(e){}document.getElementById('s1').src=LOGO;const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.addEventListener('click',hide);setTimeout(hide,3700)})();
+const emp={name:'Ahmed Mohamed Ali',id:'10458',job:'Customer Service Agent',join:'2023-03-01'};
+const TOTAL={annual:21,casual:6};
+const TYPES={annual:'Annual leave',casual:'Casual leave',sick:'Sick leave'};
+const LETTERS=['Salary certificate','Experience certificate','Letter to bank','Letter to embassy'];
+const WHOM='To whom it may concern';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=new Date(),TODAY=ymd(now),Y=now.getFullYear(),M=now.getMonth();
+let S={role:'emp',tab:'home',inT:null,outT:null,tickets:[],
+leaves:[{type:'annual',from:Y+'-'+pad(M+1)+'-04',to:Y+'-'+pad(M+1)+'-05',days:2,status:'approved'},{type:'annual',from:(Y-1)+'-12-20',to:(Y-1)+'-12-25',days:4,status:'approved'},{type:'casual',from:(Y-1)+'-11-10',to:(Y-1)+'-11-11',days:2,status:'approved'}],
+letters:[{type:'Experience certificate',to:WHOM,date:TODAY,status:'ready'}]};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.leaves=r.leaves||S.leaves;S.letters=r.letters||S.letters;S.tickets=r.tickets||S.tickets;if(r.day===TODAY){S.inT=r.inT;S.outT=r.outT}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({leaves:S.leaves,letters:S.letters,tickets:S.tickets,inT:S.inT,outT:S.outT,day:TODAY}))}catch(e){}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)}
+// times are stored as 24h "HH:MM" and always displayed in 12h
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+function fmt(t){if(!t)return '--:--';const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+pad(m)+' '+(h<12?'AM':'PM')}
+function used(type){return S.leaves.filter(l=>l.type===type&&l.status==='approved').reduce((a,l)=>a+l.days,0)}
+function pend(type){return S.leaves.filter(l=>l.type===type&&l.status==='pending').reduce((a,l)=>a+l.days,0)}
+function countDays(a,b){let n=0;for(let d=new Date(a+'T00:00');d<=new Date(b+'T00:00');d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==5&&w!==6)n++}return n}
+function onLeave(date){return S.leaves.some(l=>l.status==='approved'&&date>=l.from&&date<=l.to)}
+function month(){const rows=[];for(let d=now.getDate();d>=1;d--){const dt=new Date(Y,M,d),w=dt.getDay();if(w===5||w===6)continue;const k=ymd(dt);let r={k,dt};
+if(k===TODAY){r.s=S.inT?'present':'none';r.i=S.inT;r.o=S.outT;if(S.inT&&S.inT>'09:10')r.s='late'}
+else if(onLeave(k))r.s='leave';
+else{r.s='present';r.i='08:'+(40+d%15);r.o='17:0'+(d%6)}
+rows.push(r)}return rows}
+const SC={present:['Present','c-ok'],late:['Late','c-warn'],absent:['Absent','c-bad'],leave:['On leave','c-info'],none:['Not checked in','c-warn']};
+const chip=s=>`<span class="chip ${SC[s][1]}">${SC[s][0]}</span>`;
+const ST={approved:['Approved','c-ok'],pending:['Pending review','c-warn'],rejected:['Rejected','c-bad'],ready:['Ready','c-ok'],processing:['Preparing','c-warn'],open:['Open','c-warn'],progress:['In progress','c-info'],resolved:['Resolved','c-ok']};
+const stChip=s=>`<span class="chip ${ST[s][1]}">${ST[s][0]}</span>`;
+const fd=k=>new Date(k+'T00:00').toLocaleDateString(L,{day:'numeric',month:'short'});
+
+function bal(type,label){const t=TOTAL[type],u=used(type),p=pend(type),r=t-u;return `<div class="stat"><span>${label}</span><br><b>${r}</b> <span>of ${t} days${p?` · ${p} pending`:''}</span><div class="bar"><i style="width:${Math.max(0,r/t*100)}%"></i></div></div>`}
+
+function home(){const c=calc(),left=TOTAL.annual-used('annual'),pa=pend('annual');
+const pill=!S.inT?'<button class="gpill" onclick="punch()"><span>Check in</span><i>\u2193</i></button>':!S.outT?'<button class="gpill dark" onclick="punch()"><span>Check out</span><i>\u2191</i></button>':'<div class="gpill done"><span>Done for today \u2713</span></div>';
+const info=S.inT?'Checked in '+fmt(S.inT)+(S.outT?' \u00b7 out '+fmt(S.outT):''):'Shift 9:00 AM \u2013 5:00 PM';
+const posts=POSTS.slice().sort(byMode('latest')).slice(0,4);
+return `<section class="card today"><div><div class="clock" id="clk"></div><div class="date">${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</div><div class="punchinfo">${info}</div></div>${pill}</section>
+<section class="card"><div class="scroller">${tile("go('att')",'att','Attendance','c1')}${tile("go('leave')",'leave','Leave','c2')}${tile("go('letters')",'letters','HR letters','c3')}${tile("go('it')",'tk','IT help','c4')}${tile("go('pay')",'pay','Pay','c1')}${tile("go('hub')",'hub','Hub','c2')}</div></section>
+<section class="status"><div class="sh"><span class="dot"></span><b>My month</b><button class="circ" onclick="go('pay')">\u203a</button></div><div class="two"><div><b class="n">${left} days left</b><small>of ${TOTAL.annual} annual leave${pa?' \u00b7 '+pa+' pending':''}</small><div class="bar dk"><i style="width:${left/TOTAL.annual*100}%"></i></div></div><div><b class="n r">${c.t.toFixed(0)}% KPI</b><small>of 100</small><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="upd">\u21bb Updated just now</div><button class="bill" onclick="go('pay')"><b>${n0(c.com)} <small>${CUR}</small></b><span>Commission</span><i>\u203a</i></button></section>
+<h2>What\u2019s new</h2><div class="car" onscroll="dots(this)">${posts.map((p,i)=>`<div class="ban b${i%3}"><small>${p.c[0]}</small><b>${p.t}</b><span>${fd(plus(p.d))}</span></div>`).join('')}</div><div class="dots">${posts.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+<section class="card"><div class="ch"><h3>Quick tools</h3><button class="lnk" onclick="go('svc')">Explore All</button></div><div class="grid">${TOOLS.map((t,i)=>tile(`openTool(${i})`,t.go?'letters':t.it?'tk':'hub',t.n,['c1','c2','c3','c4'][i%4])).join('')}</div></section>`}
+function attendance(){const rows=month();return `<h2>Attendance · ${now.toLocaleDateString(L,{month:'long',year:'numeric'})}</h2><div class="list">${rows.map(r=>`<div class="item"><div class="t">${r.dt.toLocaleDateString(L,{weekday:'long',day:'numeric'})}<small>${r.i?fmt(r.i)+' – '+(r.o?fmt(r.o):'--:--'):''}</small></div>${chip(r.s)}</div>`).join('')}</div>`}
+
+function leave(){return `<h2>Leave balance</h2><div class="row">${bal('annual','Annual')}${bal('casual','Casual')}</div>
+<h2>New leave request</h2><div class="form"><label>Leave type</label><select id="lt">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+<label>From</label><input type="date" id="lf" value="${TODAY}"><label>To</label><input type="date" id="le" value="${TODAY}">
+<label>Notes (optional)</label><textarea id="ln" rows="2"></textarea><button class="btn" onclick="reqLeave()">Submit request</button></div>
+<h2>My requests</h2><div class="list">${S.leaves.slice().reverse().map(l=>`<div class="item"><div class="t">${TYPES[l.type]}<small>${fd(l.from)} – ${fd(l.to)} · ${l.days} day${l.days>1?'s':''}</small></div>${stChip(l.status)}</div>`).join('')||'<div class="empty">No requests yet</div>'}</div>`}
+
+function letters(){return `<h2>New letter request</h2><div class="form"><label>Letter type</label><select id="xt">${LETTERS.map(t=>`<option>${t}</option>`).join('')}</select>
+<label>Addressed to</label><input id="xo" placeholder="e.g. Example Bank"><button class="btn" onclick="reqLetter()">Submit request</button></div>
+<h2>My letters</h2><div class="list">${S.letters.slice().reverse().map((l,i)=>`<div class="item"><div class="t">${esc(l.type)}<small>To ${esc(l.to)} · ${fd(l.date)}</small></div>${l.status==='ready'?`<button class="chip c-info" style="border:0;cursor:pointer;font-family:inherit" onclick="preview(${S.letters.length-1-i})">Preview</button>`:stChip(l.status)}</div>`).join('')||'<div class="empty">No letters yet</div>'}</div>`}
+
+const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
+const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
+function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role]}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq}[S.tab]();document.getElementById('view').innerHTML=(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':'')+v+DEMO_FOOT;
+document.getElementById('nav').innerHTML=({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role].map(([k,n])=>`<button class="${navOn(k)?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ICON[k]||ICON.pay}</svg>${n}</button>`).join('');greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=({emp:'Employee',tl:'Team Leader',hr:'HR',it:'IT',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',ad:'Admin'})[S.role]+' ⇄';tick()}
+function go(t){S.tab=t;draw();scrollTo(0,0)}
+function swap(){if(!ME.admin)return;const o={emp:'tl',tl:'om',om:'sm',sm:'am',am:'hr',hr:'it',it:'ad',ad:'emp'};S.role=o[S.role];S.tab=FIRST[S.role];draw();scrollTo(0,0)}
+const plus=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
+const seed=(n,type,a,b)=>({n,type,from:plus(a),to:plus(b),days:Math.max(1,countDays(plus(a),plus(b))),status:'pending'});
+S.others=[seed('Sara Hassan','annual',7,9),seed('Omar Khaled','casual',2,2),seed('Nour Ibrahim','sick',1,2)];
+const TEAM=[{n:'Ahmed Mohamed Ali',kpi:92,me:1},{n:'Sara Hassan',s:'present',i:'08:52',kpi:96},{n:'Omar Khaled',s:'late',i:'09:22',kpi:84},{n:'Mona Adel',s:'leave',kpi:90},{n:'Youssef Nabil',s:'absent',kpi:78},{n:'Nour Ibrahim',s:'present',i:'08:41',kpi:88},{n:'Hana Samir',s:'present',i:'08:58',kpi:94},{n:'Karim Fathy',s:'none',kpi:81}];
+const team=()=>TEAM.map(a=>a.me?{...a,s:S.inT?(S.inT>'09:10'?'late':'present'):'none',i:S.inT}:a);
+const np=()=>S.others.filter(r=>r.status==='pending').length+S.leaves.filter(l=>l.status==='pending').length;
+const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Commission'],['ss','Pay scheme']];
+function tlTeam(){const t=team(),c=k=>t.filter(a=>a.s===k).length,n=np(),cov=Math.round((c('present')+c('late'))/t.length*100);
+return `<h2>Today · ${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="row"><div class="stat"><b>${c('present')+c('late')}</b><br><span>In, of ${t.length}</span><div class="bar"><i style="width:${cov}%"></i></div></div><div class="stat"><b>${c('late')}</b><br><span>Late</span></div><div class="stat"><b>${c('absent')+c('leave')}</b><br><span>Absent / leave</span></div></div>${n?`<button class="btn" style="margin-top:14px" onclick="go('ap')">${n} request${n>1?'s':''} waiting for approval</button>`:''}<h2>My team</h2><div class="list">${t.map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):''}</small></div>${chip(a.s)}</div>`).join('')}</div>`}
+function tlApprovals(){const items=[];S.others.forEach((l,i)=>l.status==='pending'&&items.push({src:'o',i,n:l.n,l}));S.leaves.forEach((l,i)=>l.status==='pending'&&items.push({src:'m',i,n:emp.name,l}));
+return `<h2>Leave requests</h2><div class="list">${items.map(x=>`<div class="item"><div class="t">${x.n}<small>${TYPES[x.l.type]} · ${fd(x.l.from)} – ${fd(x.l.to)} · ${x.l.days} day${x.l.days>1?'s':''}</small></div><div class="act"><button class="c-bad" onclick="decide('${x.src}',${x.i},false)">Reject</button><button class="c-ok" onclick="decide('${x.src}',${x.i},true)">Approve</button></div></div>`).join('')||'<div class="empty">All caught up. No pending requests.</div>'}</div>`}
+S.hrLetters=[{n:'Sara Hassan',type:'Salary certificate',to:'Example Bank',date:TODAY,status:'pending'},{n:'Omar Khaled',type:'Letter to embassy',to:'Embassy of Italy',date:TODAY,status:'pending'}];
+const nl=()=>S.hrLetters.filter(r=>r.status==='pending').length+S.letters.filter(l=>l.status==='pending').length;
+const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Commission'],['ss','Pay scheme']];
+function hrDash(){const t=team(),c=k=>t.filter(a=>a.s===k).length,rate=Math.round((c('present')+c('late'))/t.length*100);
+return `<h2>Today</h2><div class="row"><div class="stat"><b>${t.length}</b><br><span>Employees (demo team)</span></div><div class="stat"><b>${rate}%</b><br><span>Attendance rate</span><div class="bar"><i style="width:${rate}%"></i></div></div></div><div class="row"><div class="stat"><b>${nl()}</b><br><span>Letters to issue</span></div><div class="stat"><b>${np()}</b><br><span>Leaves awaiting approval</span></div><div class="stat"><b>${c('late')}</b><br><span>Late today</span></div></div><h2>Needs attention</h2><div class="list">${t.filter(a=>a.s==='absent'||a.s==='late').map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):'No check-in'}</small></div>${chip(a.s)}</div>`).join('')||'<div class="empty">Nothing to flag today</div>'}</div>`}
+function hrReq(){const it=[];S.hrLetters.forEach((l,i)=>l.status==='pending'&&it.push({s:'h',i,n:l.n,l}));S.letters.forEach((l,i)=>l.status==='pending'&&it.push({s:'m',i,n:emp.name,l}));
+return `<h2>Letter requests</h2><div class="list">${it.map(x=>`<div class="item"><div class="t">${x.n}<small>${esc(x.l.type)} · To ${esc(x.l.to)}</small></div><div class="act"><button class="c-bad" onclick="decideL('${x.s}',${x.i},false)">Decline</button><button class="c-ok" onclick="decideL('${x.s}',${x.i},true)">Issue</button></div></div>`).join('')||'<div class="empty">No letters waiting. All issued.</div>'}</div>`}
+function decideL(s,i,ok){const r=s==='h'?S.hrLetters[i]:S.letters[i];r.status=ok?'ready':'rejected';save();toast(ok?'Letter issued':'Request declined');draw()}
+const BAL=[null,[12,4],[9,2],[18,6],[6,1],[14,5],[20,6],[3,0]];
+function hrEmp(){return `<h2>Leave balances</h2><div class="list">${TEAM.map((a,k)=>{const b=a.me?[TOTAL.annual-used('annual'),TOTAL.casual-used('casual')]:BAL[k];return `<div class="item"><div class="t">${a.n}<small>Customer Service · ${b[0]} annual · ${b[1]} casual left</small></div>${b[0]<=5?'<span class="chip c-warn">Low balance</span>':''}</div>`}).join('')}</div>`}
+const LV={coll:24600,q:94.6,pos:17.8,conf:99.82};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function sim(){if(Math.random()<.4)LV.coll+=Math.round(10+Math.random()*50);LV.q=clamp(LV.q+(Math.random()-.5)*.2,93.5,96.5);LV.pos=clamp(LV.pos+(Math.random()-.5)*.3,15.5,20.5);LV.conf=clamp(LV.conf+(Math.random()-.5)*.06,99.7,100)}
+const COMM=[[15000,100],[18000,180],[21000,280],[24000,400],[27000,550],[30000,700],[33000,850],[36000,1000],[39000,1200],[42000,1400],[45000,1600]];
+const collPts=c=>c<15000?0:c<=21000?15:c<=27000?25:c<=33000?35:c<39000?40:45+Math.floor((c-39000)/1000);
+const qualPts=q=>q>=94?10:q>=92?5:0;
+const commOf=c=>{let v=0;COMM.forEach(b=>{if(c>=b[0])v=b[1]});return v};
+function lateMin(){return month().reduce((a,r)=>a+(r.s==='late'&&r.i?Math.max(0,+r.i.slice(0,2)*60+ +r.i.slice(3,5)-540):0),0)}
+function kpi(){const p={coll:collPts(LV.coll),q:qualPts(LV.q),pos:LV.pos>=16?10:0,abs:absPct()<=5?25:0,conf:LV.conf>=99.75?10:0},lm=lateMin(),gate=lm>10?5:0,sum=p.coll+p.q+p.pos+p.abs+p.conf;return {p,lm,gate,tot:Math.max(0,sum-gate)}}
+const CUR='USD';
+const money=n=>CUR+' '+Math.round(n).toLocaleString('en-US');
+const PAY={basic:900,car:150,cola:90,ot:120,si:60,mobile:20};
+const amt2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+setInterval(()=>{sim();if(S.role==='emp'&&S.tab==='pay'){const y=scrollY;document.getElementById('view').innerHTML=pay()+DEMO_FOOT;scrollTo(0,y)}},4000);
+S.itTickets=[{n:'Omar Khaled',t:'Hardware',p:'Urgent',d:'Headset has no sound',status:'open'},{n:'Sara Hassan',t:'Access / Account',p:'Normal',d:'CRM password reset needed',status:'open'},{n:'Hana Samir',t:'Network',p:'Normal',d:'VPN disconnects every hour',status:'progress'}];
+const tks=()=>[...S.itTickets.map((x,i)=>({...x,src:'o',i})),...S.tickets.map((x,i)=>({...x,n:emp.name,src:'m',i}))];
+const nt=()=>tks().filter(x=>x.status!=='resolved').length;
+const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Commission'],['ss','Pay scheme']];
+const pchip=p=>`<span class="chip ${p==='Urgent'?'c-bad':p==='Low'?'c-info':'c-warn'}">${p}</span>`;
+function itForm(){return `<h2>Report an IT issue</h2><div class="form"><label>Category</label><select id="tc">${['Hardware','Software','Network','Access / Account','Other'].map(t=>`<option>${t}</option>`).join('')}</select><label>Priority</label><select id="tp"><option>Normal</option><option>Urgent</option><option>Low</option></select><label>What happened?</label><textarea id="td" rows="3"></textarea><button class="btn" onclick="reqTicket()">Submit ticket</button></div><h2>My tickets</h2><div class="list">${S.tickets.slice().reverse().map(x=>`<div class="item"><div class="t">${esc(x.t)} · ${esc(x.p)}<small>${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No tickets yet</div>'}</div>`}
+function reqTicket(){const d=document.getElementById('td').value.trim();if(!d)return toast('Describe the issue first');S.tickets.push({t:document.getElementById('tc').value,p:document.getElementById('tp').value,d,date:TODAY,status:'open'});save();toast('Ticket sent to IT');draw()}
+function itDash(){const a=tks(),c=s=>a.filter(x=>x.status===s).length,u=a.filter(x=>x.p==='Urgent'&&x.status!=='resolved');
+return `<h2>Support desk</h2><div class="row"><div class="stat"><b>${c('open')}</b><br><span>Open</span></div><div class="stat"><b>${c('progress')}</b><br><span>In progress</span></div><div class="stat"><b>${c('resolved')}</b><br><span>Resolved</span></div></div><h2>Urgent now</h2><div class="list">${u.map(x=>`<div class="item"><div class="t">${esc(x.n)}<small>${esc(x.t)} · ${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No urgent tickets</div>'}</div>`}
+function itTickets(){const a=tks().filter(x=>x.status!=='resolved');
+return `<h2>Open tickets</h2><div class="list">${a.map(x=>`<div class="item"><div class="t">${esc(x.n)} ${pchip(x.p)}<small>${esc(x.t)} · ${esc(x.d)}</small></div><div class="act"><button class="${x.status==='open'?'c-info':'c-ok'}" onclick="tkStep('${x.src}',${x.i})">${x.status==='open'?'Start':'Resolve'}</button></div></div>`).join('')||'<div class="empty">Queue is clear</div>'}</div>`}
+function tkStep(s,i){const r=s==='o'?S.itTickets[i]:S.tickets[i];r.status=r.status==='open'?'progress':'resolved';save();toast(r.status==='progress'?'Ticket started':'Ticket resolved');draw()}
+const ASSETS=[['Ahmed Mohamed Ali','PC · Headset · Badge',1],['Sara Hassan','PC · Headset · Badge',1],['Omar Khaled','PC · Headset (faulty) · Badge',0],['Mona Adel','PC · Headset · Badge',1],['Youssef Nabil','PC · Headset · Badge',1],['Nour Ibrahim','PC · Headset · Badge',1],['Hana Samir','PC · Headset · Badge',1],['Karim Fathy','PC · Headset · Badge',1]];
+function itAssets(){return `<h2>Assigned equipment</h2><div class="list">${ASSETS.map(a=>`<div class="item"><div class="t">${a[0]}<small>${a[1]}</small></div><span class="chip ${a[2]?'c-ok':'c-warn'}">${a[2]?'OK':'Needs service'}</span></div>`).join('')}</div>`}
+function absPct(){const r=month();return r.length?r.filter(x=>x.s==='absent').length/r.length*100:0}
+const mr=(n,sub,val,p)=>`<div class="item"><div class="t">${n}<small>${sub}</small><div class="bar"><i style="width:${clamp(p,0,100)}%"></i></div></div><b>${val}</b></div>`;
+const rr=(a,b,st)=>`<div class="item lead"><div class="t">${st?'<b>'+a+'</b>':a}</div><i class="ld"></i>${st?'<b>'+b+'</b>':b}</div>`;
+const n0=n=>Math.round(n).toLocaleString('en-US');
+const seg=()=>`<div class="seg">${[['kpi','KPIs'],['comm','Commission'],['sal','Salary'],['scheme','Scheme']].map(([k,n])=>`<button class="${(S.sub||'kpi')===k?'on':''}" onclick="S.sub='${k}';draw()">${n}</button>`).join('')}</div>`;
+function calc(){const K=kpi(),t=K.tot,base=commOf(LV.coll),com=K.gate?base*.95:base,nb=COMM.find(b=>b[0]>LV.coll),kv=PAY.basic*.4*t/100,gross=PAY.basic+PAY.car+PAY.cola+PAY.ot+com+kv,mf=gross*.0005,tax=(gross-PAY.si)*.118,net=gross-PAY.si-tax-PAY.mobile-mf;return {K,t,base,com,nb,kv,gross,mf,tax,net}}
+const snap=()=>{const k=calc();return `<h2>Month to date</h2><div class="row"><div class="stat"><span>Total KPI</span><br><b>${k.t.toFixed(0)}%</b></div><div class="stat"><span>Commission</span><br><b>${money(k.com)}</b></div></div><button class="btn ghost" style="margin-top:12px" onclick="go('pay')">View pay details</button>`};
+function scheme(cur){const T=[[0,0],...COMM];return `<h2>Commission scheme</h2><div class="list">${T.map((b,i)=>{const lab=i===0?'Below '+n0(T[1][0]):i===T.length-1?n0(b[0])+'+':n0(b[0])+' – '+n0(T[i+1][0]-1),st=i?b[1]-T[i-1][1]:0;return `<div class="item"${i===cur?' style="background:color-mix(in srgb,var(--brand) 10%,transparent)"':''}><div class="t">${lab} ${CUR}${i===cur?' <span class="chip c-ok">You are here</span>':''}</div><div style="text-align:end"><b>${money(b[1])}</b><br><small style="color:var(--mute)">${i?'+'+n0(st)+' over the band below':'Entry band'}</small></div></div>`}).join('')}</div><p class="note">Commission is set by the bucket your total monthly collection falls in. Lateness over 10 minutes in the month cuts it by 5%.</p>`}
+function payKpi(c){const K=c.K,ap=absPct();return `<div class="row"><div class="stat"><b>${c.t.toFixed(0)}%</b><br><span>Total KPI · updated ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})}</span><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="list" style="margin-top:12px">${mr('Collection',CUR+' '+n0(LV.coll)+' · weight 45%',K.p.coll+' / 45',K.p.coll/45*100)}${mr('Quality','Target 94% · now '+LV.q.toFixed(1)+'% · weight 10%',K.p.q+' / 10',K.p.q*10)}${mr('Positive connect','Target 16% · now '+LV.pos.toFixed(1)+'% · weight 10%',K.p.pos+' / 10',K.p.pos*10)}${mr('Absenteeism','Target 5% or less · now '+ap.toFixed(1)+'% · weight 25%',K.p.abs+' / 25',K.p.abs*4)}${mr('Conformance','Target 99.75% · now '+LV.conf.toFixed(2)+'% · weight 10%',K.p.conf+' / 10',K.p.conf*10)}${K.gate?rr('Gatekeeper: tardiness ('+K.lm+' min late)','-5'):''}</div><h2>Scoring rules</h2><div class="list">${rr('Collection 15K–21K','15 pts')}${rr('Collection 21.1K–27K','25 pts')}${rr('Collection 27.1K–33K','35 pts')}${rr('Collection 33.1K–38.9K','40 pts')}${rr('Collection 39K','45 pts, +1 per extra 1K')}${rr('Tardiness over 10 min a month','-5 pts, -5% commission')}${rr('Under 90 accounts a day','-10%')}${rr('Valid dispute case','-10% of full score')}</div><p class="note">The last two are listed for reference. The app does not apply them yet.</p>`}
+function payComm(c){const T=[[0,0],...COMM],cur=T.filter(b=>LV.coll>=b[0]).length-1,nb=c.nb;return `<div class="row"><div class="stat"><span>Your commission</span><br><b>${money(c.com)}</b></div><div class="stat"><span>Collection</span><br><b>${CUR} ${n0(LV.coll)}</b><br><span>collected</span></div></div><p class="note">${nb?CUR+' '+n0(nb[0]-LV.coll)+' more to reach '+CUR+' '+n0(nb[1]):'Top band reached'}${c.K.gate?' · 5% tardiness deduction applied':''}</p>`+scheme(cur)}
+function paySal(c){return `<h2>${now.toLocaleDateString(L,{month:'long',year:'numeric'})} · estimate</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(c.gross)}</b></div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(c.net)}</b></div></div><div class="list" style="margin-top:12px">${rr('Basic salary',amt2(PAY.basic))}${rr('Car allowance',amt2(PAY.car))}${rr('COLA',amt2(PAY.cola))}${rr('Overtime',amt2(PAY.ot))}${rr('Commission',amt2(c.com))}${rr('KPI variable',amt2(c.kv))}${rr('Total payment',amt2(c.gross),1)}${rr('Social insurance (employee)','-'+amt2(PAY.si))}${rr('Income tax (estimate)','-'+amt2(c.tax))}${rr('Mobile phone deduction','-'+amt2(PAY.mobile))}${rr('Staff welfare fund','-'+amt2(c.mf))}${rr('Net pay',amt2(c.net),1)}</div><p class="note">Based on results so far this month. Final amounts come from payroll after month end.</p>`}
+function pay(){const c=calc();return seg()+({kpi:payKpi,comm:payComm,sal:paySal,scheme:ssBody}[S.sub||'kpi'])(c)}
+function commView(){return scheme(-2)}
+Object.assign(ICON,{od:ICON.perf,ot:ICON.tl,oa:ICON.ap});
+const OMT=[{tl:'Mariam Fouad',me:1,tgt:120000,f:.98},{tl:'Karim Adel',size:11,pres:10,kpi:88,tgt:150000,f:1},{tl:'Dina Samir',size:10,pres:9,kpi:91,tgt:140000,f:1.03},{tl:'Tamer Nabil',size:12,pres:10,kpi:79,tgt:150000,f:.74},{tl:'Rania Ali',size:10,pres:10,kpi:93,tgt:140000,f:1.1}];
+const OM={extra:0,today:18400,contact:34.2,onCall:34};
+const expPct=()=>now.getDate()/new Date(Y,M+1,0).getDate()*100;
+function omData(){const t=team(),ex=expPct();return OMT.map(x=>{const o=x.me?{...x,size:t.length,pres:t.filter(a=>a.s==='present'||a.s==='late').length,kpi:Math.round(TEAM.reduce((a,b)=>a+b.kpi,0)/TEAM.length)}:{...x};o.coll=Math.round(o.tgt*ex/100*o.f);o.pace=o.f*100;return o})}
+const paceChip=p=>p>=95?'<span class="chip c-ok">On track</span>':p>=85?'<span class="chip c-warn">Watch</span>':'<span class="chip c-bad">Behind</span>';
+function omDash(){const d=omData(),sz=d.reduce((a,x)=>a+x.size,0),pr=d.reduce((a,x)=>a+x.pres,0),mtd=d.reduce((a,x)=>a+x.coll,0)+OM.extra,tg=d.reduce((a,x)=>a+x.tgt,0),pc=mtd/tg*100,att=d.filter(x=>x.pace<95||x.pres/x.size<.9),oc=Math.min(OM.onCall,pr);
+return `<h2>Live operations</h2><div class="row"><div class="stat"><span>Collection today</span><br><b>${n0(OM.today)}</b><br><span>${CUR}</span></div><div class="stat"><span>Contact rate</span><br><b>${OM.contact.toFixed(1)}%</b></div></div><div class="row"><div class="stat"><span>Month to date</span><br><b>${n0(mtd/1000)}K</b> <span>of ${n0(tg/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div></div></div><div class="row"><div class="stat"><span>Present</span><br><b>${pr}/${sz}</b><br><span>${Math.round(pr/sz*100)}% attendance</span></div><div class="stat"><span>On call now</span><br><b>${oc}</b><br><span>${Math.round(oc/pr*100)}% occupancy</span></div></div><h2>Needs attention</h2><div class="list">${att.map(x=>`<div class="item"><div class="t">${x.tl}’s team<small>${x.pres}/${x.size} present · pace ${Math.round(x.pace)}% of plan</small></div>${paceChip(x.pace)}</div>`).join('')||'<div class="empty">All teams on track</div>'}</div>`}
+function omTeams(){const d=omData().sort((a,b)=>b.pace-a.pace);return `<h2>Teams · ${now.toLocaleDateString(L,{month:'long'})}</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.tl}<small>${x.pres}/${x.size} present · avg KPI ${x.kpi}% · ${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each team with where it should be by today’s date.</p>`}
+S.omReq=[{n:'Karim Adel',t:'Overtime',d:'Friday shift, 6 agents, 4 hours',status:'pending'},{n:'Dina Samir',t:'Long leave',d:'Hana Salem, 7 days',status:'pending'},{n:'Rania Ali',t:'Headcount',d:'2 extra agents for month end',status:'pending'}];
+const no=()=>S.omReq.filter(r=>r.status==='pending').length;
+const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Commission'],['ss','Pay scheme']];
+function omApprovals(){return `<h2>Escalations</h2><div class="list">${S.omReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} · ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="omDecide(${i},false)">Reject</button><button class="c-ok" onclick="omDecide(${i},true)">Approve</button></div></div>`:'').join('')||'<div class="empty">Nothing waiting for you</div>'}</div>`}
+function omDecide(i,ok){S.omReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
+setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){const y=scrollY;document.getElementById('view').innerHTML=omDash()+DEMO_FOOT;scrollTo(0,y)}},4000);
+const ROLES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT'};
+const FIRST={emp:'home',tl:'tl',om:'od',sm:'sd',am:'mo',hr:'hd',it:'id',ad:'ac'};
+let ME={ready:false,id:null,name:'',admin:false,role:null,U:null,DB:null,staff:[],names:{}};
+Object.assign(ICON,{ac:ICON.tl});
+const gate=()=>!ME.ready?'<div class="empty">Loading…</div>':(!ME.admin&&!ME.role)?'<h2>No access yet</h2><p class="note">Your account has not been given a position in this app. Ask the app admin to add you.</p>':null;
+const ADTABS=()=>[['ac','Access'],['cs','Commission'],['ss','Pay scheme']];
+function refresh(){const a=document.activeElement;if(a&&a.id==='acq')return;draw()}
+function asgHtml(){return ME.staff.map(x=>`<div class="item"><div class="t">${esc(ME.names[x.id]||'Loading…')}<small>${esc(ROLES[x.role]||x.role||'')}</small></div><div class="act"><button class="c-bad" onclick="acDel('${esc(x.id)}')">Remove</button></div></div>`).join('')||'<div class="empty">Nobody assigned yet</div>'}
+function acView(){return `<h2>People and positions</h2><p class="note">Each person opens the app straight into their own position. Anyone who is not listed sees no access.</p><div class="form"><label>Find a person</label><input id="acq" placeholder="Type a name" oninput="acSearch(this.value)"><div id="res"></div></div><h2>Assigned</h2><div class="list" id="asg">${asgHtml()}</div>`}
+async function acNames(){if(!ME.U||!ME.staff.length)return;const ps=await ME.U.profiles(ME.staff.map(x=>x.id));ME.names={};ME.staff.forEach(x=>{ME.names[x.id]=(ps[x.id]&&ps[x.id].name)||'Unknown person'});const a=document.getElementById('asg');if(a)a.innerHTML=asgHtml()}
+async function acSearch(q){const r=document.getElementById('res');if(!r)return;if(!ME.U||q.trim().length<2){r.innerHTML='';return}const hits=await ME.U.search(q.trim());r.innerHTML=hits.map(h=>`<div class="item" style="padding:10px 0"><div class="t">${esc(h.name)}</div><select id="p_${esc(h.id)}" style="width:auto">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="chip c-ok" style="border:0;cursor:pointer;font-family:inherit" onclick="acSet('${esc(h.id)}')">Assign</button></div>`).join('')||'<div class="empty">No match</div>'}
+async function acSet(id){const el=document.getElementById('p_'+id);if(!el||!ME.DB)return;try{await ME.DB.collection('staff').doc(id).set({role:el.value,at:Date.now()});toast('Position assigned');document.getElementById('res').innerHTML='';document.getElementById('acq').value=''}catch(e){toast('Could not save')}}
+async function acDel(id){if(!ME.DB)return;try{await ME.DB.collection('staff').doc(id).delete();toast('Removed')}catch(e){toast('Could not remove')}}
+(async()=>{try{
+if(typeof host==='undefined'){ME.admin=true;ME.ready=true;S.role='emp';S.tab='home';setTimeout(draw,0);return}
+const u=await host.use('user');ME.U=u;const me=u?await u.me():{id:null,name:''};ME.id=me.id;ME.name=me.name||'';
+ME.admin=!!(u&&((await u.isOwner())||(await u.canEdit())));
+if(ME.admin){S.role='ad';S.tab='ac'}
+const db=await host.use('db');ME.DB=db;
+if(db){db.collection('staff').onSnapshot(snap=>{ME.staff=snap.docs.map(d=>({id:d.id,role:(d.data()||{}).role}));const m=ME.staff.find(x=>x.id===ME.id);ME.role=m?m.role:null;if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[ME.role]}ME.ready=true;refresh();acNames()},()=>{ME.ready=true;draw()})}else{ME.ready=true;draw()}
+}catch(e){ME.ready=true;draw()}})();
+Object.assign(ICON,{sd:ICON.perf,so:ICON.tl,sa:ICON.ap});
+function smData(){const d=omData(),sum=k=>d.reduce((a,x)=>a+x[k],0),ex=expPct(),tgt=sum('tgt'),coll=sum('coll')+OM.extra;
+const retail={n:'Retail collections',om:'Hossam',size:sum('size'),pres:sum('pres'),tgt,coll,kpi:Math.round(d.reduce((a,x)=>a+x.kpi*x.size,0)/sum('size')),attr:4.2,pace:coll/(tgt*ex/100)*100};
+const mk=(n,om,size,pres,tgt,f,kpi,attr)=>({n,om,size,pres,tgt,coll:Math.round(tgt*ex/100*f),kpi,attr,pace:f*100});
+return [retail,mk('SME collections','Salma',38,35,420000,1.04,90,3.1),mk('Early stage','Waleed',46,41,510000,.88,84,6.4)]}
+function smDash(){const p=smData(),sum=k=>p.reduce((a,x)=>a+x[k],0),tgt=sum('tgt'),coll=sum('coll'),fc=coll/(expPct()/100),hc=sum('size'),pr=sum('pres'),attr=p.reduce((a,x)=>a+x.attr*x.size,0)/hc,w=p.filter(x=>x.pace<95||x.attr>5);
+return `<h2>Business overview · ${now.toLocaleDateString(L,{month:'long'})}</h2><div class="row"><div class="stat"><span>Collected so far</span><br><b>${n0(coll/1000)}K</b> <span>of ${n0(tgt/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,coll/tgt*100)}%"></i></div></div></div><div class="row"><div class="stat"><span>Forecast at month end</span><br><b>${n0(fc/1000)}K</b><br><span>${Math.round(fc/tgt*100)}% of target</span></div><div class="stat"><span>Attrition</span><br><b>${attr.toFixed(1)}%</b><br><span>this month</span></div></div><div class="row"><div class="stat"><span>Headcount</span><br><b>${hc}</b></div><div class="stat"><span>Attendance today</span><br><b>${Math.round(pr/hc*100)}%</b></div></div><h2>Watch list</h2><div class="list">${w.map(x=>`<div class="item"><div class="t">${x.n}<small>${x.pace<95?'Pace '+Math.round(x.pace)+'% of plan':''}${x.pace<95&&x.attr>5?' · ':''}${x.attr>5?'Attrition '+x.attr.toFixed(1)+'%':''}</small></div>${paceChip(x.pace)}</div>`).join('')||'<div class="empty">All portfolios on track</div>'}</div>`}
+function smOps(){const p=smData().sort((a,b)=>b.pace-a.pace);return `<h2>Portfolios</h2><div class="list">${p.map(x=>`<div class="item"><div class="t">${x.n}<small>Ops manager ${x.om} · ${x.pres}/${x.size} present · KPI ${x.kpi}% · attrition ${x.attr.toFixed(1)}%</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each portfolio with where it should be by today’s date.</p>`}
+S.smReq=[{n:'Hossam',t:'Budget',d:'Month-end overtime, 18K over budget',status:'pending'},{n:'Waleed',t:'Headcount',d:'Replace 4 leavers in Early stage',status:'pending'},{n:'Nadia (HR)',t:'Policy',d:'Update the commission scheme from next month',status:'pending'}];
+const ns=()=>S.smReq.filter(r=>r.status==='pending').length;
+const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Commission'],['ss','Pay scheme']];
+function smApprovals(){return `<h2>Waiting for your decision</h2><div class="list">${S.smReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} · ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="smDecide(${i},false)">Reject</button><button class="c-ok" onclick="smDecide(${i},true)">Approve</button></div></div>`:'').join('')||'<div class="empty">Nothing waiting for you</div>'}</div>`}
+function smDecide(i,ok){S.smReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
+Object.assign(ICON,{hub:'<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>'});
+const CATS=['All','Benefits & Offers','Events','HR Tools','Recognition'];
+const POSTS=[{t:'Language course discount',c:['Benefits & Offers'],d:-1,v:320,tr:2},{t:'Team celebration day',c:['Events'],d:-3,v:210,tr:5},{t:'New office opening',c:['Events'],d:-6,v:540,tr:9},{t:'Request HR letters online',c:['HR Tools'],d:-9,v:150,tr:1},{t:'Star Program: recognizing talent',c:['Recognition'],d:-12,v:480,tr:7},{t:'Medical insurance network update',c:['Benefits & Offers'],d:-15,v:390,tr:3}];
+const TOOLS=[{n:'Request HR Letter',tag:'HR Tools',go:'letters'},{n:'ERP Password Reset',tag:'IT',it:'Access / Account'},{n:'VPN / Phone Request',tag:'IT',it:'Network'},{n:'HR Inquiries',tag:'HR Tools',fields:['Subject','Message'],ok:'Inquiry sent to HR'},{n:'Speak Up',tag:'HR Tools',note:'Share a concern or an idea with HR.',fields:['Message'],ok:'Thank you. Your message was sent'},{n:'Referral Form',tag:'HR Tools',fields:['Candidate name','Phone','Position'],ok:'Referral submitted'},{n:'Request a Communication',tag:'Tools',fields:['Audience','Message'],ok:'Request sent to Communications'}];
+const EVENTS=[{t:'Town hall meeting',d:5},{t:'Team building day',d:12},{t:'Customer experience workshop',d:19}];
+const NEWC=[{n:'Laila Mostafa',t:'Collections · Karim’s team',d:-4},{n:'Mahmoud Gamal',t:'Collections · Dina’s team',d:-7},{n:'Farah Tarek',t:'Quality · Operations',d:-10}];
+const byMode=m=>m==='popular'?(a,b)=>b.v-a.v:m==='trending'?(a,b)=>b.tr-a.tr:(a,b)=>b.d-a.d;
+const postRow=x=>`<div class="item"><div class="t">${x.t}<small>${fd(plus(x.d))} · ${x.c[0]}</small></div><span class="chip c-info">${x.v} views</span></div>`;
+const news=()=>`<h2>Latest news</h2><div class="list">${POSTS.slice().sort(byMode('latest')).slice(0,2).map(postRow).join('')}</div><button class="btn ghost" style="margin-top:12px" onclick="go('hub')">Open the hub</button>`;
+function hub(){const cat=S.cat||'All',mode=S.hm||'latest',p=POSTS.filter(x=>cat==='All'||x.c.includes(cat)).sort(byMode(mode));
+return `<div class="feat"><small>Recognition</small><b>Star Program</b><span>Celebrating this month’s outstanding agents and team leaders</span></div><h2>Tools</h2><div class="tools">${TOOLS.map((t,i)=>`<button class="tool" onclick="openTool(${i})"><i>${t.n[0]}</i><span>${t.n}<small>${t.tag}</small></span></button>`).join('')}</div><h2>News</h2><div class="chips">${CATS.map((c,i)=>`<button class="${c===cat?'on':''}" onclick="S.cat=CATS[${i}];draw()">${c}</button>`).join('')}</div><div class="seg" style="margin-top:6px">${[['latest','Latest'],['popular','Popular'],['trending','Trending']].map(([k,n])=>`<button class="${mode===k?'on':''}" onclick="S.hm='${k}';draw()">${n}</button>`).join('')}</div><div class="list" style="margin-top:10px">${p.map(postRow).join('')||'<div class="empty">No posts in this category</div>'}</div><h2>Upcoming events</h2><div class="list">${EVENTS.map(e=>`<div class="item"><div class="t">${e.t}<small>${fd(plus(e.d))}</small></div><span class="chip c-warn">in ${e.d} days</span></div>`).join('')}</div><h2>Newcomers corner</h2><div class="list">${NEWC.map(n=>`<div class="item"><div class="t">${n.n}<small>${n.t} · joined ${fd(plus(n.d))}</small></div><span class="chip c-ok">Welcome</span></div>`).join('')}</div>`}
+function openTool(i){const t=TOOLS[i];if(t.go)return go(t.go);if(t.it){go('it');const e=document.getElementById('tc');if(e)e.value=t.it;return}
+document.getElementById('modal').innerHTML=`<div class="sheet"><b>${t.n}</b>${t.note?'<p class="note">'+t.note+'</p>':''}${t.fields.map(x=>`<label>${x}</label>${x==='Message'?'<textarea rows="4"></textarea>':'<input>'}`).join('')}<button class="btn" style="margin-top:16px" onclick="subTool(${i})">Submit</button></div>`;document.getElementById('modal').classList.add('show')}
+function subTool(i){const els=[...document.querySelectorAll('#modal textarea,#modal input')];if(els.some(e=>!e.value.trim()))return toast('Please fill in all fields');closeM();toast(TOOLS[i].ok)}
+Object.assign(ICON,{svc:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'});
+const tile=(fn,ic,n,c)=>`<button class="tile" onclick="${fn}"><span class="ti ${c}"><svg viewBox="0 0 24 24">${ICON[ic]||ICON.pay}</svg></span><span>${n}</span></button>`;
+const navOn=k=>S.tab===k||(S.role==='emp'&&k==='svc'&&['att','leave','letters','it'].includes(S.tab));
+function dots(e){const w=e.firstElementChild.offsetWidth+12,i=Math.round(e.scrollLeft/w);[...e.nextElementSibling.children].forEach((x,k)=>{x.className=k===i?'on':''})}
+function services(){const g=(t,items)=>`<section class="card"><h3>${t}</h3><div class="grid">${items.join('')}</div></section>`;
+return `<div class="ban b0 tall"><small>New</small><b>Request leave, letters and IT help in a few taps</b><span>Everything you need, in one place</span></div>`+g('Requests',[tile("go('leave')",'leave','Leave','c2'),tile("go('letters')",'letters','HR letters','c1'),tile("go('it')",'tk','IT help','c3'),tile("openTool(3)",'ap','HR inquiries','c4')])+g('My records',[tile("go('att')",'att','Attendance','c1'),tile("go('pay')",'pay','Pay and KPI','c2'),tile("go('hub')",'hub','News','c4')])+g('Support and ideas',[tile("openTool(4)",'ap','Speak up','c3'),tile("openTool(5)",'tl','Referral','c1'),tile("openTool(6)",'hub','Request a comm.','c2')])}
+function moreView(){const ini=emp.name.split(' ').map(x=>x[0]).slice(0,2).join('');
+const row=(fn,ic,n)=>`<button class="row2" onclick="${fn}"><span class="ti c1"><svg viewBox="0 0 24 24">${ICON[ic]||ICON.pay}</svg></span><span>${n}</span><i>\u203a</i></button>`;
+const b3=(fn,ic,n,c)=>`<button class="big3 ${c}" onclick="${fn}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg><b>${n}</b></button>`;
+return `<section class="card prof"><span class="av big">${ini}</span><div><b>${emp.name}</b><small>ID ${emp.id} \u00b7 ${emp.job}</small></div></section><div class="three">${b3("go('att')",'att','Attendance','c1')}${b3("go('leave')",'leave','Leave','c2')}${b3("go('letters')",'letters','Letters','c3')}</div><section class="card"><h3>Other services</h3>${row("go('it')",'tk','Support')}${row("openTool(4)",'ap','Speak up')}${row("openTool(5)",'tl','Referral form')}${row('toggleTheme()','more','Appearance: light or dark')}</section><p class="note" style="text-align:center">Employee Self Service \u00b7 demo version</p>`}
+function toggleTheme(){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
+const TITLES={att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme'};
+function chrome(){const h=['home','tl','od','sd','mo','hd','id','ac'].includes(S.tab),q=document.querySelector('.hi'),t=document.getElementById('tt');q.style.display=h?'':'none';t.style.display=h?'none':'';t.textContent=TITLES[S.tab]||(([...TLTABS(),...OMTABS(),...SMTABS(),...AMTABS(),...HRTABS(),...ITTABS(),...ADTABS()].find(x=>x[0]===S.tab)||[])[1]||'').replace(/ \(\d+\)$/,'')}
+const SCH=[
+{r:'emp',p:'Agent',job:'Call Center Advisor',g:'G2',lo:900,hi:1200,car:.15,cola:.1,extra:[],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:300,rep:'Team Leader',mob:20,tax:.10},
+{r:'emp',p:'Senior Agent',job:'Senior Call Center Advisor',g:'G3',lo:1200,hi:1550,car:.15,cola:.1,extra:[['Mentoring allowance',120]],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:500,rep:'Team Leader',mob:20,tax:.11},
+{r:'tl',p:'Team Leader',job:'Collections Team Leader',g:'G4',lo:1800,hi:2400,car:.2,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Team achievement bonus, up to USD 900 by team pace',vx:600,rep:'Operations Manager',mob:0,tax:.12},
+{r:'om',p:'Operations Manager',job:'Operations Manager',g:'G6',lo:3200,hi:4300,car:800,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Portfolio bonus, up to 25% of basic by pace',vx:800,rep:'Senior Manager',mob:0,tax:.15},
+{r:'am',p:'Account Manager',job:'Client Account Manager',g:'G6',lo:3000,hi:4000,car:800,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Account performance bonus, up to 25% of basic by client SLA',vx:700,rep:'Senior Manager',mob:0,tax:.14},
+{r:'sm',p:'Senior Manager',job:'Senior Operations Manager',g:'G7',lo:5200,hi:7000,car:1200,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Annual bonus, up to 2 times monthly basic',vx:1000,rep:'Director',mob:0,tax:.18},
+{r:'hr',p:'HR Specialist',job:'HR Specialist',g:'G3',lo:1500,hi:2100,car:.15,cola:.1,extra:[],ot:'Not eligible',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'HR Manager',mob:0,tax:.11},
+{r:'it',p:'IT Support Engineer',job:'IT Support Engineer',g:'G4',lo:1800,hi:2500,car:.15,cola:.1,extra:[['On-call allowance',150]],ot:'Eligible for on-call work',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'IT Manager',mob:0,tax:.12}];
+function ssBody(){const all=S.role==='hr'||S.role==='ad',list=all?SCH:SCH.filter(x=>x.r===S.role),cur=list.find(x=>x.p===S.ps)||list[0],b=Math.round((cur.lo+cur.hi)/2),car=cur.car<=1?b*cur.car:cur.car,cola=b*cur.cola,ex=cur.extra.reduce((a,e)=>a+e[1],0),kv=b*cur.kpi*.85,gross=b+car+cola+ex+kv+cur.vx,si=Math.min(b*.11,300),tax=(gross-si)*cur.tax,mf=gross*.0005,net=gross-si-tax-cur.mob-mf;
+return (list.length>1?`<div class="chips" style="margin-top:12px">${list.map(x=>`<button class="${x.p===cur.p?'on':''}" onclick="S.ps='${x.p}';draw()">${x.p}</button>`).join('')}</div>`:'')+
+`<section class="status" style="margin-top:12px"><div class="sh"><b>${cur.p}</b><span class="chip c-info">${cur.g}</span></div><div class="two"><div><b class="n">${n0(cur.lo)} \u2013 ${n0(cur.hi)}</b><small>${CUR} basic range per month</small></div><div><b class="n r">${cur.rep}</b><small>Reports to</small></div></div></section>
+<h2>Fixed pay</h2><div class="list">${rr('Basic salary',CUR+' '+n0(cur.lo)+' \u2013 '+n0(cur.hi))}${rr('Car allowance',cur.car<=1?Math.round(cur.car*100)+'% of basic':CUR+' '+n0(cur.car))}${rr('Cost of living (COLA)',Math.round(cur.cola*100)+'% of basic')}${cur.extra.map(e=>rr(e[0],CUR+' '+n0(e[1]))).join('')}${rr('Overtime',cur.ot)}</div>
+<h2>Variable pay</h2><div class="list">${rr('KPI variable',Math.round(cur.kpi*100)+'% of basic \u00d7 KPI score')}${rr('Performance pay',cur.vr)}</div>
+<h2>Deductions</h2><div class="list">${rr('Social insurance (employee)','11% of basic, up to USD 300')}${rr('Income tax','about '+(cur.tax*100).toFixed(1)+'% (estimate)')}${rr('Mobile phone',cur.mob?CUR+' '+n0(cur.mob):'None')}${rr('Staff welfare fund','0.05% of total payment')}</div>
+<h2>Example month</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(gross)}</b></div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(net)}</b></div></div><div class="list" style="margin-top:12px">${rr('Basic (mid range)',amt2(b))}${rr('Car allowance',amt2(car))}${rr('COLA',amt2(cola))}${cur.extra.map(e=>rr(e[0],amt2(e[1]))).join('')}${rr('KPI variable at 85%',amt2(kv))}${rr('Performance pay',amt2(cur.vx))}${rr('Total payment',amt2(gross),1)}${rr('Social insurance','-'+amt2(si))}${rr('Income tax (estimate)','-'+amt2(tax))}${rr('Mobile phone','-'+amt2(cur.mob))}${rr('Staff welfare fund','-'+amt2(mf))}${rr('Net pay',amt2(net),1)}</div>`+
+(all?`<h2>All positions</h2><div class="list">${SCH.map(x=>`<div class="item"><div class="t">${x.p}<small>${x.g} \u00b7 reports to ${x.rep}</small></div><b>${n0(x.lo)}\u2013${n0(x.hi)}</b></div>`).join('')}</div>`:'')+
+`<p class="note">Demo figures only. The real pay structure is set by HR and payroll.</p>`}
+function ssView(){return ssBody()}
+const ACC=[{n:'Retail Bank A',port:'Retail collections',tgt:320000,f:1.02,agents:34,cr:34.5,crT:33,ptp:71,ptpT:70,next:6,issues:0},{n:'Retail Bank B',port:'Retail collections',tgt:210000,f:.93,agents:26,cr:31.8,crT:33,ptp:66,ptpT:70,next:12,issues:2},{n:'Fintech C',port:'SME collections',tgt:280000,f:1.07,agents:30,cr:36.1,crT:34,ptp:74,ptpT:72,next:20,issues:0},{n:'Telecom D',port:'Early stage',tgt:360000,f:.82,agents:46,cr:29.4,crT:32,ptp:62,ptpT:68,next:3,issues:3}];
+function amData(){const ex=expPct();return ACC.map(a=>({...a,coll:Math.round(a.tgt*ex/100*a.f),pace:a.f*100,sla:a.cr>=a.crT&&a.ptp>=a.ptpT}))}
+const slaChip=ok=>ok?'<span class="chip c-ok">SLA met</span>':'<span class="chip c-bad">SLA at risk</span>';
+S.amReq=[{n:'Retail Bank B',t:'Campaign',d:'Extend the settlement campaign by one week',status:'pending'},{n:'Telecom D',t:'Staffing',d:'Add 3 agents for month end',status:'pending'},{n:'Fintech C',t:'Script change',d:'New opening script from the client, from Monday',status:'pending'}];
+const na=()=>S.amReq.filter(r=>r.status==='pending').length;
+const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Commission'],['ss','Pay scheme']];
+function amDash(){const d=amData(),tg=d.reduce((a,x)=>a+x.tgt,0),co=d.reduce((a,x)=>a+x.coll,0),met=d.filter(x=>x.sla).length,iss=d.reduce((a,x)=>a+x.issues,0),att=d.filter(x=>!x.sla||x.pace<95||x.issues>0);
+return `<h2>My accounts</h2><div class="row"><div class="stat"><span>Clients</span><br><b>${d.length}</b></div><div class="stat"><span>SLA met</span><br><b>${met}/${d.length}</b></div><div class="stat"><span>Open issues</span><br><b>${iss}</b></div></div><div class="row" style="margin-top:12px"><div class="stat"><span>Collected so far</span><br><b>${n0(co/1000)}K</b> <span>of ${n0(tg/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,co/tg*100)}%"></i></div></div></div><h2>Needs attention</h2><div class="list">${att.map(x=>`<div class="item"><div class="t">${x.n}<small>${!x.sla?'Contact or promise to pay below target':'Pace '+Math.round(x.pace)+'% of plan'}${x.issues?' \u00b7 '+x.issues+' open issue'+(x.issues>1?'s':''):''}</small></div>${slaChip(x.sla)}</div>`).join('')||'<div class="empty">All accounts healthy</div>'}</div>`}
+function amClients(){const d=amData().sort((a,b)=>b.pace-a.pace);return `<h2>Client accounts</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.n}<small>${x.port} \u00b7 ${x.agents} agents \u00b7 contact ${x.cr.toFixed(1)}% (target ${x.crT}%) \u00b7 promise to pay ${x.ptp}% (target ${x.ptpT}%) \u00b7 review in ${x.next} days</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each client with where it should be by today\u2019s date.</p>`}
+function amReq(){return `<h2>Client requests</h2><div class="list">${S.amReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} \u00b7 ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="amDecide(${i},false)">Decline</button><button class="c-ok" onclick="amDecide(${i},true)">Accept</button></div></div>`:'').join('')||'<div class="empty">No client requests waiting</div>'}</div>`}
+Object.assign(ICON,{mo:ICON.perf,mc:ICON.tl,mr:ICON.ap,ss:ICON.letters});
+function amDecide(i,ok){S.amReq[i].status=ok?'approved':'rejected';toast(ok?'Accepted':'Declined');draw()}
+function decide(src,i,ok){const r=src==='o'?S.others[i]:S.leaves[i];r.status=ok?'approved':'rejected';save();toast((ok?'Approved ':'Rejected ')+(src==='o'?r.n:emp.name.split(' ')[0])+'’s request');draw()}
+function tlPerf(){const t=TEAM.slice().sort((a,b)=>b.kpi-a.kpi),avg=Math.round(t.reduce((a,x)=>a+x.kpi,0)/t.length);
+return `<h2>KPI score · this month</h2><div class="row"><div class="stat"><b>${avg}%</b><br><span>Team average</span></div><div class="stat"><b>${t.filter(a=>a.kpi<85).length}</b><br><span>Below 85%, need coaching</span></div></div><div class="list" style="margin-top:14px">${t.map(a=>`<div class="item"><div class="t">${a.n}<div class="bar"><i style="width:${a.kpi}%;${a.kpi<85?'background:var(--warn)':''}"></i></div></div><b>${a.kpi}%</b></div>`).join('')}</div>`}
+function tick(){const e=document.getElementById('clk');if(e)e.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}
+setInterval(tick,1000);
+function gp(){const h=now.getHours();return [h<12?'Good morning':h<18?'Good afternoon':'Good evening',ME.name&&!ME.admin?ME.name.split(' ')[0]:({emp:emp.name.split(' ')[0],tl:'Mariam',hr:'Nadia',it:'Tarek',om:'Hossam',sm:'Hesham',am:'Youmna',ad:'Admin'})[S.role]]}
+function greet(){const g=gp();document.getElementById('hi').textContent='Hi '+g[1];document.getElementById('hs').textContent=S.role==='emp'?'ID '+emp.id:({tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'})[S.role]}
+
+function punch(){const t=hm(new Date());if(!S.inT){S.inT=t;toast('Checked in at '+fmt(t))}else{S.outT=t;toast('Checked out at '+fmt(t))}save();draw()}
+function reqLeave(){const type=document.getElementById('lt').value,f=document.getElementById('lf').value,e=document.getElementById('le').value;
+if(!f||!e||e<f)return toast('Check the leave dates');const days=countDays(f,e);if(!days)return toast('That period is all weekend');
+if(TOTAL[type]&&TOTAL[type]-used(type)-pend(type)<days)return toast('Not enough balance');
+S.leaves.push({type,from:f,to:e,days,status:'pending'});save();toast('Request sent ('+days+' day'+(days>1?'s':'')+')');draw()}
+function reqLetter(){const type=document.getElementById('xt').value,to=document.getElementById('xo').value.trim()||WHOM;
+const l={type,to,date:TODAY,status:'pending'};S.letters.push(l);save();toast('Request sent to HR');draw()}
+
+function preview(i){const l=S.letters[i],j=new Date(emp.join+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('modal').innerHTML=`<div class="sheet"><div class="logo" style="margin-bottom:12px;width:max-content;padding:10px 16px"><div style="width:110px">${PARTS.map(x=>`<img src="${x}" alt="" style="height:auto;width:100%">`).join('')}</div></div><b>${esc(l.type)}</b><div class="letter">Date: ${new Date(l.date+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})}
+To: ${esc(l.to)}
+
+This is to certify that Mr. ${emp.name}, employee ID ${emp.id}, has been working at [Company Name] as ${emp.job} since ${j}, and is still employed as of the date of this letter.
+
+This letter was issued at the employee’s request, without any liability on the company.
+
+Human Resources
+(Demo template with fake data)</div><button class="btn" onclick="closeM()">Close</button></div>`;document.getElementById('modal').classList.add('show')}
+function demoInfo(){document.getElementById('modal').innerHTML='<div class="sheet"><b>DEMO VERSION — FOR TESTING ONLY</b><p class="note" style="font-size:15px;line-height:1.6">'+DEMO_TXT+'</p><button class="btn" onclick="closeM()">Close</button></div>';document.getElementById('modal').classList.add('show')}
+function closeM(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+draw();
+</script>
+<script>
+/* Home-screen app: keeps the installed copy current without a reinstall.
+   The worker lives in this folder and is registered with a relative path, so
+   its scope never reaches the rest of the site. Opening the file straight from
+   disk (file://) simply skips this. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  window.addEventListener('load', function () {
+    try {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    } catch (e) { /* ignore: no service worker support here */ }
+  });
+})();
+</script>
+</body>
+</html>
