@@ -255,12 +255,12 @@ const L='en-GB',KEY='ess-demo-v1';
 /* ---- access scope: one screen list per position, nothing shared ---- */
 const SCOPE={emp:['home','svc','att','leave','letters','it','pay','hub','more'],
 tl:['tl','ap','perf','cs','ss'],om:['od','ot','oa','cs','ss'],sm:['sd','so','sa','cs','ss'],
-am:['mo','mc','mr','cs','ss'],hr:['hd','hr','he','cs','ss'],it:['id','tk','as','cs','ss'],ad:['ac','cs','ss']};
+am:['mo','mc','mr','cs','ss'],hr:['hd','hr','he','cs','ss'],it:['id','tk','as','cs','ss'],ad:['ac','rp','cs','ss']};
 const DENY_MSG='You are not authorized to view this data';
 const ROLE_LABEL={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',hr:'HR',it:'IT',ad:'Admin'};
 const ROLE_FULL={emp:'Employee',tl:'Team Leader',om:'Operations Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'};
 const TABNAME={home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
-const canOpen=(t,role)=>!!t&&(SCOPE[role||S.role]||[]).indexOf(t)>-1;
+const canOpen=(t,role)=>{const r=role||S.role;if(!t)return false;if(r==='none')return t==='ns';return (SCOPE[r]||[]).indexOf(t)>-1};
 const DKEY='ess-denied-v1';
 let DENY=[];
 try{const d=JSON.parse(localStorage.getItem(DKEY)||'[]');if(Array.isArray(d))DENY=d.slice(0,8)}catch(e){}
@@ -325,31 +325,31 @@ function letters(){return `<h2>New letter request</h2><div class="form"><label>L
 
 const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
 const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
-function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq}[S.tab]();
+function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}syncPos();if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq,rp:posView,ns:noScreens}[S.tab]();
 const key=S.role+'|'+S.tab+'|'+(S.sub||'')+'|'+(S.cat||'')+'|'+(S.hm||'');const moved=key!==lastKey;lastKey=key;const view=document.getElementById('view');
 view.innerHTML=(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':'')+v+DEMO_FOOT;
 view.className=moved?(S.role==='emp'?'v-in emp':'v-in mgr'):'v-q';
-setNav(navFor());greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=({emp:'Employee',tl:'Team Leader',hr:'HR',it:'IT',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',ad:'Admin'})[S.role]+' ⇄';tick();afterRender(moved)}
+const _tabs=navFor();setNav(_tabs);document.getElementById('nav').style.display=_tabs.length?'':'none';greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=curPos().name+' ⇄';tick();afterRender(moved)}
 function go(t){
  if(!canOpen(t)){S.deny={role:S.role,tab:String(t||'')};logDeny(t);draw();scrollTo(0,0);return}
  S.deny=null;S.tab=t;draw();scrollTo(0,0)
 }
-function navFor(){return ({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role]}
+function navFor(){return ({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role]||[]}
 const LOCK='<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.6"/><path d="M8 10V7a4 4 0 018 0v3M12 14.6v2.6"/></svg>';
 function denied(){
  const d=S.deny||{role:S.role,tab:S.tab},view=document.getElementById('view');
- view.innerHTML='<section class="card deny"><div class="dic">'+LOCK+'</div><h2>'+DENY_MSG+'</h2><p class="note">This screen belongs to another position. You are signed in as '+(ROLE_FULL[d.role]||'Employee')+', so it stays closed.</p><button class="btn ghost" onclick="go(FIRST[S.role])">Back to my area</button><div class="meta">Attempt recorded in the admin log</div></section>'+DEMO_FOOT;
+ view.innerHTML='<section class="card deny"><div class="dic">'+LOCK+'</div><h2>'+DENY_MSG+'</h2><p class="note">This screen belongs to another position. You are signed in as '+(roleName(d.role)||'Employee')+', so it stays closed.</p><button class="btn ghost" onclick="go(FIRST[S.role])">Back to my area</button><div class="meta">Attempt recorded in the admin log</div></section>'+DEMO_FOOT;
  view.className=(S.role==='emp'&&!calm())?'v-in emp':'v-in mgr';
  setNav(navFor());
  const q=document.querySelector('.hi'),t=document.getElementById('tt');
  if(q)q.style.display='none';
  if(t){t.style.display='';t.textContent='Restricted'}
  const b=document.getElementById('role');
- if(b){b.style.display=ME.admin?'':'none';b.textContent=(ROLE_LABEL[S.role]||'Employee')+' \u21c4'}
+ if(b){b.style.display=ME.admin?'':'none';b.textContent=curPos().name+' ⇄'}
 }
 function tabName(t){return TABNAME[t]||String(t||'').toUpperCase()}
 function denyLog(){
- const rows=DENY.length?DENY.map(d=>'<div class="item"><div class="t">'+esc(ROLE_FULL[d.role]||d.role||'Unknown')+' tried '+esc(tabName(d.tab))+'<small>'+new Date(d.at).toLocaleString(L,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'</small></div><span class="chip c-bad">Denied</span></div>').join(''):'<div class="empty">No denied attempts</div>';
+ const rows=DENY.length?DENY.map(d=>'<div class="item"><div class="t">'+esc(roleName(d.role)||d.role||'Unknown')+' tried '+esc(tabName(d.tab))+'<small>'+new Date(d.at).toLocaleString(L,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'</small></div><span class="chip c-bad">Denied</span></div>').join(''):'<div class="empty">No denied attempts</div>';
  return '<h2>Denied attempts</h2><p class="note">A screen a position tries to open outside its own scope lands here. Nothing else happens to the person.</p><div class="list">'+rows+'</div>';
 }
 function fromHash(){const m=String(location.hash||'').match(/^#\/?([a-z]{2,4})$/);return m?m[1].toLowerCase():null}
@@ -447,7 +447,7 @@ function setSub(k){
 }
 function openM(html){const m=document.getElementById('modal');m.innerHTML=html;m.classList.remove('out');m.classList.add('show')}
 function cheer(){if(calm())return;const d=document.createElement('div');d.className='cheer';d.innerHTML='<span>\u2713</span>';document.body.appendChild(d);setTimeout(function(){d.remove()},950)}
-function swap(){if(!ME.admin)return;const o={emp:'tl',tl:'om',om:'sm',sm:'am',am:'hr',hr:'it',it:'ad',ad:'emp'};S.role=o[S.role];S.tab=FIRST[S.role];S.sub=null;S.cat=null;S.hm=null;S.ps=null;S.deny=null;draw();scrollTo(0,0)}
+function swap(){if(!ME.admin)return;const i=POS.findIndex(function(p){return p.id===S.pos});const n=POS[(i+1)%POS.length]||POS[0];if(!n)return;S.pos=n.id;S.role=n.base;S.tab=FIRST[S.role]||'ns';S.sub=null;S.cat=null;S.hm=null;S.ps=null;S.deny=null;draw();scrollTo(0,0)}
 const plus=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
 const seed=(n,type,a,b)=>({n,type,from:plus(a),to:plus(b),days:Math.max(1,countDays(plus(a),plus(b))),status:'pending'});
 S.others=[seed('Sara Hassan','annual',7,9),seed('Omar Khaled','casual',2,2),seed('Nour Ibrahim','sick',1,2)];
@@ -526,16 +526,120 @@ function omApprovals(){return `<h2>Escalations</h2><div class="list">${S.omReq.m
 function omDecide(i,ok){S.omReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
 setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){softView(omDash)}},4000);
 const ROLES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT'};
-const FIRST={emp:'home',tl:'tl',om:'od',sm:'sd',am:'mo',hr:'hd',it:'id',ad:'ac'};
+/* ---- positions ----
+   The demo ships eight. Whoever runs it can add, rename, reorder and remove
+   them from inside the app; that is saved on the device only, so a fresh copy
+   of the file still opens with the eight. A position's "base" is what decides
+   which screens it can reach, and a new one starts with none. */
+const BASES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'};
+const DEFPOS=[{id:'emp',name:'Employee',base:'emp'},{id:'tl',name:'Team Leader',base:'tl'},{id:'om',name:'Ops Manager',base:'om'},{id:'sm',name:'Senior Manager',base:'sm'},{id:'am',name:'Account Manager',base:'am'},{id:'hr',name:'HR',base:'hr'},{id:'it',name:'IT',base:'it'},{id:'ad',name:'Admin',base:'ad'}];
+const POSKEY='ess-positions-v1';
+let POS=(function(){try{const a=JSON.parse(localStorage.getItem(POSKEY)||'null');if(Array.isArray(a)){const seen={},out=[];a.forEach(function(p){if(!p||typeof p.id!=='string'||typeof p.name!=='string'||!p.name.trim()||!BASES[p.base]||seen[p.id])return;seen[p.id]=1;out.push({id:p.id,name:p.name.trim().slice(0,32),base:p.base})});if(out.length){const ad=out.filter(function(p){return p.id==='ad'})[0];if(ad){ad.base='ad';ad.name='Admin'}else out.push({id:'ad',name:'Admin',base:'ad'});return out}}}catch(e){}return DEFPOS.map(function(p){return {id:p.id,name:p.name,base:p.base}})}());
+const savePos=function(){try{localStorage.setItem(POSKEY,JSON.stringify(POS))}catch(e){}};
+const posOf=function(id){for(let i=0;i<POS.length;i++)if(POS[i].id===id)return POS[i];return null};
+const posName=function(id){const p=posOf(id);return p?p.name:(BASES[id]||id||'')};
+const baseOf=function(id){const p=posOf(id);return p?p.base:(BASES[id]?id:'none')};
+const curPos=function(){return posOf(S.pos)||POS.filter(function(p){return p.base===S.role})[0]||POS[0]||{id:'emp',name:'Employee',base:'emp'}};
+const roleName=function(r){return posName(r)||ROLE_FULL[r]||r||''};
+const roleTabs=function(){return {emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()}};
+const FIRST={emp:'home',tl:'tl',om:'od',sm:'sd',am:'mo',hr:'hd',it:'id',ad:'ac',none:'ns'};
 let ME={ready:false,id:null,name:'',admin:false,role:null,U:null,DB:null,staff:[],names:{}};
 Object.assign(ICON,{ac:ICON.tl});
 const gate=()=>!ME.ready?'<div class="empty">Loading…</div>':(!ME.admin&&!ME.role)?'<h2>No access yet</h2><p class="note">Your account has not been given a position in this app. Ask the app admin to add you.</p>':null;
-const ADTABS=()=>[['ac','Access'],['cs','Commission'],['ss','Pay scheme']];
+const ADTABS=()=>[['ac','Access'],['rp','Positions'],['cs','Commission'],['ss','Pay scheme']];
 function refresh(){const a=document.activeElement;if(a&&a.id==='acq')return;draw()}
-function asgHtml(){return ME.staff.map(x=>`<div class="item"><div class="t">${esc(ME.names[x.id]||'Loading…')}<small>${esc(ROLES[x.role]||x.role||'')}</small></div><div class="act"><button class="c-bad" onclick="acDel('${esc(x.id)}')">Remove</button></div></div>`).join('')||'<div class="empty">Nobody assigned yet</div>'}
-function acView(){return `<h2>People and positions</h2><p class="note">Each person opens the app straight into their own position. Anyone who is not listed sees no access.</p><div class="form"><label>Find a person</label><input id="acq" placeholder="Type a name" oninput="acSearch(this.value)"><div id="res"></div></div><h2>Assigned</h2><div class="list" id="asg">${asgHtml()}</div>`+denyLog()}
+function syncPos(){
+ let p=posOf(S.pos);
+ if(!p||p.base!==S.role)p=POS.filter(function(x){return x.base===S.role})[0];
+ if(!p)p=POS[0];
+ if(!p)return;
+ S.pos=p.id;S.role=p.base;
+ const t=roleTabs()[S.role]||[];
+ if(!t.some(function(x){return x[0]===S.tab}))S.tab=FIRST[S.role]||'ns';
+}
+function noScreens(){
+ const p=curPos();
+ return '<section class="card"><h3>'+esc(p.name)+'</h3><p class="note">This position was added here. Nothing sits behind it in this demo: no screens, no figures, no people. It is listed so the structure matches the real one, not to invent work for it.</p><p class="note">An admin can give it another position\u2019s screens, or remove it, under Positions.</p></section>';
+}
+function posOpts(){
+ const seen={},out=[];
+ POS.forEach(function(p){if(p.base==='ad'||seen[p.base])return;seen[p.base]=1;out.push('<option value="'+p.base+'">'+esc(p.name)+'</option>')});
+ return out.join('');
+}
+function posBaseTxt(p){
+ if(p.base==='none')return 'No screens behind it';
+ return 'Screens: '+BASES[p.base];
+}
+function posView(){
+ const rows=POS.map(function(p){
+  const lock=p.id==='ad';
+  const nm=lock?'<div class="t" style="flex:1 0 100%"><b>'+esc(p.name)+'</b><small>Built into the demo. Not editable.</small></div>'
+   :'<div class="t" style="flex:1 0 100%"><input value="'+esc(p.name)+'" maxlength="32" aria-label="Position name" onchange="posRename(\''+esc(p.id)+'\',this.value)"><small>'+esc(posBaseTxt(p))+'</small></div>';
+  const act=lock?'':'<div class="act"><button class="chip" style="border:0;cursor:pointer;font-family:inherit;background:var(--line)" onclick="posMove(\''+esc(p.id)+'\',-1)" aria-label="Move up">\u2191</button><button class="chip" style="border:0;cursor:pointer;font-family:inherit;background:var(--line)" onclick="posMove(\''+esc(p.id)+'\',1)" aria-label="Move down">\u2193</button><button class="chip c-bad" style="border:0;cursor:pointer;font-family:inherit" onclick="posDelAsk(\''+esc(p.id)+'\')">Remove</button></div>';
+  return '<div class="item" style="flex-wrap:wrap">'+nm+act+'</div>';
+ });
+ return '<h2>Positions</h2><p class="note">This is the structure the demo shows. Rename a position, move it up or down, remove one, or add your own, so it matches the real structure. Saved on this device only: the file everyone else opens still has the eight.</p><div class="list">'+rows.join('')+'</div><button class="row2" style="margin-top:14px" onclick="posAdd()"><span>+ Add a position</span></button><button class="row2" onclick="posResetAsk()"><span>Reset to the eight shipped positions</span></button>';
+}
+function posAdd(){
+ const seen={},opts=[];
+ POS.forEach(function(p){if(p.base==='ad'||seen[p.base])return;seen[p.base]=1;opts.push('<option value="'+p.base+'">'+esc(p.name)+' screens</option>')});
+ document.getElementById('modal').innerHTML='<div class="sheet"><b>Add a position</b><p class="note">A new position starts with no screens, so it cannot see anything it should not. Give it another position\u2019s screens if that is what the real structure does.</p><label>Name</label><input id="npName" placeholder="For example: Operations Supervisor" maxlength="32"><label>Screens</label><select id="npBase"><option value="none">No screens (nothing behind it yet)</option>'+opts.join('')+'</select><button class="btn" style="margin-top:16px" onclick="posAddGo()">Add position</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>';
+ document.getElementById('modal').classList.add('show');
+}
+function posAddGo(){
+ const n=document.getElementById('npName'),b=document.getElementById('npBase');
+ const name=(n&&n.value||'').trim().slice(0,32);
+ if(!name){toast('Give the position a name');return}
+ if(POS.some(function(p){return p.name.toLowerCase()===name.toLowerCase()})){toast('A position with that name already exists');return}
+ const id='p'+Date.now().toString(36);
+ POS.push({id:id,name:name,base:(b&&b.value)||'none'});
+ savePos();closeM();
+ S.pos=id;S.role=baseOf(id);S.tab=FIRST[S.role]||'ns';S.deny=null;
+ draw();toast('Position added');
+}
+function posRename(id,v){
+ const p=posOf(id);if(!p)return;
+ const name=String(v||'').trim().slice(0,32);
+ if(!name||name===p.name){draw();return}
+ if(POS.some(function(x){return x.id!==id&&x.name.toLowerCase()===name.toLowerCase()})){toast('Another position already has that name');draw();return}
+ p.name=name;savePos();draw();toast('Renamed');
+}
+function posMove(id,d){
+ const i=POS.findIndex(function(p){return p.id===id});if(i<0)return;
+ let j=i+d;
+ while(j>=0&&j<POS.length&&POS[j].id==='ad')j+=d;
+ if(j<0||j>=POS.length)return;
+ const x=POS.splice(i,1)[0];POS.splice(j,0,x);
+ savePos();draw();
+}
+function posDelAsk(id){
+ const p=posOf(id);if(!p)return;
+ if(id==='ad'){toast('Admin is built into the demo');return}
+ const w=(p.base!=='none'&&p.base===p.id)?'<p class="note">'+esc(p.name)+' carries the demo\u2019s '+esc(BASES[p.base])+' screens. Removing it takes those screens out of the switcher; nothing else in the demo changes.</p>':'<p class="note">This position is taken out of the list on this device. Reset brings the eight back.</p>';
+ document.getElementById('modal').innerHTML='<div class="sheet"><b>Remove '+esc(p.name)+'?</b>'+w+'<button class="btn" style="margin-top:16px" onclick="posDel(\''+esc(id)+'\')">Remove</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Keep it</button></div>';
+ document.getElementById('modal').classList.add('show');
+}
+function posDel(id){
+ if(id==='ad')return;
+ const i=POS.findIndex(function(p){return p.id===id});if(i<0)return;
+ POS.splice(i,1);savePos();closeM();
+ if(S.pos===id){S.pos=POS[0].id;S.role=POS[0].base;S.tab=FIRST[S.role]||'ns';S.deny=null}
+ draw();toast('Position removed');
+}
+function posResetAsk(){
+ document.getElementById('modal').innerHTML='<div class="sheet"><b>Reset to the eight shipped positions?</b><p class="note">Your added positions and renames go away, and the eight come back in their original order. Nothing else in the demo changes.</p><button class="btn" style="margin-top:16px" onclick="posReset()">Reset</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>';
+ document.getElementById('modal').classList.add('show');
+}
+function posReset(){
+ try{localStorage.removeItem(POSKEY)}catch(e){}
+ POS=DEFPOS.map(function(p){return {id:p.id,name:p.name,base:p.base}});
+ if(!posOf(S.pos)){S.pos='emp';S.role='emp';S.tab='home';S.deny=null}
+ closeM();draw();toast('Back to the eight shipped positions');
+}
+function asgHtml(){return ME.staff.map(x=>`<div class="item"><div class="t">${esc(ME.names[x.id]||'Loading…')}<small>${esc(posName(x.role))}</small></div><div class="act"><button class="c-bad" onclick="acDel('${esc(x.id)}')">Remove</button></div></div>`).join('')||'<div class="empty">Nobody assigned yet</div>'}
+function acView(){return `<h2>People and positions</h2><p class="note">Each person opens the app straight into their own position. Anyone who is not listed sees no access.</p><button class="row2" onclick="go('rp')"><span>The positions themselves</span><i>›</i></button><div class="form"><label>Find a person</label><input id="acq" placeholder="Type a name" oninput="acSearch(this.value)"><div id="res"></div></div><h2>Assigned</h2><div class="list" id="asg">${asgHtml()}</div>`+denyLog()}
 async function acNames(){if(!ME.U||!ME.staff.length)return;const ps=await ME.U.profiles(ME.staff.map(x=>x.id));ME.names={};ME.staff.forEach(x=>{ME.names[x.id]=(ps[x.id]&&ps[x.id].name)||'Unknown person'});const a=document.getElementById('asg');if(a)a.innerHTML=asgHtml()}
-async function acSearch(q){const r=document.getElementById('res');if(!r)return;if(!ME.U||q.trim().length<2){r.innerHTML='';return}const hits=await ME.U.search(q.trim());r.innerHTML=hits.map(h=>`<div class="item" style="padding:10px 0"><div class="t">${esc(h.name)}</div><select id="p_${esc(h.id)}" style="width:auto">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="chip c-ok" style="border:0;cursor:pointer;font-family:inherit" onclick="acSet('${esc(h.id)}')">Assign</button></div>`).join('')||'<div class="empty">No match</div>'}
+async function acSearch(q){const r=document.getElementById('res');if(!r)return;if(!ME.U||q.trim().length<2){r.innerHTML='';return}const hits=await ME.U.search(q.trim());r.innerHTML=hits.map(h=>`<div class="item" style="padding:10px 0"><div class="t">${esc(h.name)}</div><select id="p_${esc(h.id)}" style="width:auto">${posOpts()}</select><button class="chip c-ok" style="border:0;cursor:pointer;font-family:inherit" onclick="acSet('${esc(h.id)}')">Assign</button></div>`).join('')||'<div class="empty">No match</div>'}
 async function acSet(id){const el=document.getElementById('p_'+id);if(!el||!ME.DB)return;try{await ME.DB.collection('staff').doc(id).set({role:el.value,at:Date.now()});toast('Position assigned');document.getElementById('res').innerHTML='';document.getElementById('acq').value=''}catch(e){toast('Could not save')}}
 async function acDel(id){if(!ME.DB)return;try{await ME.DB.collection('staff').doc(id).delete();toast('Removed')}catch(e){toast('Could not remove')}}
 (async()=>{try{
@@ -584,7 +688,7 @@ const row=(fn,ic,n)=>`<button class="row2" onclick="${fn}"><span class="ti c1"><
 const b3=(fn,ic,n,c)=>`<button class="big3 ${c}" onclick="${fn}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg><b>${n}</b></button>`;
 return `<section class="card prof"><span class="av big">${ini}</span><div><b>${emp.name}</b><small>ID ${emp.id} \u00b7 ${emp.job}</small></div></section><div class="three">${b3("go('att')",'att','Attendance','c1')}${b3("go('leave')",'leave','Leave','c2')}${b3("go('letters')",'letters','Letters','c3')}</div><section class="card"><h3>Other services</h3>${row("go('it')",'tk','Support')}${row("openTool(4)",'ap','Speak up')}${row("openTool(5)",'tl','Referral form')}${row('toggleTheme()','more','Appearance: light or dark')}</section><p class="note" style="text-align:center">Employee Self Service \u00b7 demo version</p>`}
 function toggleTheme(){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
-const TITLES={att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme'};
+const TITLES={att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',ns:'Position'};
 function chrome(){const h=['home','tl','od','sd','mo','hd','id','ac'].includes(S.tab),q=document.querySelector('.hi'),t=document.getElementById('tt');q.style.display=h?'':'none';t.style.display=h?'none':'';t.textContent=TITLES[S.tab]||(([...TLTABS(),...OMTABS(),...SMTABS(),...AMTABS(),...HRTABS(),...ITTABS(),...ADTABS()].find(x=>x[0]===S.tab)||[])[1]||'').replace(/ \(\d+\)$/,'')}
 const SCH=[
 {r:'emp',p:'Agent',job:'Call Center Advisor',g:'G2',lo:900,hi:1200,car:.15,cola:.1,extra:[],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:300,rep:'Team Leader',mob:20,tax:.10},
@@ -622,8 +726,8 @@ function tlPerf(){const t=TEAM.slice().sort((a,b)=>b.kpi-a.kpi),avg=Math.round(t
 return `<h2>KPI score · this month</h2><div class="row"><div class="stat"><b>${avg}%</b><br><span>Team average</span></div><div class="stat"><b>${t.filter(a=>a.kpi<85).length}</b><br><span>Below 85%, need coaching</span></div></div><div class="list" style="margin-top:14px">${t.map(a=>`<div class="item"><div class="t">${a.n}<div class="bar"><i style="width:${a.kpi}%;${a.kpi<85?'background:var(--warn)':''}"></i></div></div><b>${a.kpi}%</b></div>`).join('')}</div>`}
 function tick(){const e=document.getElementById('clk');if(e)e.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}
 setInterval(tick,1000);
-function gp(){const h=now.getHours();return [h<12?'Good morning':h<18?'Good afternoon':'Good evening',ME.name&&!ME.admin?ME.name.split(' ')[0]:({emp:emp.name.split(' ')[0],tl:'Mariam',hr:'Nadia',it:'Tarek',om:'Hossam',sm:'Hesham',am:'Youmna',ad:'Admin'})[S.role]]}
-function greet(){const g=gp();document.getElementById('hi').textContent='Hi '+g[1];document.getElementById('hs').textContent=S.role==='emp'?'ID '+emp.id:({tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'})[S.role]}
+function gp(){const h=now.getHours();return [h<12?'Good morning':h<18?'Good afternoon':'Good evening',ME.name&&!ME.admin?ME.name.split(' ')[0]:({emp:emp.name.split(' ')[0],tl:'Mariam',hr:'Nadia',it:'Tarek',om:'Hossam',sm:'Hesham',am:'Youmna',ad:'Admin'})[S.role]||curPos().name]}
+function greet(){const g=gp();document.getElementById('hi').textContent='Hi '+g[1];document.getElementById('hs').textContent=S.role==='emp'?'ID '+emp.id:curPos().name}
 
 function punch(){const t=hm(new Date());if(!S.inT){S.inT=t;toast('Checked in at '+fmt(t))}else{S.outT=t;toast('Checked out at '+fmt(t))}S._pop=1;save();draw()}
 function reqLeave(){const type=document.getElementById('lt').value,f=document.getElementById('lf').value,e=document.getElementById('le').value;
