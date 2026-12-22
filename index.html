@@ -480,6 +480,95 @@ function lateMin(){return month().reduce((a,r)=>a+(r.s==='late'&&r.i?Math.max(0,
 function kpi(){const p={coll:collPts(LV.coll),q:qualPts(LV.q),pos:LV.pos>=16?10:0,abs:absPct()<=5?25:0,conf:LV.conf>=99.75?10:0},lm=lateMin(),gate=lm>10?5:0,sum=p.coll+p.q+p.pos+p.abs+p.conf;return {p,lm,gate,tot:Math.max(0,sum-gate)}}
 const CUR='USD';
 const money=n=>CUR+' '+Math.round(n).toLocaleString('en-US');
+/* USD to EGP: one live figure for the whole app.
+   ExchangeRate-API's free endpoint is read on every load (no key, open to the
+   browser, updated once a day). The last good rate and its date are kept in
+   localStorage, so the page still shows a real figure offline and when the
+   file is opened straight from disk. FX_SEED is only the placeholder used
+   before the first successful fetch. */
+const FX_URL='https://open.er-api.com/v6/latest/USD',FX_KEY='ess-fx-usd-egp',FX_SEED=53.9319;
+/* The day before. The live feed publishes today only, so the previous day is
+   taken from this device's own record of the same feed when it has one, and
+   otherwise from the free currency-api daily history files. Those are used
+   only when their own figure for today matches the live rate within FX_AGREE,
+   so a difference between two sources can never be read as movement. With
+   neither, no arrow is drawn at all: a missing figure beats a wrong one. */
+const FX_HIST=d=>'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@'+d+'/v1/currencies/usd.json',FX_AGREE=.05,FX_KEEP=10;
+let FX=FX_SEED,FXAT=null,FXNEXT=null,FXSTATE='seed';
+let FXDAY=null,FXHIST={},FXCHG=null;
+const fxNum=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});
+const fxWhen=()=>{if(!FXAT)return '';return new Date(FXAT).toLocaleString(L,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})};
+const fxTime=ms=>new Date(ms).toLocaleTimeString(L,{hour:'numeric',minute:'2-digit'});
+const fxSameDay=(a,b)=>{const x=new Date(a),y=new Date(b);return x.getFullYear()===y.getFullYear()&&x.getMonth()===y.getMonth()&&x.getDate()===y.getDate()};
+/* The feed publishes once a day, so the figure is only today's once the day's
+   publication is out. Until then the card calls it the last published rate and
+   gives its publication date, so a figure from yesterday never reads as today's. */
+const fxPubTxt=()=>{if(!FXAT)return 'reference figure, never published';
+  return fxSameDay(FXAT,Date.now())?'published today, '+fxTime(FXAT):'last published '+fxWhen()};
+const fxNextTitle=()=>FXNEXT?'Next update':'Updated daily';
+const fxNextTxt=()=>{if(!FXNEXT)return 'The feed publishes once a day; the next update time is not known here.';
+  const s=new Date(FXNEXT).toLocaleString(L,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),m=Math.round((FXNEXT-Date.now())/60000);
+  if(m>0)return 'Due '+s+', in '+(m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m')+'.';
+  return 'Was due '+s+', so a new figure should be out. Refresh to check.'};
+const fxChip=()=>FXSTATE==='live'?'<span class="chip c-ok">Live</span>':FXSTATE==='seed'?'<span class="chip c-warn">Reference</span>':'<span class="chip c-info">Saved</span>';
+const fxCredit='rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ExchangeRate-API</a>';
+const fxHintBase=()=>FXSTATE==='live'?'Kept on the device, so the figures still work offline.':FXSTATE==='stale'?'The rate feed could not be reached, so the last saved figure is showing.':'The rate feed could not be reached and nothing is saved yet, so a reference figure is showing.';
+const fxHint=()=>fxHintBase()+fxChangeNote();
+const fxStamp=()=>`<p class="note">1 USD = ${fxNum(FX)} EGP \u00b7 ${fxPubTxt()}${FXCHG?' \u00b7 '+fxDelta():''} \u00b7 ${fxCredit}</p>`;
+const fxBox=()=>`<div class="list"><div class="item"><div class="t">Exchange rate ${fxChip()}<small>1 USD = ${fxNum(FX)} EGP${FXCHG?' \u00b7 '+fxDelta():''} \u00b7 ${fxPubTxt()} \u00b7 ${fxCredit}</small></div><b>${fxNum(FX)}</b></div><div class="item"><div class="t">${fxNextTitle()}<small>${fxNextTxt()} ${fxHint()}</small></div><button class="chip c-info" style="border:0;cursor:pointer" onclick="fxRefresh(true)">Refresh</button></div></div>`;
+const egpOf=n=>'EGP '+Math.round(n*FX).toLocaleString('en-US');
+function fxRead(){try{const c=JSON.parse(localStorage.getItem(FX_KEY)||'null');if(c&&c.rate>0){FX=c.rate;FXAT=c.at||null;FXNEXT=c.next||null;FXDAY=c.day||null;FXSTATE='cached'}if(c&&c.days&&typeof c.days==='object')FXHIST=c.days}catch(e){}}
+function fxWrite(){try{localStorage.setItem(FX_KEY,JSON.stringify({rate:FX,at:FXAT,next:FXNEXT,day:FXDAY,days:FXHIST}))}catch(e){}}
+const fxDayOf=ms=>new Date(ms).toISOString().slice(0,10);
+const fxDayBefore=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)};
+const fxDayLbl=d=>new Date(d+'T00:00:00Z').toLocaleDateString(L,{day:'numeric',month:'short',timeZone:'UTC'});
+const fxKeep=()=>{const ks=Object.keys(FXHIST).sort();while(ks.length>FX_KEEP)delete FXHIST[ks.shift()]};
+const fxPiastres=n=>(Math.abs(n)*100).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fxDelta=()=>{if(!FXCHG)return '';
+  const v=FXCHG.d,flat=Math.abs(v)<.00005,up=v>0;
+  const col=flat?'var(--mute)':up?'var(--ok)':'var(--bad)';
+  const amt=flat?'no change':(up?'\u25B2':'\u25BC')+' '+fxPiastres(v)+' piastres';
+  return '<span style="white-space:nowrap"><span style="color:'+col+'">'+amt+'</span> <span style="color:var(--mute)">vs the '+fxDayLbl(FXCHG.date)+' publication</span></span>'};
+const fxChangeNote=()=>!FXCHG?'':FXCHG.src==='own'?' Both figures are from the same feed.':' The earlier figure is from a free daily history feed.';
+async function fxChange(){
+  if(!FXDAY){FXCHG=null;return fxPaint()}
+  const prev=fxDayBefore(FXDAY);
+  if(FXHIST[prev]>0){FXCHG={d:FX-FXHIST[prev],date:prev,src:'own'};return fxPaint()}
+  FXCHG=null;fxPaint();
+  try{
+    const r=await Promise.all([fetch(FX_HIST(FXDAY),{cache:'force-cache'}),fetch(FX_HIST(prev),{cache:'force-cache'})]);
+    if(!r[0].ok||!r[1].ok)throw new Error('history '+r[0].status+'/'+r[1].status);
+    const j=await Promise.all([r[0].json(),r[1].json()]);
+    const t=j[0]&&j[0].date===FXDAY?parseFloat(j[0].usd&&j[0].usd.egp):NaN;
+    const y=j[1]&&j[1].date===prev?parseFloat(j[1].usd&&j[1].usd.egp):NaN;
+    if(!(t>0&&y>0)||Math.abs(t-FX)>FX_AGREE)throw new Error('history not usable');
+    FXCHG={d:t-y,date:prev,src:'hist'};
+  }catch(e){FXCHG=null}
+  fxPaint();
+}
+function fxPaint(){if(['pay','cs','ss'].indexOf(S.tab)>-1&&!(document.activeElement&&document.activeElement.id==='fx'))draw()}
+let FXTIMER=null;
+function fxPlan(){if(FXTIMER)clearTimeout(FXTIMER);FXTIMER=null;if(!FXNEXT)return;const ms=FXNEXT+90000-Date.now();if(ms>0&&ms<12*3600*1000)FXTIMER=setTimeout(()=>fxRefresh(false),ms)}
+async function fxRefresh(loud){
+  try{
+    const r=await fetch(FX_URL,{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json(),v=j&&j.rates&&parseFloat(j.rates.EGP);
+    if(!(v>0))throw new Error('no EGP rate');
+    FX=v;FXAT=j.time_last_update_unix?j.time_last_update_unix*1000:Date.now();FXSTATE='live';
+    FXNEXT=j.time_next_update_unix?j.time_next_update_unix*1000:null;
+    FXDAY=fxDayOf(FXAT);FXHIST[FXDAY]=v;fxKeep();fxWrite();fxPaint();fxChange();fxPlan();
+    if(loud)toast('1 USD = '+fxNum(FX)+' EGP');
+    return true;
+  }catch(e){
+    FXSTATE=FXAT?'stale':'seed';
+    fxPaint();fxChange();
+    if(loud)toast('No connection, so the last saved rate is showing');
+    return false;
+  }
+}
+fxRead();fxPlan();fxRefresh(false);setInterval(()=>fxRefresh(false),6*60*60*1000);
+
 const PAY={basic:900,car:150,cola:90,ot:120,si:60,mobile:20};
 const amt2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 setInterval(()=>{sim();if(S.role==='emp'&&S.tab==='pay'){softView(pay)}},4000);
@@ -504,12 +593,12 @@ const n0=n=>Math.round(n).toLocaleString('en-US');
 const seg=()=>{const T=[['kpi','KPIs'],['comm','Commission'],['sal','Salary'],['scheme','Scheme']];return '<div class="seg haspill"><i class="sp"></i>'+T.map(([k,n])=>`<button class="${(S.sub||'kpi')===k?'on':''}" onclick="setSub('${k}')">${n}</button>`).join('')+'</div>'};
 function calc(){const K=kpi(),t=K.tot,base=commOf(LV.coll),com=K.gate?base*.95:base,nb=COMM.find(b=>b[0]>LV.coll),kv=PAY.basic*.4*t/100,gross=PAY.basic+PAY.car+PAY.cola+PAY.ot+com+kv,mf=gross*.0005,tax=(gross-PAY.si)*.118,net=gross-PAY.si-tax-PAY.mobile-mf;return {K,t,base,com,nb,kv,gross,mf,tax,net}}
 const snap=()=>{const k=calc();return `<h2>Month to date</h2><div class="row"><div class="stat"><span>Total KPI</span><br><b>${k.t.toFixed(0)}%</b></div><div class="stat"><span>Commission</span><br><b>${money(k.com)}</b></div></div><button class="btn ghost" style="margin-top:12px" onclick="go('pay')">View pay details</button>`};
-function scheme(cur){const T=[[0,0],...COMM];return `<h2>Commission scheme</h2><div class="list">${T.map((b,i)=>{const lab=i===0?'Below '+n0(T[1][0]):i===T.length-1?n0(b[0])+'+':n0(b[0])+' – '+n0(T[i+1][0]-1),st=i?b[1]-T[i-1][1]:0;return `<div class="item"${i===cur?' style="background:color-mix(in srgb,var(--brand) 10%,transparent)"':''}><div class="t">${lab} ${CUR}${i===cur?' <span class="chip c-ok">You are here</span>':''}</div><div style="text-align:end"><b>${money(b[1])}</b><br><small style="color:var(--mute)">${i?'+'+n0(st)+' over the band below':'Entry band'}</small></div></div>`}).join('')}</div><p class="note">Commission is set by the bucket your total monthly collection falls in. Lateness over 10 minutes in the month cuts it by 5%.</p>`}
+function scheme(cur){const T=[[0,0],...COMM];return `<h2>Commission scheme</h2><div class="list">${T.map((b,i)=>{const lab=i===0?'Below '+n0(T[1][0]):i===T.length-1?n0(b[0])+'+':n0(b[0])+' – '+n0(T[i+1][0]-1),st=i?b[1]-T[i-1][1]:0;return `<div class="item"${i===cur?' style="background:color-mix(in srgb,var(--brand) 10%,transparent)"':''}><div class="t">${lab} ${CUR}${i===cur?' <span class="chip c-ok">You are here</span>':''}</div><div style="text-align:end"><b>${money(b[1])}</b><br><small style="color:var(--mute)">${i?'+'+n0(st)+' over the band below':'Entry band'}</small></div></div>`}).join('')}</div><p class="note">Commission is set by the bucket your total monthly collection falls in. Lateness over 10 minutes in the month cuts it by 5%.</p>`+fxStamp()}
 function payKpi(c){const K=c.K,ap=absPct();return `<div class="row"><div class="stat"><b>${c.t.toFixed(0)}%</b><br><span>Total KPI · updated ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})}</span><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="list" style="margin-top:12px">${mr('Collection',CUR+' '+n0(LV.coll)+' · weight 45%',K.p.coll+' / 45',K.p.coll/45*100)}${mr('Quality','Target 94% · now '+LV.q.toFixed(1)+'% · weight 10%',K.p.q+' / 10',K.p.q*10)}${mr('Positive connect','Target 16% · now '+LV.pos.toFixed(1)+'% · weight 10%',K.p.pos+' / 10',K.p.pos*10)}${mr('Absenteeism','Target 5% or less · now '+ap.toFixed(1)+'% · weight 25%',K.p.abs+' / 25',K.p.abs*4)}${mr('Conformance','Target 99.75% · now '+LV.conf.toFixed(2)+'% · weight 10%',K.p.conf+' / 10',K.p.conf*10)}${K.gate?rr('Gatekeeper: tardiness ('+K.lm+' min late)','-5'):''}</div><h2>Scoring rules</h2><div class="list">${rr('Collection 15K–21K','15 pts')}${rr('Collection 21.1K–27K','25 pts')}${rr('Collection 27.1K–33K','35 pts')}${rr('Collection 33.1K–38.9K','40 pts')}${rr('Collection 39K','45 pts, +1 per extra 1K')}${rr('Tardiness over 10 min a month','-5 pts, -5% commission')}${rr('Under 90 accounts a day','-10%')}${rr('Valid dispute case','-10% of full score')}</div><p class="note">The last two are listed for reference. The app does not apply them yet.</p>`}
-function payComm(c){const T=[[0,0],...COMM],cur=T.filter(b=>LV.coll>=b[0]).length-1,nb=c.nb;return `<div class="row"><div class="stat"><span>Your commission</span><br><b>${money(c.com)}</b></div><div class="stat"><span>Collection</span><br><b>${n0(LV.coll)}</b><br><span>${CUR} collected</span></div></div><p class="note">${nb?CUR+' '+n0(nb[0]-LV.coll)+' more to reach '+CUR+' '+n0(nb[1]):'Top band reached'}${c.K.gate?' · 5% tardiness deduction applied':''}</p>`+scheme(cur)}
-function paySal(c){return `<h2>${now.toLocaleDateString(L,{month:'long',year:'numeric'})} · estimate</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(c.gross)}</b></div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(c.net)}</b></div></div><div class="list" style="margin-top:12px">${rr('Basic salary',amt2(PAY.basic))}${rr('Car allowance',amt2(PAY.car))}${rr('COLA',amt2(PAY.cola))}${rr('Overtime',amt2(PAY.ot))}${rr('Commission',amt2(c.com))}${rr('KPI variable',amt2(c.kv))}${rr('Total payment',amt2(c.gross),1)}${rr('Social insurance (employee)','-'+amt2(PAY.si))}${rr('Income tax (estimate)','-'+amt2(c.tax))}${rr('Mobile phone deduction','-'+amt2(PAY.mobile))}${rr('Staff welfare fund','-'+amt2(c.mf))}${rr('Net pay',amt2(c.net),1)}</div><p class="note">Based on results so far this month. Final amounts come from payroll after month end.</p>`}
-function pay(){const c=calc();return seg()+({kpi:payKpi,comm:payComm,sal:paySal,scheme:ssBody}[S.sub||'kpi'])(c)}
-function commView(){return scheme(-2)}
+function payComm(c){const T=[[0,0],...COMM],cur=T.filter(b=>LV.coll>=b[0]).length-1,nb=c.nb;return `<div class="row"><div class="stat"><span>Your commission</span><br><b>${money(c.com)}</b><br><span>≈ ${egpOf(c.com)}</span></div><div class="stat"><span>Collection</span><br><b>${n0(LV.coll)}</b><br><span>${CUR} collected</span></div></div><p class="note">${nb?CUR+' '+n0(nb[0]-LV.coll)+' more to reach '+CUR+' '+n0(nb[1]):'Top band reached'}${c.K.gate?' · 5% tardiness deduction applied':''}</p>`+scheme(cur)+fxStamp()}
+function paySal(c){return `<h2>${now.toLocaleDateString(L,{month:'long',year:'numeric'})} · estimate</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(c.gross)}</b><br><span>≈ ${egpOf(c.gross)}</span></div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(c.net)}</b><br><span>≈ ${egpOf(c.net)}</span></div></div><div class="list" style="margin-top:12px">${rr('Basic salary',amt2(PAY.basic))}${rr('Car allowance',amt2(PAY.car))}${rr('COLA',amt2(PAY.cola))}${rr('Overtime',amt2(PAY.ot))}${rr('Commission',amt2(c.com))}${rr('KPI variable',amt2(c.kv))}${rr('Total payment',amt2(c.gross),1)}${rr('Social insurance (employee)','-'+amt2(PAY.si))}${rr('Income tax (estimate)','-'+amt2(c.tax))}${rr('Mobile phone deduction','-'+amt2(PAY.mobile))}${rr('Staff welfare fund','-'+amt2(c.mf))}${rr('Net pay',amt2(c.net),1)}</div><p class="note">Based on results so far this month. Final amounts come from payroll after month end.</p>`+fxStamp()}
+function pay(){const c=calc();return fxBox()+seg()+({kpi:payKpi,comm:payComm,sal:paySal,scheme:ssBody}[S.sub||'kpi'])(c)}
+function commView(){return fxBox()+scheme(-2)}
 Object.assign(ICON,{od:ICON.perf,ot:ICON.tl,oa:ICON.ap});
 const OMT=[{tl:'Mariam Fouad',me:1,tgt:120000,f:.98},{tl:'Karim Adel',size:11,pres:10,kpi:88,tgt:150000,f:1},{tl:'Dina Samir',size:10,pres:9,kpi:91,tgt:140000,f:1.03},{tl:'Tamer Nabil',size:12,pres:10,kpi:79,tgt:150000,f:.74},{tl:'Rania Ali',size:10,pres:10,kpi:93,tgt:140000,f:1.1}];
 const OM={extra:0,today:18400,contact:34.2,onCall:34};
@@ -707,7 +796,7 @@ return (list.length>1?`<div class="chips" style="margin-top:12px">${list.map(x=>
 <h2>Deductions</h2><div class="list">${rr('Social insurance (employee)','11% of basic, up to USD 300')}${rr('Income tax','about '+(cur.tax*100).toFixed(1)+'% (estimate)')}${rr('Mobile phone',cur.mob?CUR+' '+n0(cur.mob):'None')}${rr('Staff welfare fund','0.05% of total payment')}</div>
 <h2>Example month</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(gross)}</b></div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(net)}</b></div></div><div class="list" style="margin-top:12px">${rr('Basic (mid range)',amt2(b))}${rr('Car allowance',amt2(car))}${rr('COLA',amt2(cola))}${cur.extra.map(e=>rr(e[0],amt2(e[1]))).join('')}${rr('KPI variable at 85%',amt2(kv))}${rr('Performance pay',amt2(cur.vx))}${rr('Total payment',amt2(gross),1)}${rr('Social insurance','-'+amt2(si))}${rr('Income tax (estimate)','-'+amt2(tax))}${rr('Mobile phone','-'+amt2(cur.mob))}${rr('Staff welfare fund','-'+amt2(mf))}${rr('Net pay',amt2(net),1)}</div>`+
 (all?`<h2>All positions</h2><div class="list">${SCH.map(x=>`<div class="item"><div class="t">${x.p}<small>${x.g} \u00b7 reports to ${x.rep}</small></div><b>${n0(x.lo)}\u2013${n0(x.hi)}</b></div>`).join('')}</div>`:'')+
-`<p class="note">Demo figures only. The real pay structure is set by HR and payroll.</p>`}
+`<p class="note">Demo figures only. The real pay structure is set by HR and payroll.</p>`+fxStamp()}
 function ssView(){return ssBody()}
 const ACC=[{n:'Retail Bank A',port:'Retail collections',tgt:320000,f:1.02,agents:34,cr:34.5,crT:33,ptp:71,ptpT:70,next:6,issues:0},{n:'Retail Bank B',port:'Retail collections',tgt:210000,f:.93,agents:26,cr:31.8,crT:33,ptp:66,ptpT:70,next:12,issues:2},{n:'Fintech C',port:'SME collections',tgt:280000,f:1.07,agents:30,cr:36.1,crT:34,ptp:74,ptpT:72,next:20,issues:0},{n:'Telecom D',port:'Early stage',tgt:360000,f:.82,agents:46,cr:29.4,crT:32,ptp:62,ptpT:68,next:3,issues:3}];
 function amData(){const ex=expPct();return ACC.map(a=>({...a,coll:Math.round(a.tgt*ex/100*a.f),pace:a.f*100,sla:a.cr>=a.crT&&a.ptp>=a.ptpT}))}
