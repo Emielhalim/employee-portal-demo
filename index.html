@@ -435,7 +435,7 @@ function reqLetter(){const type=document.getElementById('xt').value,to=document.
 const l={type,to,date:TODAY,status:'pending'};S.letters.push(l);save();toast('Request sent to HR');draw()}
 
 function preview(i){const l=S.letters[i],j=new Date(emp.join+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('modal').innerHTML=`<div class="sheet"><div class="logo" style="margin-bottom:12px;width:max-content;padding:10px 16px"><div style="width:110px">${PARTS.map(x=>`<img src="${x}" alt="" style="height:auto;width:100%">`).join('')}</div></div><b>${esc(l.type)}</b><div class="letter">Date: ${new Date(l.date+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})}
+document.getElementById('modal').innerHTML=`<div class="sheet"><div class="logo" style="margin-bottom:12px;width:max-content;padding:8px 12px"><div style="width:64px">${PARTS.map(x=>`<img src="${x}" alt="" style="height:auto;width:100%">`).join('')}</div></div><b>${esc(l.type)}</b><div class="letter">Date: ${new Date(l.date+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})}
 To: ${esc(l.to)}
 
 This is to certify that Mr. ${emp.name}, employee ID ${emp.id}, has been working at [Company Name] as ${emp.job} since ${j}, and is still employed as of the date of this letter.
