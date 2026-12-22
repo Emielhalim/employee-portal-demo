@@ -4,10 +4,10 @@
    the cache is refreshed with it; offline, the cache answers. A new sw.js takes
    over immediately instead of waiting for every tab to close.
 
-   The cache name only changes when a precached file (an icon, the manifest)
-   is replaced, so a phone drops the old copies instead of keeping them. */
+   The cache name changes on a release that should drop the old copies at once
+   (a new icon, the manifest, or a visual update to the app itself). */
 
-var CACHE = 'ess-app-v1';
+var CACHE = 'ess-app-v2';
 var FONT_CACHE = 'ess-fonts';
 
 var ROOT = new URL('./', self.location).href;

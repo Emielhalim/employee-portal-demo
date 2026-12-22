@@ -148,6 +148,67 @@ input,select,textarea{border-radius:16px}
 #splash .dm{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0;text-align:center;color:rgba(255,255,255,.88);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .pn{margin-top:16px;text-align:center;color:#fff;font:700 21px/1.35 "Plus Jakarta Sans",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* ===== Motion layer ===== */
+:root{--e:cubic-bezier(.22,.9,.28,1);--es:cubic-bezier(.34,1.5,.5,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@keyframes navPop{0%{transform:scale(.82)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes pillPop{0%{transform:scale(.9)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes ringOut{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 45%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+@keyframes liveDot{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,#12b34a 42%,transparent)}50%{box-shadow:0 0 0 5px transparent}}
+@keyframes sheetUp{from{transform:translateY(30px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheetDown{from{transform:none;opacity:1}to{transform:translateY(22px) scale(.98);opacity:0}}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+@keyframes veilOut{from{opacity:1}to{opacity:0}}
+@keyframes cheerIn{0%{transform:scale(.4);opacity:0}35%{transform:scale(1.06);opacity:1}55%{transform:scale(1)}78%{opacity:1}100%{transform:scale(1.02);opacity:0}}
+.bar i{transition:width .6s var(--e)}
+.ti{transition:transform .2s var(--es),background .2s}
+.btn,.tile,.tool,.row2,.big3,.chip,.circ,.rb,.gpill,.bill,.back{transition:transform .16s var(--es),background .18s,color .18s,box-shadow .2s,filter .18s}
+.btn:active,.tool:active,.row2:active,.big3:active,.circ:active,.bill:active{transform:scale(.97)}
+.tile:active .ti{transform:scale(.93)}
+.gpill{position:relative}
+.gpill:active{transform:scale(.965)}
+.gpill.pop{animation:pillPop .5s var(--es)}
+.gpill.pop::after{content:'';position:absolute;inset:-2px;border-radius:99px;pointer-events:none;animation:ringOut .75s ease-out both}
+#toast{transform:translate(-50%,12px) scale(.96);transition:opacity .2s,transform .3s var(--es)}
+#toast.show{transform:translate(-50%,0) scale(1)}
+.dot{animation:liveDot 2.6s ease-in-out infinite}
+nav button{position:relative;z-index:1;transition:color .2s}
+nav .ind{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;border-radius:28px;background:color-mix(in srgb,var(--brand) 11%,transparent);transition:transform .34s var(--e),width .26s var(--e),height .26s var(--e),opacity .2s}
+nav button.on{background:transparent}
+nav button.on svg{animation:navPop .34s var(--es)}
+.seg.haspill{position:relative}
+.seg .sp{position:absolute;left:0;top:3px;bottom:3px;width:0;border-radius:99px;background:var(--card);box-shadow:0 1px 4px -1px rgba(0,0,0,.18);transform:translateX(0);opacity:0;transition:transform .3s var(--e),width .24s var(--e),opacity .2s;z-index:0;pointer-events:none}
+.seg.haspill button{position:relative;z-index:1;background:none}
+.seg.haspill button.on{background:none;color:var(--ink)}
+#modal.show{animation:veilIn .2s ease both}
+#modal.show .sheet{animation:sheetUp .4s var(--es) both}
+#modal.out{animation:veilOut .18s ease both}
+#modal.out .sheet{animation:sheetDown .18s ease both}
+.cheer{position:fixed;inset:0;display:grid;place-items:center;z-index:130;pointer-events:none}
+.cheer span{width:96px;height:96px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center;font-size:46px;font-weight:800;box-shadow:0 20px 44px -20px rgba(0,0,0,.5);animation:cheerIn .9s var(--es) both}
+@media (hover:hover){.tile:hover .ti{transform:translateY(-2px)}}
+@media (min-width:960px){nav .ind{border-radius:12px}}
+@media (prefers-reduced-motion:no-preference){
+#view.v-in.emp>*{animation:rise .3s var(--e) both}
+#view.v-in.emp>*:nth-child(2){animation-delay:45ms}
+#view.v-in.emp>*:nth-child(3){animation-delay:90ms}
+#view.v-in.emp>*:nth-child(4){animation-delay:135ms}
+#view.v-in.emp>*:nth-child(5){animation-delay:180ms}
+#view.v-in.emp>*:nth-child(6){animation-delay:215ms}
+#view.v-in.emp>*:nth-child(n+7){animation-delay:245ms}
+#view.v-in.emp .scroller>.tile,#view.v-in.emp .grid>.tile{animation:popIn .36s var(--es) both;animation-delay:calc(70ms + var(--i,0)*38ms)}
+#view.v-in.emp .list>.item{animation:rise .26s var(--e) both;animation-delay:calc(40ms + var(--i,0)*26ms)}
+#view.v-in.emp>.seg{animation:none}
+#view.v-in.mgr>*{animation:fadeIn .16s linear both}
+}
+@media (prefers-reduced-motion:reduce){
+#view.v-in.emp>*,#view.v-in.mgr>*,#view.v-in.emp .tile,#view.v-in.emp .list>.item,.gpill.pop,.gpill.pop::after,.dot,nav button.on svg,#modal.show,#modal.show .sheet,#modal.out,#modal.out .sheet,.cheer span{animation:none!important}
+.bar i,#toast,nav .ind,.seg .sp,.btn,.tile,.tool,.row2,.big3,.chip,.circ,.rb,.gpill,.bill,.back,.ti{transition:none!important}
+}
+
 </style>
 <!-- Home-screen app (PWA). Relative paths keep the manifest and the service
      worker inside this folder, so the portfolio's worker at the site root is
@@ -245,9 +306,105 @@ function letters(){return `<h2>New letter request</h2><div class="form"><label>L
 
 const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
 const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
-function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role]}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq}[S.tab]();document.getElementById('view').innerHTML=(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':'')+v+DEMO_FOOT;
-document.getElementById('nav').innerHTML=({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role].map(([k,n])=>`<button class="${navOn(k)?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ICON[k]||ICON.pay}</svg>${n}</button>`).join('');greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=({emp:'Employee',tl:'Team Leader',hr:'HR',it:'IT',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',ad:'Admin'})[S.role]+' ⇄';tick()}
+function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role]}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq}[S.tab]();
+const key=S.role+'|'+S.tab+'|'+(S.sub||'')+'|'+(S.cat||'')+'|'+(S.hm||'');const moved=key!==lastKey;lastKey=key;const view=document.getElementById('view');
+view.innerHTML=(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':'')+v+DEMO_FOOT;
+view.className=moved?(S.role==='emp'?'v-in emp':'v-in mgr'):'v-q';
+setNav(({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role]);greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=({emp:'Employee',tl:'Team Leader',hr:'HR',it:'IT',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',ad:'Admin'})[S.role]+' ⇄';tick();afterRender(moved)}
 function go(t){S.tab=t;draw();scrollTo(0,0)}
+/* ---- motion runtime ---- */
+let lastKey='';
+const RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+const calm=()=>!!RM.matches;
+const PV={};
+function countTo(el,from,to,suf){const dur=520,t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function animVals(){
+ const view=document.getElementById('view');if(!view)return;
+ const k=lastKey,delight=S.role==='emp'&&!calm();
+ view.querySelectorAll('.bar i').forEach(function(el,i){
+  const t=el.style.width||'0%',key=k+'|b'+i,from=PV[key];PV[key]=t;
+  if(!delight){el.style.transition='none';el.style.width=t;return}
+  el.style.width=(from===undefined?'0%':from);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.width=t})});
+ });
+ view.querySelectorAll('.n').forEach(function(el,i){
+  const m=el.textContent.match(/^(\d[\d,]*)([\s\S]*)$/);if(!m)return;
+  const to=parseInt(m[1].replace(/,/g,''),10),key=k+'|n'+i,from=PV[key];PV[key]=to;
+  if(!delight)return;
+  countTo(el,from===undefined?0:from,to,m[2]);
+ });
+}
+function afterRender(moved){
+ const view=document.getElementById('view');if(!view)return;
+ segPill(true);
+ if(S.role==='emp'){
+  view.querySelectorAll('.tile').forEach(function(t){t.style.setProperty('--i',Math.min([].indexOf.call(t.parentNode.children,t),8))});
+  view.querySelectorAll('.list>.item').forEach(function(t){t.style.setProperty('--i',Math.min([].indexOf.call(t.parentNode.children,t),10))});
+ }
+ animVals();
+ if(S._pop){S._pop=0;const p=view.querySelector('.gpill');if(p&&!calm()){p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
+}
+function navPill(instant){
+ const nav=document.getElementById('nav');if(!nav)return;
+ const ind=nav.querySelector('.ind');if(!ind)return;
+ const b=nav.querySelector('button.on');
+ if(!b){ind.style.opacity='0';return}
+ const off=instant||calm();
+ if(off)ind.style.transition='none';
+ ind.style.opacity='1';
+ ind.style.width=b.offsetWidth+'px';
+ ind.style.height=b.offsetHeight+'px';
+ ind.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';
+ if(off){void ind.offsetWidth;ind.style.transition=''}
+}
+function segPill(instant){
+ const s=document.querySelector('#view .seg.haspill');if(!s)return;
+ const p=s.querySelector('.sp');if(!p)return;
+ const b=s.querySelector('button.on');
+ if(!b){p.style.opacity='0';return}
+ const off=instant||calm();
+ if(off)p.style.transition='none';
+ p.style.opacity='1';
+ p.style.width=b.offsetWidth+'px';
+ p.style.transform='translateX('+b.offsetLeft+'px)';
+ if(off){void p.offsetWidth;p.style.transition=''}
+}
+function setNav(list){
+ const nav=document.getElementById('nav');
+ const sig=list.map(function(x){return x[0]+':'+x[1]}).join('|');
+ if(nav.dataset.sig!==sig||!nav.querySelector('.ind')){
+  nav.dataset.sig=sig;
+  nav.innerHTML='<i class="ind"></i>'+list.map(function(x){return '<button class="'+(navOn(x[0])?'on':'')+'" onclick="go(\''+x[0]+'\')"><svg viewBox="0 0 24 24">'+(ICON[x[0]]||ICON.pay)+'</svg><span>'+x[1]+'</span></button>'}).join('');
+  navPill(true);
+  return;
+ }
+ const bs=nav.querySelectorAll('button');
+ for(let i=0;i<list.length&&i<bs.length;i++){
+  bs[i].classList.toggle('on',navOn(list[i][0]));
+  const sp=bs[i].querySelector('span');
+  if(sp&&sp.textContent!==list[i][1])sp.textContent=list[i][1];
+ }
+ navPill(false);
+}
+function softView(fn){const view=document.getElementById('view'),y=scrollY;view.className='v-q';view.innerHTML=fn()+DEMO_FOOT;scrollTo(0,y);segPill(true);animVals()}
+function setSub(k){
+ S.sub=k;
+ const view=document.getElementById('view'),segEl=view.querySelector('.seg.haspill');
+ if(!segEl){draw();return}
+ const T=[['kpi','KPIs'],['comm','Commission'],['sal','Salary'],['scheme','Scheme']],ci=Math.max(0,T.findIndex(function(x){return x[0]===k}));
+ [...segEl.querySelectorAll('button')].forEach(function(b,i){b.classList.toggle('on',i===ci)});
+ const body=({kpi:payKpi,comm:payComm,sal:paySal,scheme:ssBody})[k](calc());
+ let n=segEl.nextSibling;
+ while(n){const x=n.nextSibling;n.remove();n=x;}
+ segPill(false);
+ const tmp=document.createElement('div');tmp.innerHTML=body+DEMO_FOOT;
+ while(tmp.firstChild)view.appendChild(tmp.firstChild);
+ lastKey=S.role+'|'+S.tab+'|'+k+'|'+(S.cat||'')+'|'+(S.hm||'');
+ view.className=(S.role==='emp'&&!calm())?'v-in emp':'v-q';
+ animVals();
+}
+function openM(html){const m=document.getElementById('modal');m.innerHTML=html;m.classList.remove('out');m.classList.add('show')}
+function cheer(){if(calm())return;const d=document.createElement('div');d.className='cheer';d.innerHTML='<span>\u2713</span>';document.body.appendChild(d);setTimeout(function(){d.remove()},950)}
 function swap(){if(!ME.admin)return;const o={emp:'tl',tl:'om',om:'sm',sm:'am',am:'hr',hr:'it',it:'ad',ad:'emp'};S.role=o[S.role];S.tab=FIRST[S.role];draw();scrollTo(0,0)}
 const plus=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
 const seed=(n,type,a,b)=>({n,type,from:plus(a),to:plus(b),days:Math.max(1,countDays(plus(a),plus(b))),status:'pending'});
@@ -283,14 +440,14 @@ const CUR='USD';
 const money=n=>CUR+' '+Math.round(n).toLocaleString('en-US');
 const PAY={basic:900,car:150,cola:90,ot:120,si:60,mobile:20};
 const amt2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-setInterval(()=>{sim();if(S.role==='emp'&&S.tab==='pay'){const y=scrollY;document.getElementById('view').innerHTML=pay()+DEMO_FOOT;scrollTo(0,y)}},4000);
+setInterval(()=>{sim();if(S.role==='emp'&&S.tab==='pay'){softView(pay)}},4000);
 S.itTickets=[{n:'Omar Khaled',t:'Hardware',p:'Urgent',d:'Headset has no sound',status:'open'},{n:'Sara Hassan',t:'Access / Account',p:'Normal',d:'CRM password reset needed',status:'open'},{n:'Hana Samir',t:'Network',p:'Normal',d:'VPN disconnects every hour',status:'progress'}];
 const tks=()=>[...S.itTickets.map((x,i)=>({...x,src:'o',i})),...S.tickets.map((x,i)=>({...x,n:emp.name,src:'m',i}))];
 const nt=()=>tks().filter(x=>x.status!=='resolved').length;
 const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Commission'],['ss','Pay scheme']];
 const pchip=p=>`<span class="chip ${p==='Urgent'?'c-bad':p==='Low'?'c-info':'c-warn'}">${p}</span>`;
 function itForm(){return `<h2>Report an IT issue</h2><div class="form"><label>Category</label><select id="tc">${['Hardware','Software','Network','Access / Account','Other'].map(t=>`<option>${t}</option>`).join('')}</select><label>Priority</label><select id="tp"><option>Normal</option><option>Urgent</option><option>Low</option></select><label>What happened?</label><textarea id="td" rows="3"></textarea><button class="btn" onclick="reqTicket()">Submit ticket</button></div><h2>My tickets</h2><div class="list">${S.tickets.slice().reverse().map(x=>`<div class="item"><div class="t">${esc(x.t)} · ${esc(x.p)}<small>${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No tickets yet</div>'}</div>`}
-function reqTicket(){const d=document.getElementById('td').value.trim();if(!d)return toast('Describe the issue first');S.tickets.push({t:document.getElementById('tc').value,p:document.getElementById('tp').value,d,date:TODAY,status:'open'});save();toast('Ticket sent to IT');draw()}
+function reqTicket(){const d=document.getElementById('td').value.trim();if(!d)return toast('Describe the issue first');S.tickets.push({t:document.getElementById('tc').value,p:document.getElementById('tp').value,d,date:TODAY,status:'open'});save();toast('Ticket sent to IT');cheer();draw()}
 function itDash(){const a=tks(),c=s=>a.filter(x=>x.status===s).length,u=a.filter(x=>x.p==='Urgent'&&x.status!=='resolved');
 return `<h2>Support desk</h2><div class="row"><div class="stat"><b>${c('open')}</b><br><span>Open</span></div><div class="stat"><b>${c('progress')}</b><br><span>In progress</span></div><div class="stat"><b>${c('resolved')}</b><br><span>Resolved</span></div></div><h2>Urgent now</h2><div class="list">${u.map(x=>`<div class="item"><div class="t">${esc(x.n)}<small>${esc(x.t)} · ${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No urgent tickets</div>'}</div>`}
 function itTickets(){const a=tks().filter(x=>x.status!=='resolved');
@@ -302,7 +459,7 @@ function absPct(){const r=month();return r.length?r.filter(x=>x.s==='absent').le
 const mr=(n,sub,val,p)=>`<div class="item"><div class="t">${n}<small>${sub}</small><div class="bar"><i style="width:${clamp(p,0,100)}%"></i></div></div><b>${val}</b></div>`;
 const rr=(a,b,st)=>`<div class="item lead"><div class="t">${st?'<b>'+a+'</b>':a}</div><i class="ld"></i>${st?'<b>'+b+'</b>':b}</div>`;
 const n0=n=>Math.round(n).toLocaleString('en-US');
-const seg=()=>`<div class="seg">${[['kpi','KPIs'],['comm','Commission'],['sal','Salary'],['scheme','Scheme']].map(([k,n])=>`<button class="${(S.sub||'kpi')===k?'on':''}" onclick="S.sub='${k}';draw()">${n}</button>`).join('')}</div>`;
+const seg=()=>{const T=[['kpi','KPIs'],['comm','Commission'],['sal','Salary'],['scheme','Scheme']];return '<div class="seg haspill"><i class="sp"></i>'+T.map(([k,n])=>`<button class="${(S.sub||'kpi')===k?'on':''}" onclick="setSub('${k}')">${n}</button>`).join('')+'</div>'};
 function calc(){const K=kpi(),t=K.tot,base=commOf(LV.coll),com=K.gate?base*.95:base,nb=COMM.find(b=>b[0]>LV.coll),kv=PAY.basic*.4*t/100,gross=PAY.basic+PAY.car+PAY.cola+PAY.ot+com+kv,mf=gross*.0005,tax=(gross-PAY.si)*.118,net=gross-PAY.si-tax-PAY.mobile-mf;return {K,t,base,com,nb,kv,gross,mf,tax,net}}
 const snap=()=>{const k=calc();return `<h2>Month to date</h2><div class="row"><div class="stat"><span>Total KPI</span><br><b>${k.t.toFixed(0)}%</b></div><div class="stat"><span>Commission</span><br><b>${money(k.com)}</b></div></div><button class="btn ghost" style="margin-top:12px" onclick="go('pay')">View pay details</button>`};
 function scheme(cur){const T=[[0,0],...COMM];return `<h2>Commission scheme</h2><div class="list">${T.map((b,i)=>{const lab=i===0?'Below '+n0(T[1][0]):i===T.length-1?n0(b[0])+'+':n0(b[0])+' – '+n0(T[i+1][0]-1),st=i?b[1]-T[i-1][1]:0;return `<div class="item"${i===cur?' style="background:color-mix(in srgb,var(--brand) 10%,transparent)"':''}><div class="t">${lab} ${CUR}${i===cur?' <span class="chip c-ok">You are here</span>':''}</div><div style="text-align:end"><b>${money(b[1])}</b><br><small style="color:var(--mute)">${i?'+'+n0(st)+' over the band below':'Entry band'}</small></div></div>`}).join('')}</div><p class="note">Commission is set by the bucket your total monthly collection falls in. Lateness over 10 minutes in the month cuts it by 5%.</p>`}
@@ -325,7 +482,7 @@ const no=()=>S.omReq.filter(r=>r.status==='pending').length;
 const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Commission'],['ss','Pay scheme']];
 function omApprovals(){return `<h2>Escalations</h2><div class="list">${S.omReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} · ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="omDecide(${i},false)">Reject</button><button class="c-ok" onclick="omDecide(${i},true)">Approve</button></div></div>`:'').join('')||'<div class="empty">Nothing waiting for you</div>'}</div>`}
 function omDecide(i,ok){S.omReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
-setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){const y=scrollY;document.getElementById('view').innerHTML=omDash()+DEMO_FOOT;scrollTo(0,y)}},4000);
+setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){softView(omDash)}},4000);
 const ROLES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT'};
 const FIRST={emp:'home',tl:'tl',om:'od',sm:'sd',am:'mo',hr:'hd',it:'id',ad:'ac'};
 let ME={ready:false,id:null,name:'',admin:false,role:null,U:null,DB:null,staff:[],names:{}};
@@ -372,7 +529,7 @@ const news=()=>`<h2>Latest news</h2><div class="list">${POSTS.slice().sort(byMod
 function hub(){const cat=S.cat||'All',mode=S.hm||'latest',p=POSTS.filter(x=>cat==='All'||x.c.includes(cat)).sort(byMode(mode));
 return `<div class="feat"><small>Recognition</small><b>Star Program</b><span>Celebrating this month’s outstanding agents and team leaders</span></div><h2>Tools</h2><div class="tools">${TOOLS.map((t,i)=>`<button class="tool" onclick="openTool(${i})"><i>${t.n[0]}</i><span>${t.n}<small>${t.tag}</small></span></button>`).join('')}</div><h2>News</h2><div class="chips">${CATS.map((c,i)=>`<button class="${c===cat?'on':''}" onclick="S.cat=CATS[${i}];draw()">${c}</button>`).join('')}</div><div class="seg" style="margin-top:6px">${[['latest','Latest'],['popular','Popular'],['trending','Trending']].map(([k,n])=>`<button class="${mode===k?'on':''}" onclick="S.hm='${k}';draw()">${n}</button>`).join('')}</div><div class="list" style="margin-top:10px">${p.map(postRow).join('')||'<div class="empty">No posts in this category</div>'}</div><h2>Upcoming events</h2><div class="list">${EVENTS.map(e=>`<div class="item"><div class="t">${e.t}<small>${fd(plus(e.d))}</small></div><span class="chip c-warn">in ${e.d} days</span></div>`).join('')}</div><h2>Newcomers corner</h2><div class="list">${NEWC.map(n=>`<div class="item"><div class="t">${n.n}<small>${n.t} · joined ${fd(plus(n.d))}</small></div><span class="chip c-ok">Welcome</span></div>`).join('')}</div>`}
 function openTool(i){const t=TOOLS[i];if(t.go)return go(t.go);if(t.it){go('it');const e=document.getElementById('tc');if(e)e.value=t.it;return}
-document.getElementById('modal').innerHTML=`<div class="sheet"><b>${t.n}</b>${t.note?'<p class="note">'+t.note+'</p>':''}${t.fields.map(x=>`<label>${x}</label>${x==='Message'?'<textarea rows="4"></textarea>':'<input>'}`).join('')}<button class="btn" style="margin-top:16px" onclick="subTool(${i})">Submit</button></div>`;document.getElementById('modal').classList.add('show')}
+openM(`<div class="sheet"><b>${t.n}</b>${t.note?'<p class="note">'+t.note+'</p>':''}${t.fields.map(x=>`<label>${x}</label>${x==='Message'?'<textarea rows="4"></textarea>':'<input>'}`).join('')}<button class="btn" style="margin-top:16px" onclick="subTool(${i})">Submit</button></div>`)}
 function subTool(i){const els=[...document.querySelectorAll('#modal textarea,#modal input')];if(els.some(e=>!e.value.trim()))return toast('Please fill in all fields');closeM();toast(TOOLS[i].ok)}
 Object.assign(ICON,{svc:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'});
 const tile=(fn,ic,n,c)=>`<button class="tile" onclick="${fn}"><span class="ti ${c}"><svg viewBox="0 0 24 24">${ICON[ic]||ICON.pay}</svg></span><span>${n}</span></button>`;
@@ -426,16 +583,16 @@ setInterval(tick,1000);
 function gp(){const h=now.getHours();return [h<12?'Good morning':h<18?'Good afternoon':'Good evening',ME.name&&!ME.admin?ME.name.split(' ')[0]:({emp:emp.name.split(' ')[0],tl:'Mariam',hr:'Nadia',it:'Tarek',om:'Hossam',sm:'Hesham',am:'Youmna',ad:'Admin'})[S.role]]}
 function greet(){const g=gp();document.getElementById('hi').textContent='Hi '+g[1];document.getElementById('hs').textContent=S.role==='emp'?'ID '+emp.id:({tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'})[S.role]}
 
-function punch(){const t=hm(new Date());if(!S.inT){S.inT=t;toast('Checked in at '+fmt(t))}else{S.outT=t;toast('Checked out at '+fmt(t))}save();draw()}
+function punch(){const t=hm(new Date());if(!S.inT){S.inT=t;toast('Checked in at '+fmt(t))}else{S.outT=t;toast('Checked out at '+fmt(t))}S._pop=1;save();draw()}
 function reqLeave(){const type=document.getElementById('lt').value,f=document.getElementById('lf').value,e=document.getElementById('le').value;
 if(!f||!e||e<f)return toast('Check the leave dates');const days=countDays(f,e);if(!days)return toast('That period is all weekend');
 if(TOTAL[type]&&TOTAL[type]-used(type)-pend(type)<days)return toast('Not enough balance');
-S.leaves.push({type,from:f,to:e,days,status:'pending'});save();toast('Request sent ('+days+' day'+(days>1?'s':'')+')');draw()}
+S.leaves.push({type,from:f,to:e,days,status:'pending'});save();toast('Request sent ('+days+' day'+(days>1?'s':'')+')');cheer();draw()}
 function reqLetter(){const type=document.getElementById('xt').value,to=document.getElementById('xo').value.trim()||WHOM;
-const l={type,to,date:TODAY,status:'pending'};S.letters.push(l);save();toast('Request sent to HR');draw()}
+const l={type,to,date:TODAY,status:'pending'};S.letters.push(l);save();toast('Request sent to HR');cheer();draw()}
 
 function preview(i){const l=S.letters[i],j=new Date(emp.join+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('modal').innerHTML=`<div class="sheet"><div class="logo" style="margin-bottom:12px;width:max-content;padding:8px 12px"><div style="width:64px">${PARTS.map(x=>`<img src="${x}" alt="" style="height:auto;width:100%">`).join('')}</div></div><b>${esc(l.type)}</b><div class="letter">Date: ${new Date(l.date+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})}
+openM(`<div class="sheet"><div class="logo" style="margin-bottom:12px;width:max-content;padding:8px 12px"><div style="width:64px">${PARTS.map(x=>`<img src="${x}" alt="" style="height:auto;width:100%">`).join('')}</div></div><b>${esc(l.type)}</b><div class="letter">Date: ${new Date(l.date+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})}
 To: ${esc(l.to)}
 
 This is to certify that Mr. ${emp.name}, employee ID ${emp.id}, has been working at [Company Name] as ${emp.job} since ${j}, and is still employed as of the date of this letter.
@@ -443,9 +600,9 @@ This is to certify that Mr. ${emp.name}, employee ID ${emp.id}, has been working
 This letter was issued at the employee’s request, without any liability on the company.
 
 Human Resources
-(Demo template with fake data)</div><button class="btn" onclick="closeM()">Close</button></div>`;document.getElementById('modal').classList.add('show')}
-function demoInfo(){document.getElementById('modal').innerHTML='<div class="sheet"><b>DEMO VERSION — FOR TESTING ONLY</b><p class="note" style="font-size:15px;line-height:1.6">'+DEMO_TXT+'</p><button class="btn" onclick="closeM()">Close</button></div>';document.getElementById('modal').classList.add('show')}
-function closeM(){document.getElementById('modal').classList.remove('show')}
+(Demo template with fake data)</div><button class="btn" onclick="closeM()">Close</button></div>`)}
+function demoInfo(){openM('<div class="sheet"><b>DEMO VERSION — FOR TESTING ONLY</b><p class="note" style="font-size:15px;line-height:1.6">'+DEMO_TXT+'</p><button class="btn" onclick="closeM()">Close</button></div>')}
+function closeM(){const m=document.getElementById('modal');if(!m.classList.contains('show'))return;if(calm()){m.classList.remove('show','out');m.innerHTML='';return}m.classList.add('out');setTimeout(function(){m.classList.remove('show','out');m.innerHTML=''},210)}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 draw();
 </script>
