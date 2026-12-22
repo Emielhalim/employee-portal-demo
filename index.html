@@ -204,6 +204,12 @@ nav button.on svg{animation:navPop .34s var(--es)}
 #view.v-in.emp>.seg{animation:none}
 #view.v-in.mgr>*{animation:fadeIn .16s linear both}
 }
+.deny{text-align:center;padding:34px 22px 30px}
+.deny .dic{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--badb);color:var(--bad)}
+.deny .dic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.deny h2{margin:0 0 8px;font-size:21px}
+.deny .note{margin:0 auto 18px;max-width:34ch}
+.deny .meta{font-size:12px;color:var(--mute);margin-top:14px}
 @media (prefers-reduced-motion:reduce){
 #view.v-in.emp>*,#view.v-in.mgr>*,#view.v-in.emp .tile,#view.v-in.emp .list>.item,.gpill.pop,.gpill.pop::after,.dot,nav button.on svg,#modal.show,#modal.show .sheet,#modal.out,#modal.out .sheet,.cheer span{animation:none!important}
 .bar i,#toast,nav .ind,.seg .sp,.btn,.tile,.tool,.row2,.big3,.chip,.circ,.rb,.gpill,.bill,.back,.ti{transition:none!important}
@@ -243,9 +249,22 @@ nav button.on svg{animation:navPop .34s var(--es)}
 <script>
 const LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiM0YTNkOGYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjI0LjUiIHI9IjguNiIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik0xNi4yIDUxLjVjMC04LjcgNy4xLTE1LjggMTUuOC0xNS44czE1LjggNy4xIDE1LjggMTUuOHoiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=';
 const PARTS=[LOGO];
-const DEMO_TXT='This prototype is not connected to any live server, database, company system, or external service. All features, requests, and calculations are for demonstration only.';
+const DEMO_TXT='This prototype is not connected to any live server, database, company system, or external service. All features, requests, and calculations are for demonstration only. Access rules in this demo are enforced inside the app itself; a real deployment enforces them on the server.';
 const DEMO_FOOT='<p class="note demo-foot"><b>DEMO VERSION — FOR TESTING ONLY</b><br>'+DEMO_TXT+'</p>';
 const L='en-GB',KEY='ess-demo-v1';
+/* ---- access scope: one screen list per position, nothing shared ---- */
+const SCOPE={emp:['home','svc','att','leave','letters','it','pay','hub','more'],
+tl:['tl','ap','perf','cs','ss'],om:['od','ot','oa','cs','ss'],sm:['sd','so','sa','cs','ss'],
+am:['mo','mc','mr','cs','ss'],hr:['hd','hr','he','cs','ss'],it:['id','tk','as','cs','ss'],ad:['ac','cs','ss']};
+const DENY_MSG='You are not authorized to view this data';
+const ROLE_LABEL={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',hr:'HR',it:'IT',ad:'Admin'};
+const ROLE_FULL={emp:'Employee',tl:'Team Leader',om:'Operations Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'};
+const TABNAME={home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
+const canOpen=(t,role)=>!!t&&(SCOPE[role||S.role]||[]).indexOf(t)>-1;
+const DKEY='ess-denied-v1';
+let DENY=[];
+try{const d=JSON.parse(localStorage.getItem(DKEY)||'[]');if(Array.isArray(d))DENY=d.slice(0,8)}catch(e){}
+function logDeny(t){DENY=[{at:new Date().toISOString(),role:S.role,tab:String(t||'')}].concat(DENY).slice(0,8);try{localStorage.setItem(DKEY,JSON.stringify(DENY))}catch(e){}}
 document.getElementById('lg').src=PARTS[0];
 (function(){const sp=document.getElementById('splash');if(!sp)return;try{if(sessionStorage.getItem('ess-sp')){sp.remove();return}sessionStorage.setItem('ess-sp','1')}catch(e){}document.getElementById('s1').src=LOGO;const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.addEventListener('click',hide);setTimeout(hide,3700)})();
 const emp={name:'Ahmed Mohamed Ali',id:'10458',job:'Customer Service Agent',join:'2023-03-01'};
@@ -306,12 +325,35 @@ function letters(){return `<h2>New letter request</h2><div class="form"><label>L
 
 const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
 const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
-function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role]}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq}[S.tab]();
+function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq}[S.tab]();
 const key=S.role+'|'+S.tab+'|'+(S.sub||'')+'|'+(S.cat||'')+'|'+(S.hm||'');const moved=key!==lastKey;lastKey=key;const view=document.getElementById('view');
 view.innerHTML=(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':'')+v+DEMO_FOOT;
 view.className=moved?(S.role==='emp'?'v-in emp':'v-in mgr'):'v-q';
-setNav(({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role]);greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=({emp:'Employee',tl:'Team Leader',hr:'HR',it:'IT',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',ad:'Admin'})[S.role]+' ⇄';tick();afterRender(moved)}
-function go(t){S.tab=t;draw();scrollTo(0,0)}
+setNav(navFor());greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=({emp:'Employee',tl:'Team Leader',hr:'HR',it:'IT',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',ad:'Admin'})[S.role]+' ⇄';tick();afterRender(moved)}
+function go(t){
+ if(!canOpen(t)){S.deny={role:S.role,tab:String(t||'')};logDeny(t);draw();scrollTo(0,0);return}
+ S.deny=null;S.tab=t;draw();scrollTo(0,0)
+}
+function navFor(){return ({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role]}
+const LOCK='<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.6"/><path d="M8 10V7a4 4 0 018 0v3M12 14.6v2.6"/></svg>';
+function denied(){
+ const d=S.deny||{role:S.role,tab:S.tab},view=document.getElementById('view');
+ view.innerHTML='<section class="card deny"><div class="dic">'+LOCK+'</div><h2>'+DENY_MSG+'</h2><p class="note">This screen belongs to another position. You are signed in as '+(ROLE_FULL[d.role]||'Employee')+', so it stays closed.</p><button class="btn ghost" onclick="go(FIRST[S.role])">Back to my area</button><div class="meta">Attempt recorded in the admin log</div></section>'+DEMO_FOOT;
+ view.className=(S.role==='emp'&&!calm())?'v-in emp':'v-in mgr';
+ setNav(navFor());
+ const q=document.querySelector('.hi'),t=document.getElementById('tt');
+ if(q)q.style.display='none';
+ if(t){t.style.display='';t.textContent='Restricted'}
+ const b=document.getElementById('role');
+ if(b){b.style.display=ME.admin?'':'none';b.textContent=(ROLE_LABEL[S.role]||'Employee')+' \u21c4'}
+}
+function tabName(t){return TABNAME[t]||String(t||'').toUpperCase()}
+function denyLog(){
+ const rows=DENY.length?DENY.map(d=>'<div class="item"><div class="t">'+esc(ROLE_FULL[d.role]||d.role||'Unknown')+' tried '+esc(tabName(d.tab))+'<small>'+new Date(d.at).toLocaleString(L,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'</small></div><span class="chip c-bad">Denied</span></div>').join(''):'<div class="empty">No denied attempts</div>';
+ return '<h2>Denied attempts</h2><p class="note">A screen a position tries to open outside its own scope lands here. Nothing else happens to the person.</p><div class="list">'+rows+'</div>';
+}
+function fromHash(){const m=String(location.hash||'').match(/^#\/?([a-z]{2,4})$/);return m?m[1].toLowerCase():null}
+window.addEventListener('hashchange',function(){const t=fromHash();if(t)go(t)});
 /* ---- motion runtime ---- */
 let lastKey='';
 const RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
@@ -405,7 +447,7 @@ function setSub(k){
 }
 function openM(html){const m=document.getElementById('modal');m.innerHTML=html;m.classList.remove('out');m.classList.add('show')}
 function cheer(){if(calm())return;const d=document.createElement('div');d.className='cheer';d.innerHTML='<span>\u2713</span>';document.body.appendChild(d);setTimeout(function(){d.remove()},950)}
-function swap(){if(!ME.admin)return;const o={emp:'tl',tl:'om',om:'sm',sm:'am',am:'hr',hr:'it',it:'ad',ad:'emp'};S.role=o[S.role];S.tab=FIRST[S.role];draw();scrollTo(0,0)}
+function swap(){if(!ME.admin)return;const o={emp:'tl',tl:'om',om:'sm',sm:'am',am:'hr',hr:'it',it:'ad',ad:'emp'};S.role=o[S.role];S.tab=FIRST[S.role];S.sub=null;S.cat=null;S.hm=null;S.ps=null;S.deny=null;draw();scrollTo(0,0)}
 const plus=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
 const seed=(n,type,a,b)=>({n,type,from:plus(a),to:plus(b),days:Math.max(1,countDays(plus(a),plus(b))),status:'pending'});
 S.others=[seed('Sara Hassan','annual',7,9),seed('Omar Khaled','casual',2,2),seed('Nour Ibrahim','sick',1,2)];
@@ -449,7 +491,7 @@ const pchip=p=>`<span class="chip ${p==='Urgent'?'c-bad':p==='Low'?'c-info':'c-w
 function itForm(){return `<h2>Report an IT issue</h2><div class="form"><label>Category</label><select id="tc">${['Hardware','Software','Network','Access / Account','Other'].map(t=>`<option>${t}</option>`).join('')}</select><label>Priority</label><select id="tp"><option>Normal</option><option>Urgent</option><option>Low</option></select><label>What happened?</label><textarea id="td" rows="3"></textarea><button class="btn" onclick="reqTicket()">Submit ticket</button></div><h2>My tickets</h2><div class="list">${S.tickets.slice().reverse().map(x=>`<div class="item"><div class="t">${esc(x.t)} · ${esc(x.p)}<small>${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No tickets yet</div>'}</div>`}
 function reqTicket(){const d=document.getElementById('td').value.trim();if(!d)return toast('Describe the issue first');S.tickets.push({t:document.getElementById('tc').value,p:document.getElementById('tp').value,d,date:TODAY,status:'open'});save();toast('Ticket sent to IT');cheer();draw()}
 function itDash(){const a=tks(),c=s=>a.filter(x=>x.status===s).length,u=a.filter(x=>x.p==='Urgent'&&x.status!=='resolved');
-return `<h2>Support desk</h2><div class="row"><div class="stat"><b>${c('open')}</b><br><span>Open</span></div><div class="stat"><b>${c('progress')}</b><br><span>In progress</span></div><div class="stat"><b>${c('resolved')}</b><br><span>Resolved</span></div></div><h2>Urgent now</h2><div class="list">${u.map(x=>`<div class="item"><div class="t">${esc(x.n)}<small>${esc(x.t)} · ${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No urgent tickets</div>'}</div>`}
+return `<h2>Support desk</h2><div class="row"><div class="stat"><b>${c('open')}</b><br><span>Open</span></div><div class="stat"><b>${c('progress')}</b><br><span>In progress</span></div><div class="stat"><b>${c('resolved')}</b><br><span>Resolved</span></div></div><h2>Urgent now</h2><div class="list">${u.map(x=>`<div class="item"><div class="t">${esc(x.n)}<small>${esc(x.t)} · ${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No urgent tickets</div>'}</div>`+denyLog()}
 function itTickets(){const a=tks().filter(x=>x.status!=='resolved');
 return `<h2>Open tickets</h2><div class="list">${a.map(x=>`<div class="item"><div class="t">${esc(x.n)} ${pchip(x.p)}<small>${esc(x.t)} · ${esc(x.d)}</small></div><div class="act"><button class="${x.status==='open'?'c-info':'c-ok'}" onclick="tkStep('${x.src}',${x.i})">${x.status==='open'?'Start':'Resolve'}</button></div></div>`).join('')||'<div class="empty">Queue is clear</div>'}</div>`}
 function tkStep(s,i){const r=s==='o'?S.itTickets[i]:S.tickets[i];r.status=r.status==='open'?'progress':'resolved';save();toast(r.status==='progress'?'Ticket started':'Ticket resolved');draw()}
@@ -491,7 +533,7 @@ const gate=()=>!ME.ready?'<div class="empty">Loading…</div>':(!ME.admin&&!ME.r
 const ADTABS=()=>[['ac','Access'],['cs','Commission'],['ss','Pay scheme']];
 function refresh(){const a=document.activeElement;if(a&&a.id==='acq')return;draw()}
 function asgHtml(){return ME.staff.map(x=>`<div class="item"><div class="t">${esc(ME.names[x.id]||'Loading…')}<small>${esc(ROLES[x.role]||x.role||'')}</small></div><div class="act"><button class="c-bad" onclick="acDel('${esc(x.id)}')">Remove</button></div></div>`).join('')||'<div class="empty">Nobody assigned yet</div>'}
-function acView(){return `<h2>People and positions</h2><p class="note">Each person opens the app straight into their own position. Anyone who is not listed sees no access.</p><div class="form"><label>Find a person</label><input id="acq" placeholder="Type a name" oninput="acSearch(this.value)"><div id="res"></div></div><h2>Assigned</h2><div class="list" id="asg">${asgHtml()}</div>`}
+function acView(){return `<h2>People and positions</h2><p class="note">Each person opens the app straight into their own position. Anyone who is not listed sees no access.</p><div class="form"><label>Find a person</label><input id="acq" placeholder="Type a name" oninput="acSearch(this.value)"><div id="res"></div></div><h2>Assigned</h2><div class="list" id="asg">${asgHtml()}</div>`+denyLog()}
 async function acNames(){if(!ME.U||!ME.staff.length)return;const ps=await ME.U.profiles(ME.staff.map(x=>x.id));ME.names={};ME.staff.forEach(x=>{ME.names[x.id]=(ps[x.id]&&ps[x.id].name)||'Unknown person'});const a=document.getElementById('asg');if(a)a.innerHTML=asgHtml()}
 async function acSearch(q){const r=document.getElementById('res');if(!r)return;if(!ME.U||q.trim().length<2){r.innerHTML='';return}const hits=await ME.U.search(q.trim());r.innerHTML=hits.map(h=>`<div class="item" style="padding:10px 0"><div class="t">${esc(h.name)}</div><select id="p_${esc(h.id)}" style="width:auto">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="chip c-ok" style="border:0;cursor:pointer;font-family:inherit" onclick="acSet('${esc(h.id)}')">Assign</button></div>`).join('')||'<div class="empty">No match</div>'}
 async function acSet(id){const el=document.getElementById('p_'+id);if(!el||!ME.DB)return;try{await ME.DB.collection('staff').doc(id).set({role:el.value,at:Date.now()});toast('Position assigned');document.getElementById('res').innerHTML='';document.getElementById('acq').value=''}catch(e){toast('Could not save')}}
@@ -605,6 +647,7 @@ function demoInfo(){openM('<div class="sheet"><b>DEMO VERSION — FOR TESTING ON
 function closeM(){const m=document.getElementById('modal');if(!m.classList.contains('show'))return;if(calm()){m.classList.remove('show','out');m.innerHTML='';return}m.classList.add('out');setTimeout(function(){m.classList.remove('show','out');m.innerHTML=''},210)}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 draw();
+(function(){const t=fromHash();if(t)go(t)})();
 </script>
 <script>
 /* Home-screen app: keeps the installed copy current without a reinstall.
