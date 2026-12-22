@@ -6,10 +6,10 @@
 <title>Employee Self Service Portal (Demo)</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f3f5;--card:#ffffff;--ink:#17171c;--mute:#6f6f78;--line:#e7e7ec;--brand:#4a3d8f;--on:#fff;--ok:#1b7a49;--okb:#e3f3ea;--warn:#a85f00;--warnb:#fdf0dc;--bad:#b3261e;--badb:#fbe5e3;--info:#2a5d9f;--infob:#e5eefa;
+:root{--bg:#f3f3f5;--card:#ffffff;--ink:#17171c;--mute:#6f6f78;--line:#e7e7ec;--brand:#4a3d8f;--on:#fff;--ok:#1b7a49;--okb:#e3f3ea;--warn:#a85f00;--warnb:#fdf0dc;--bad:var(--brand);--badb:color-mix(in srgb,var(--brand) 9%,var(--card));--info:#2a5d9f;--infob:#e5eefa;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a14;--card:#171326;--ink:#eef0f7;--mute:#a3a0b8;--line:#2c2842;--brand:#9a8ce8;--ok:#5fcf93;--okb:#16301f;--warn:#f0b35a;--warnb:#3a2a10;--bad:#ff8a82;--badb:#3b1715;--info:#8db8f0;--infob:#162536}}
-:root[data-theme="dark"]{--bg:#0c0a14;--card:#171326;--ink:#eef0f7;--mute:#a3a0b8;--line:#2c2842;--brand:#9a8ce8;--ok:#5fcf93;--okb:#16301f;--warn:#f0b35a;--warnb:#3a2a10;--bad:#ff8a82;--badb:#3b1715;--info:#8db8f0;--infob:#162536}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a14;--card:#171326;--ink:#eef0f7;--mute:#a3a0b8;--line:#2c2842;--brand:#9a8ce8;--ok:#5fcf93;--okb:#16301f;--warn:#f0b35a;--warnb:#3a2a10;--bad:var(--brand);--badb:color-mix(in srgb,var(--brand) 9%,var(--card));--info:#8db8f0;--infob:#162536}}
+:root[data-theme="dark"]{--bg:#0c0a14;--card:#171326;--ink:#eef0f7;--mute:#a3a0b8;--line:#2c2842;--brand:#9a8ce8;--ok:#5fcf93;--okb:#16301f;--warn:#f0b35a;--warnb:#3a2a10;--bad:var(--brand);--badb:color-mix(in srgb,var(--brand) 9%,var(--card));--info:#8db8f0;--infob:#162536}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(900px 340px at 50% -120px,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%) no-repeat,var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,Arial,sans-serif;font-size:15px;line-height:1.55}
@@ -95,8 +95,8 @@ h2{font-size:20px;font-weight:800;margin:26px 4px 12px;display:block}h2::before{
 .card h3{font-size:19px;font-weight:800;margin:0 0 14px}
 .today{display:flex;flex-direction:column;gap:18px}.today .clock{font-size:30px;font-weight:800;margin:0}.today .date{margin:2px 0 0;color:var(--mute)}.punchinfo{margin:6px 0 0}
 .gpill{display:flex;align-items:center;justify-content:space-between;width:100%;height:64px;border:0;border-radius:99px;padding:0 8px 0 28px;color:#fff;font:700 17px inherit;font-family:inherit;background:linear-gradient(90deg,#3a2f7a,#1a1440);cursor:pointer}
-.gpill i{font-style:normal;width:48px;height:48px;border-radius:50%;background:#1b1118;display:grid;place-items:center;font-size:22px}
-.gpill.dark{background:linear-gradient(90deg,#2d2533,#12090f)}
+.gpill i{font-style:normal;width:48px;height:48px;border-radius:50%;background:#13111b;display:grid;place-items:center;font-size:22px}
+.gpill.dark{background:linear-gradient(90deg,#2d2533,#0a0912)}
 .gpill.done{background:var(--okb);color:var(--ok);justify-content:center;padding:0;cursor:default}
 .scroller{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
 .tile{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:600 13px inherit;font-family:inherit;text-align:center;cursor:pointer;padding:0;line-height:1.25}
