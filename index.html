@@ -913,7 +913,18 @@ const AR_RULES=[
 [/^(.+) to (.+) a month\.$/, function(m){return tr(m[1])+' إلى '+tr(m[2])+' شهريًا.'}],
 [/^1 (USD|EUR|GBP) = ([\d.]+) (EGP|SAR|AED) ·?$/, function(m){return '1 '+({USD:'دولار',EUR:'يورو',GBP:'جنيه إسترليني'})[m[1]]+' = '+m[2]+' '+({EGP:'جنيه',SAR:'ريال',AED:'درهم'})[m[3]]}],
 [/^in (\d+)h (\d+)m$/, function(m){return 'بعد '+m[1]+' س '+m[2]+' د'}],
-[/^· published today, (.+)$/, function(m){return '· نُشر اليوم، '+tr(m[1])}]
+[/^· published today, (.+)$/, function(m){return '· نُشر اليوم، '+tr(m[1])}],
+[/^Due (.+), in (.+)\.$/, function(m){return 'الاستحقاق '+tr(m[1])+'، بعد '+tr(m[2])}],
+[/^▲ ([\d.]+) piastres$/, function(m){return '▲ '+m[1]+' قرش'}],
+[/^no change$/, function(m){return 'بلا تغيير'}],
+[/^-(\d+)% of full score$/, function(m){return '-'+m[1]+'% من الدرجة الكاملة'}],
+[/^(\d{1,2}:\d{2}:\d{2}) (AM|PM)$/, function(m){return m[1]+' '+(m[2]==='AM'?'ص':'م')}],
+[/^(\d+)h (\d+)m\.?$/, function(m){return m[1]+' س '+m[2]+' د'}],
+[/^≈ EGP ([\d,]+)$/, function(m){return '≈ '+m[1]+' جنيه'}],
+[/^EGP ([\d,]+) more to reach EGP ([\d,]+)$/, function(m){return m[1]+' جنيه إضافية للوصول إلى '+m[2]+' جنيه'}],
+[/^EGP collected$/, function(m){return 'محصّل بالجنيه'}],
+[/^Due (.+), in (\d+)h (\d+)m\. (.+)$/, function(m){return 'الاستحقاق '+tr(m[1])+'، بعد '+m[2]+' س '+m[3]+' د · '+tr(m[4])}],
+[/^Bands for (\d+) positions, EGP ([\d,]+) to EGP ([\d,]+) a month\.$/, function(m){return 'نطاقات '+m[1]+' وظائف، من '+m[2]+' إلى '+m[3]+' جنيه شهريًا.'}]
 ];
 Object.assign(AR,{
 "United Arab Emirates":"الإمارات العربية المتحدة","Saudi Arabia":"السعودية",
@@ -959,7 +970,7 @@ Object.assign(AR,{
 });
 Object.assign(AR,{"Customer Service Agent":"موظف خدمة عملاء","Customer Service":"خدمة العملاء","reports to":"يتبع","To whom it may concern":"إلى من يهمه الأمر","HR Manager":"مدير الموارد البشرية","IT Manager":"مدير الدعم الفني","Dina’s team":"فريق دينا","Karim’s team":"فريق كريم","Operations":"العمليات","Total KPI":"إجمالي المؤشر","views":"مشاهدة","English":"English","Close":"إغلاق","Next":"التالي","Done":"تم","Date":"التاريخ","Notes (optional)":"ملاحظات (اختياري)","Add a comment":"أضف تعليقًا","Send":"إرسال","Post":"نشر","Cancel":"إلغاء","Remove":"حذف","Refresh":"تحديث","Preview":"معاينة","Start":"ابدأ","Skip":"تخطي","Submit request":"إرسال الطلب","Submit ticket":"إرسال التذكرة","Report an IT issue":"الإبلاغ عن مشكلة تقنية","Request HR Letter":"طلب خطاب من الموارد البشرية","Request a comm.":"طلب تعميم","Quick tools":"أدوات سريعة","Other services":"خدمات أخرى","Show the tour again":"إعادة الجولة التعريفية","Start over":"البدء من جديد","Reset to the nine shipped positions":"العودة إلى الوظائف التسع الأصلية"});
 Object.assign(AR,{"Collections":"التحصيل","Business overview":"نظرة عامة على الأعمال","Tamer Nabil’s team":"فريق تامر نبيل","Ahmed":"أحمد","Hesham":"هشام","Mariam":"مريم","Nadia":"نادية","Tarek":"طارق","Youmna":"يمنى","Salma":"سلمى","Hossam":"حسام","Waleed":"وليد","Dina":"دينا","Karim":"كريم","Mona":"منى","Sara":"سارة","Omar":"عمر","Nour":"نور","Hana":"هناء","Youssef":"يوسف","Jan":"يناير","Feb":"فبراير","Mar":"مارس","Apr":"أبريل","May":"مايو","Jun":"يونيو","Jul":"يوليو","Aug":"أغسطس","Sep":"سبتمبر","Oct":"أكتوبر","Nov":"نوفمبر","Dec":"ديسمبر"});
-Object.assign(AR,{"Step":"الخطوة","of":"من","of 100":"من 100","My month":"شهري",
+Object.assign(AR,{"Based on results so far this month. Final amounts come from payroll after month end.":"الأرقام مبنية على النتائج حتى الآن هذا الشهر، والمبالغ النهائية تأتي من الرواتب بعد إقفال الشهر.","Mobile phone deduction":"خصم الهاتف المحمول","You are here":"أنت هنا","Your commission":"عمولتك","estimate":"تقديري","Step":"الخطوة","of":"من","of 100":"من 100","My month":"شهري",
 "Kept on the device, so the figures still work offline.":"محفوظ على الجهاز، فالأرقام تعمل دون اتصال.",
 "The rate feed could not be reached, so the last saved figure is showing.":"لم يتم الوصول إلى تغذية الأسعار، لذا يظهر آخر رقم محفوظ.",
 "The rate feed could not be reached and nothing is saved yet, so a reference figure is showing.":"لم يتم الوصول إلى تغذية الأسعار ولا يوجد رقم محفوظ، لذا يظهر رقم مرجعي.",
@@ -1273,7 +1284,7 @@ function setNav(list){
  }
  navPill(false);
 }
-function softView(fn){const view=document.getElementById('view'),y=scrollY;view.className='v-q';view.innerHTML=fn()+DEMO_FOOT;scrollTo(0,y);segPill(true);animVals()}
+function softView(fn){const view=document.getElementById('view'),y=scrollY;view.className='v-q';view.innerHTML=fn()+DEMO_FOOT;scrollTo(0,y);segPill(true);animVals();localize(document.body)}
 function setSub(k){
  S.sub=k;
  const view=document.getElementById('view'),segEl=view.querySelector('.seg.haspill');
@@ -1288,7 +1299,7 @@ function setSub(k){
  while(tmp.firstChild)view.appendChild(tmp.firstChild);
  lastKey=S.role+'|'+S.tab+'|'+k+'|'+(S.cat||'')+'|'+(S.hm||'');
  view.className=(S.role==='emp'&&!calm())?'v-in emp':'v-q';
- animVals();
+ animVals();localize(document.body);
 }
 function openM(html){const m=document.getElementById('modal');m.innerHTML=html;m.classList.remove('out');m.classList.add('show');localize(m)}
 function cheer(){if(calm())return;const d=document.createElement('div');d.className='cheer';d.innerHTML='<span>\u2713</span>';document.body.appendChild(d);setTimeout(function(){d.remove()},950)}
