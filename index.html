@@ -141,6 +141,9 @@ label{text-transform:none;letter-spacing:0;font-size:13px}
 input,select,textarea{border-radius:16px}
 .stat{border:0;border-radius:22px;padding:16px;background:var(--card)}.stat b{font-size:26px;font-weight:800}
 .lead .t{flex:0 1 auto}.ld{flex:1;border-bottom:2px dotted var(--line);margin:0 12px;align-self:center;height:0}
+nav[data-n="6"] button{padding:6px 1px}
+nav[data-n="6"] button span{font-size:9.5px;line-height:1.15;letter-spacing:-.1px}
+nav[data-n="6"] svg{width:22px;height:22px}
 @media (max-width:959px){nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:40px;border:1px solid var(--line);box-shadow:0 16px 40px -14px rgba(36,29,82,.35)}nav button{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;padding:8px 0;border-radius:28px}nav button.on{background:color-mix(in srgb,var(--brand) 9%,transparent);color:var(--brand);font-weight:700}}
 @media (min-width:960px){nav button{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}.tile{width:auto}.scroller .tile{width:110px}}
 .demo{display:block;width:100%;margin:0 0 10px;padding:7px 10px;border:0;border-radius:99px;background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn);font:700 11px inherit;font-family:inherit;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
@@ -214,6 +217,63 @@ nav button.on svg{animation:navPop .34s var(--es)}
 #view.v-in.emp>*,#view.v-in.mgr>*,#view.v-in.emp .tile,#view.v-in.emp .list>.item,.gpill.pop,.gpill.pop::after,.dot,nav button.on svg,#modal.show,#modal.show .sheet,#modal.out,#modal.out .sheet,.cheer span{animation:none!important}
 .bar i,#toast,nav .ind,.seg .sp,.btn,.tile,.tool,.row2,.big3,.chip,.circ,.rb,.gpill,.bill,.back,.ti{transition:none!important}
 }
+/* ===== Who sees what, start over, first-run tour ===== */
+.foot-act{text-align:center;margin:12px 0 0}
+.resetbtn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 18px;color:var(--brand);font:700 14px inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px -12px rgba(0,0,0,.28);transition:transform .16s var(--es),box-shadow .2s}
+.resetbtn:active{transform:scale(.97)}
+.resetbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pmask{padding:20px 22px 18px}
+.pmask b{display:block;font-size:18px;font-weight:800;margin:0 0 6px}
+.pmask p{margin:0;font-size:14.5px;line-height:1.55}
+.pmcard{padding:16px 14px 18px}
+.pmcard h3{margin:0 0 6px}
+.privacy{list-style:none;padding:0;margin:0}
+.privacy li{position:relative;padding:0 0 0 20px;margin:0 0 9px;font-size:14.5px;line-height:1.45}
+.privacy li:last-child{margin-bottom:0}
+.privacy li::before{content:'';position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
+.pmcard .pmkey{margin-top:10px}
+.pmkey{display:flex;flex-wrap:wrap;gap:8px 16px;margin:2px 4px 6px;font-size:12px;color:var(--mute);font-weight:600}
+.pmkey span{display:inline-flex;align-items:center;gap:7px}
+.pmk{margin:0 4px 12px;font-size:12px}
+.pmsw{width:16px;height:16px;border-radius:6px;display:block;border:1px solid transparent}
+.pmframe{position:relative}
+.pmwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+@media (max-width:699px){.pmframe::after{content:'';position:absolute;top:1px;right:1px;bottom:1px;width:26px;border-radius:0 20px 20px 0;background:linear-gradient(90deg,transparent,var(--card) 65%);pointer-events:none}}
+table.pm{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+table.pm th,table.pm td{padding:11px 9px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.pm thead th{color:var(--mute);font-size:11.5px;font-weight:700;line-height:1.25;vertical-align:bottom;white-space:normal}
+table.pm thead th:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:3}
+table.pm tbody th{position:sticky;left:0;background:var(--card);text-align:left;font-weight:700;z-index:2;min-width:120px;cursor:pointer}
+table.pm tbody th small{display:block;color:var(--mute);font-weight:400;font-size:11px;line-height:1.3}
+table.pm tbody tr:last-child th,table.pm tbody tr:last-child td{border-bottom:0}
+table.pm tbody tr:active th{background:color-mix(in srgb,var(--ink) 5%,var(--card))}
+.pmc{font-weight:700}
+.pm-all{background:color-mix(in srgb,var(--brand) 14%,var(--card));color:var(--brand)}
+.pm-team{background:color-mix(in srgb,var(--info) 13%,var(--card));color:var(--info)}
+.pm-own{background:color-mix(in srgb,var(--ok) 11%,var(--card));color:var(--ok)}
+.pm-bands{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn)}
+.pm-none{color:var(--mute);font-weight:400}
+@media (max-width:480px){
+ table.pm th,table.pm td{padding:10px 5px;font-size:12px}
+ table.pm thead th{font-size:10.5px}
+ table.pm tbody th{min-width:84px;padding:10px 8px}
+ table.pm tbody th small{display:none}
+}
+@media (hover:hover){table.pm tbody tr:hover th{background:color-mix(in srgb,var(--ink) 4%,var(--card))}}
+#tour{position:fixed;inset:0;z-index:120;animation:fadeIn .22s ease both}
+#tour.out{animation:veilOut .2s ease both}
+#tour .tshine{position:fixed;display:none;border-radius:24px;border:2px solid var(--brand);box-shadow:0 0 0 9999px rgba(9,7,20,.5);pointer-events:none;transition:left .32s var(--e),top .32s var(--e),width .32s var(--e),height .32s var(--e)}
+#tour .tbox{position:fixed;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:28px;padding:20px 20px 14px;box-shadow:0 26px 54px -18px rgba(20,15,50,.55);animation:sheetUp .34s var(--es) both}
+#tour .tbox.top{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
+#tour .tbox.mid{bottom:auto;top:calc(50% - 110px)}
+#tour .tbox small{display:block;color:var(--mute);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 7px}
+#tour .tbox b{display:block;font-size:20px;font-weight:800;line-height:1.25;margin:0 0 6px}
+#tour .tbox p{margin:0 0 14px;color:var(--mute);font-size:14.5px;line-height:1.5}
+#tour .trow{display:flex;align-items:center;gap:8px}
+#tour .trow .btn{width:auto;flex:1;padding:13px 18px}
+#tour .tlink{background:none;border:0;color:var(--mute);font:600 14px inherit;font-family:inherit;padding:12px 10px;cursor:pointer}
+@media (min-width:700px){#tour .tbox{left:50%;right:auto;width:420px;margin-left:-210px;bottom:calc(28px + env(safe-area-inset-bottom,0px))}#tour .tbox.top{top:28px;bottom:auto}}
+@media (prefers-reduced-motion:reduce){#tour,#tour.out,#tour .tbox{animation:none!important}#tour .tshine{transition:none!important}}
 
 </style>
 <!-- Home-screen app (PWA). Relative paths keep the manifest and the service
@@ -250,16 +310,20 @@ nav button.on svg{animation:navPop .34s var(--es)}
 const LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiM0YTNkOGYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjI0LjUiIHI9IjguNiIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik0xNi4yIDUxLjVjMC04LjcgNy4xLTE1LjggMTUuOC0xNS44czE1LjggNy4xIDE1LjggMTUuOHoiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=';
 const PARTS=[LOGO];
 const DEMO_TXT='This prototype is not connected to any live server, database, company system, or external service. All features, requests, and calculations are for demonstration only. Access rules in this demo are enforced inside the app itself; a real deployment enforces them on the server.';
-const DEMO_FOOT='<p class="note demo-foot"><b>DEMO VERSION — FOR TESTING ONLY</b><br>'+DEMO_TXT+'</p>';
+const DEMO_FOOT='<p class="note demo-foot"><b>DEMO VERSION — FOR TESTING ONLY</b><br>'+DEMO_TXT+'</p><div class="foot-act"><button class="resetbtn" id="startover" onclick="resetAsk()"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3.1-6.8"/><path d="M3 4v5h5"/></svg>Start over</button></div>';
 const L='en-GB',KEY='ess-demo-v1';
 /* ---- access scope: one screen list per position, nothing shared ---- */
+/* every position keeps its own self-service screens as well as its work on
+   other people: SELF5 is added to each manager position below */
+const SELF5=['att','leave','letters','it','me'];
 const SCOPE={emp:['home','svc','att','leave','letters','it','pay','hub','more'],
-tl:['tl','ap','perf','cs','ss'],om:['od','ot','oa','cs','ss'],sm:['sd','so','sa','cs','ss'],
-am:['mo','mc','mr','cs','ss'],hr:['hd','hr','he','cs','ss'],it:['id','tk','as','cs','ss'],ad:['ac','rp','cs','ss']};
+tl:['tl','ap','perf','cs','ss'].concat(SELF5),om:['od','ot','oa','cs','ss'].concat(SELF5),sm:['sd','so','sa','cs','ss'].concat(SELF5),
+am:['mo','mc','mr','cs','ss'].concat(SELF5),hr:['hd','hr','he','cs','ss'].concat(SELF5),it:['id','tk','as','cs','ss'].concat(SELF5),ad:['ac','pm','rp','cs','ss'].concat(SELF5),
+ow:['ow','ope','orq','otk','orp','cs','ss'].concat(SELF5)};
 const DENY_MSG='You are not authorized to view this data';
-const ROLE_LABEL={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',hr:'HR',it:'IT',ad:'Admin'};
-const ROLE_FULL={emp:'Employee',tl:'Team Leader',om:'Operations Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'};
-const TABNAME={home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
+const ROLE_LABEL={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
+const ROLE_FULL={emp:'Employee',tl:'Team Leader',om:'Operations Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
+const TABNAME={home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',pm:'Who sees what',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
 const canOpen=(t,role)=>{const r=role||S.role;if(!t)return false;if(r==='none')return t==='ns';return (SCOPE[r]||[]).indexOf(t)>-1};
 const DKEY='ess-denied-v1';
 let DENY=[];
@@ -325,7 +389,7 @@ function letters(){return `<h2>New letter request</h2><div class="form"><label>L
 
 const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
 const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
-function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}syncPos();if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq,rp:posView,ns:noScreens}[S.tab]();
+function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}syncPos();if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,pm:pmView,me:meView,ow:owDash,ope:owPeople,orq:owReq,otk:owTk,orp:owRep,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq,rp:posView,ns:noScreens}[S.tab]();
 const key=S.role+'|'+S.tab+'|'+(S.sub||'')+'|'+(S.cat||'')+'|'+(S.hm||'');const moved=key!==lastKey;lastKey=key;const view=document.getElementById('view');
 view.innerHTML=(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':'')+v+DEMO_FOOT;
 view.className=moved?(S.role==='emp'?'v-in emp':'v-in mgr'):'v-q';
@@ -334,7 +398,7 @@ function go(t){
  if(!canOpen(t)){S.deny={role:S.role,tab:String(t||'')};logDeny(t);draw();scrollTo(0,0);return}
  S.deny=null;S.tab=t;draw();scrollTo(0,0)
 }
-function navFor(){return ({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()})[S.role]||[]}
+function navFor(){return ({emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS(),ow:OWTABS()})[S.role]||[]}
 const LOCK='<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.6"/><path d="M8 10V7a4 4 0 018 0v3M12 14.6v2.6"/></svg>';
 function denied(){
  const d=S.deny||{role:S.role,tab:S.tab},view=document.getElementById('view');
@@ -416,6 +480,7 @@ function setNav(list){
  const sig=list.map(function(x){return x[0]+':'+x[1]}).join('|');
  if(nav.dataset.sig!==sig||!nav.querySelector('.ind')){
   nav.dataset.sig=sig;
+  nav.dataset.n=list.length;
   nav.innerHTML='<i class="ind"></i>'+list.map(function(x){return '<button class="'+(navOn(x[0])?'on':'')+'" onclick="go(\''+x[0]+'\')"><svg viewBox="0 0 24 24">'+(ICON[x[0]]||ICON.pay)+'</svg><span>'+x[1]+'</span></button>'}).join('');
   navPill(true);
   return;
@@ -454,14 +519,14 @@ S.others=[seed('Sara Hassan','annual',7,9),seed('Omar Khaled','casual',2,2),seed
 const TEAM=[{n:'Ahmed Mohamed Ali',kpi:92,me:1},{n:'Sara Hassan',s:'present',i:'08:52',kpi:96},{n:'Omar Khaled',s:'late',i:'09:22',kpi:84},{n:'Mona Adel',s:'leave',kpi:90},{n:'Youssef Nabil',s:'absent',kpi:78},{n:'Nour Ibrahim',s:'present',i:'08:41',kpi:88},{n:'Hana Samir',s:'present',i:'08:58',kpi:94},{n:'Karim Fathy',s:'none',kpi:81}];
 const team=()=>TEAM.map(a=>a.me?{...a,s:S.inT?(S.inT>'09:10'?'late':'present'):'none',i:S.inT}:a);
 const np=()=>S.others.filter(r=>r.status==='pending').length+S.leaves.filter(l=>l.status==='pending').length;
-const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Commission'],['ss','Pay scheme']];
+const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function tlTeam(){const t=team(),c=k=>t.filter(a=>a.s===k).length,n=np(),cov=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today · ${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="row"><div class="stat"><b>${c('present')+c('late')}</b><br><span>In, of ${t.length}</span><div class="bar"><i style="width:${cov}%"></i></div></div><div class="stat"><b>${c('late')}</b><br><span>Late</span></div><div class="stat"><b>${c('absent')+c('leave')}</b><br><span>Absent / leave</span></div></div>${n?`<button class="btn" style="margin-top:14px" onclick="go('ap')">${n} request${n>1?'s':''} waiting for approval</button>`:''}<h2>My team</h2><div class="list">${t.map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):''}</small></div>${chip(a.s)}</div>`).join('')}</div>`}
 function tlApprovals(){const items=[];S.others.forEach((l,i)=>l.status==='pending'&&items.push({src:'o',i,n:l.n,l}));S.leaves.forEach((l,i)=>l.status==='pending'&&items.push({src:'m',i,n:emp.name,l}));
 return `<h2>Leave requests</h2><div class="list">${items.map(x=>`<div class="item"><div class="t">${x.n}<small>${TYPES[x.l.type]} · ${fd(x.l.from)} – ${fd(x.l.to)} · ${x.l.days} day${x.l.days>1?'s':''}</small></div><div class="act"><button class="c-bad" onclick="decide('${x.src}',${x.i},false)">Reject</button><button class="c-ok" onclick="decide('${x.src}',${x.i},true)">Approve</button></div></div>`).join('')||'<div class="empty">All caught up. No pending requests.</div>'}</div>`}
 S.hrLetters=[{n:'Sara Hassan',type:'Salary certificate',to:'Example Bank',date:TODAY,status:'pending'},{n:'Omar Khaled',type:'Letter to embassy',to:'Embassy of Italy',date:TODAY,status:'pending'}];
 const nl=()=>S.hrLetters.filter(r=>r.status==='pending').length+S.letters.filter(l=>l.status==='pending').length;
-const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Commission'],['ss','Pay scheme']];
+const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function hrDash(){const t=team(),c=k=>t.filter(a=>a.s===k).length,rate=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today</h2><div class="row"><div class="stat"><b>${t.length}</b><br><span>Employees (demo team)</span></div><div class="stat"><b>${rate}%</b><br><span>Attendance rate</span><div class="bar"><i style="width:${rate}%"></i></div></div></div><div class="row"><div class="stat"><b>${nl()}</b><br><span>Letters to issue</span></div><div class="stat"><b>${np()}</b><br><span>Leaves awaiting approval</span></div><div class="stat"><b>${c('late')}</b><br><span>Late today</span></div></div><h2>Needs attention</h2><div class="list">${t.filter(a=>a.s==='absent'||a.s==='late').map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):'No check-in'}</small></div>${chip(a.s)}</div>`).join('')||'<div class="empty">Nothing to flag today</div>'}</div>`}
 function hrReq(){const it=[];S.hrLetters.forEach((l,i)=>l.status==='pending'&&it.push({s:'h',i,n:l.n,l}));S.letters.forEach((l,i)=>l.status==='pending'&&it.push({s:'m',i,n:emp.name,l}));
@@ -575,7 +640,7 @@ setInterval(()=>{sim();if(S.role==='emp'&&S.tab==='pay'){softView(pay)}},4000);
 S.itTickets=[{n:'Omar Khaled',t:'Hardware',p:'Urgent',d:'Headset has no sound',status:'open'},{n:'Sara Hassan',t:'Access / Account',p:'Normal',d:'CRM password reset needed',status:'open'},{n:'Hana Samir',t:'Network',p:'Normal',d:'VPN disconnects every hour',status:'progress'}];
 const tks=()=>[...S.itTickets.map((x,i)=>({...x,src:'o',i})),...S.tickets.map((x,i)=>({...x,n:emp.name,src:'m',i}))];
 const nt=()=>tks().filter(x=>x.status!=='resolved').length;
-const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Commission'],['ss','Pay scheme']];
+const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 const pchip=p=>`<span class="chip ${p==='Urgent'?'c-bad':p==='Low'?'c-info':'c-warn'}">${p}</span>`;
 function itForm(){return `<h2>Report an IT issue</h2><div class="form"><label>Category</label><select id="tc">${['Hardware','Software','Network','Access / Account','Other'].map(t=>`<option>${t}</option>`).join('')}</select><label>Priority</label><select id="tp"><option>Normal</option><option>Urgent</option><option>Low</option></select><label>What happened?</label><textarea id="td" rows="3"></textarea><button class="btn" onclick="reqTicket()">Submit ticket</button></div><h2>My tickets</h2><div class="list">${S.tickets.slice().reverse().map(x=>`<div class="item"><div class="t">${esc(x.t)} · ${esc(x.p)}<small>${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No tickets yet</div>'}</div>`}
 function reqTicket(){const d=document.getElementById('td').value.trim();if(!d)return toast('Describe the issue first');S.tickets.push({t:document.getElementById('tc').value,p:document.getElementById('tp').value,d,date:TODAY,status:'open'});save();toast('Ticket sent to IT');cheer();draw()}
@@ -610,18 +675,18 @@ return `<h2>Live operations</h2><div class="row"><div class="stat"><span>Collect
 function omTeams(){const d=omData().sort((a,b)=>b.pace-a.pace);return `<h2>Teams · ${now.toLocaleDateString(L,{month:'long'})}</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.tl}<small>${x.pres}/${x.size} present · avg KPI ${x.kpi}% · ${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each team with where it should be by today’s date.</p>`}
 S.omReq=[{n:'Karim Adel',t:'Overtime',d:'Friday shift, 6 agents, 4 hours',status:'pending'},{n:'Dina Samir',t:'Long leave',d:'Hana Salem, 7 days',status:'pending'},{n:'Rania Ali',t:'Headcount',d:'2 extra agents for month end',status:'pending'}];
 const no=()=>S.omReq.filter(r=>r.status==='pending').length;
-const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Commission'],['ss','Pay scheme']];
+const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function omApprovals(){return `<h2>Escalations</h2><div class="list">${S.omReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} · ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="omDecide(${i},false)">Reject</button><button class="c-ok" onclick="omDecide(${i},true)">Approve</button></div></div>`:'').join('')||'<div class="empty">Nothing waiting for you</div>'}</div>`}
 function omDecide(i,ok){S.omReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
 setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){softView(omDash)}},4000);
 const ROLES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT'};
 /* ---- positions ----
-   The demo ships eight. Whoever runs it can add, rename, reorder and remove
+   The demo ships nine. Whoever runs it can add, rename, reorder and remove
    them from inside the app; that is saved on the device only, so a fresh copy
-   of the file still opens with the eight. A position's "base" is what decides
+   of the file still opens with the nine. A position's "base" is what decides
    which screens it can reach, and a new one starts with none. */
-const BASES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin'};
-const DEFPOS=[{id:'emp',name:'Employee',base:'emp'},{id:'tl',name:'Team Leader',base:'tl'},{id:'om',name:'Ops Manager',base:'om'},{id:'sm',name:'Senior Manager',base:'sm'},{id:'am',name:'Account Manager',base:'am'},{id:'hr',name:'HR',base:'hr'},{id:'it',name:'IT',base:'it'},{id:'ad',name:'Admin',base:'ad'}];
+const BASES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
+const DEFPOS=[{id:'emp',name:'Employee',base:'emp'},{id:'tl',name:'Team Leader',base:'tl'},{id:'om',name:'Ops Manager',base:'om'},{id:'sm',name:'Senior Manager',base:'sm'},{id:'am',name:'Account Manager',base:'am'},{id:'hr',name:'HR',base:'hr'},{id:'it',name:'IT',base:'it'},{id:'ad',name:'Admin',base:'ad'},{id:'ow',name:'Owner',base:'ow'}];
 const POSKEY='ess-positions-v1';
 let POS=(function(){try{const a=JSON.parse(localStorage.getItem(POSKEY)||'null');if(Array.isArray(a)){const seen={},out=[];a.forEach(function(p){if(!p||typeof p.id!=='string'||typeof p.name!=='string'||!p.name.trim()||!BASES[p.base]||seen[p.id])return;seen[p.id]=1;out.push({id:p.id,name:p.name.trim().slice(0,32),base:p.base})});if(out.length){const ad=out.filter(function(p){return p.id==='ad'})[0];if(ad){ad.base='ad';ad.name='Admin'}else out.push({id:'ad',name:'Admin',base:'ad'});return out}}}catch(e){}return DEFPOS.map(function(p){return {id:p.id,name:p.name,base:p.base}})}());
 const savePos=function(){try{localStorage.setItem(POSKEY,JSON.stringify(POS))}catch(e){}};
@@ -630,12 +695,15 @@ const posName=function(id){const p=posOf(id);return p?p.name:(BASES[id]||id||'')
 const baseOf=function(id){const p=posOf(id);return p?p.base:(BASES[id]?id:'none')};
 const curPos=function(){return posOf(S.pos)||POS.filter(function(p){return p.base===S.role})[0]||POS[0]||{id:'emp',name:'Employee',base:'emp'}};
 const roleName=function(r){return posName(r)||ROLE_FULL[r]||r||''};
-const roleTabs=function(){return {emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS()}};
-const FIRST={emp:'home',tl:'tl',om:'od',sm:'sd',am:'mo',hr:'hd',it:'id',ad:'ac',none:'ns'};
+const roleTabs=function(){return {emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS(),ow:OWTABS()}};
+const FIRST={emp:'home',tl:'tl',om:'od',sm:'sd',am:'mo',hr:'hd',it:'id',ad:'ac',ow:'ow',none:'ns'};
 let ME={ready:false,id:null,name:'',admin:false,role:null,U:null,DB:null,staff:[],names:{}};
-Object.assign(ICON,{ac:ICON.tl});
+Object.assign(ICON,{ac:ICON.tl,pm:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M9.5 10v10M15 10v10"/>',
+me:'<circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c0-4.2 3.3-6.6 7.4-6.6s7.4 2.4 7.4 6.6"/>',
+ow:'<path d="M12 3l9 5v2H3V8zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+ope:ICON.tl,orq:ICON.letters,otk:ICON.tk,orp:ICON.perf});
 const gate=()=>!ME.ready?'<div class="empty">Loading…</div>':(!ME.admin&&!ME.role)?'<h2>No access yet</h2><p class="note">Your account has not been given a position in this app. Ask the app admin to add you.</p>':null;
-const ADTABS=()=>[['ac','Access'],['rp','Positions'],['cs','Commission'],['ss','Pay scheme']];
+const ADTABS=()=>[['ac','Access'],['pm','Who sees what'],['rp','Positions'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function refresh(){const a=document.activeElement;if(a&&a.id==='acq')return;draw()}
 function syncPos(){
  let p=posOf(S.pos);
@@ -643,8 +711,10 @@ function syncPos(){
  if(!p)p=POS[0];
  if(!p)return;
  S.pos=p.id;S.role=p.base;
- const t=roleTabs()[S.role]||[];
- if(!t.some(function(x){return x[0]===S.tab}))S.tab=FIRST[S.role]||'ns';
+ /* A tab is allowed when it is one of the position's own screens (SCOPE), not
+    only when it is one of the five in the bottom bar: an employee's Attendance,
+    Leave, HR letters and IT help are screens too. */
+ if(!canOpen(S.tab))S.tab=FIRST[S.role]||'ns';
 }
 function noScreens(){
  const p=curPos();
@@ -667,7 +737,7 @@ function posView(){
   const act=lock?'':'<div class="act"><button class="chip" style="border:0;cursor:pointer;font-family:inherit;background:var(--line)" onclick="posMove(\''+esc(p.id)+'\',-1)" aria-label="Move up">\u2191</button><button class="chip" style="border:0;cursor:pointer;font-family:inherit;background:var(--line)" onclick="posMove(\''+esc(p.id)+'\',1)" aria-label="Move down">\u2193</button><button class="chip c-bad" style="border:0;cursor:pointer;font-family:inherit" onclick="posDelAsk(\''+esc(p.id)+'\')">Remove</button></div>';
   return '<div class="item" style="flex-wrap:wrap">'+nm+act+'</div>';
  });
- return '<h2>Positions</h2><p class="note">This is the structure the demo shows. Rename a position, move it up or down, remove one, or add your own, so it matches the real structure. Saved on this device only: the file everyone else opens still has the eight.</p><div class="list">'+rows.join('')+'</div><button class="row2" style="margin-top:14px" onclick="posAdd()"><span>+ Add a position</span></button><button class="row2" onclick="posResetAsk()"><span>Reset to the eight shipped positions</span></button>';
+ return '<h2>Positions</h2><p class="note">This is the structure the demo shows. Rename a position, move it up or down, remove one, or add your own, so it matches the real structure. Saved on this device only: the file everyone else opens still has the nine.</p><div class="list">'+rows.join('')+'</div><button class="row2" style="margin-top:14px" onclick="posAdd()"><span>+ Add a position</span></button><button class="row2" onclick="posResetAsk()"><span>Reset to the nine shipped positions</span></button>';
 }
 function posAdd(){
  const seen={},opts=[];
@@ -704,7 +774,7 @@ function posMove(id,d){
 function posDelAsk(id){
  const p=posOf(id);if(!p)return;
  if(id==='ad'){toast('Admin is built into the demo');return}
- const w=(p.base!=='none'&&p.base===p.id)?'<p class="note">'+esc(p.name)+' carries the demo\u2019s '+esc(BASES[p.base])+' screens. Removing it takes those screens out of the switcher; nothing else in the demo changes.</p>':'<p class="note">This position is taken out of the list on this device. Reset brings the eight back.</p>';
+ const w=(p.base!=='none'&&p.base===p.id)?'<p class="note">'+esc(p.name)+' carries the demo\u2019s '+esc(BASES[p.base])+' screens. Removing it takes those screens out of the switcher; nothing else in the demo changes.</p>':'<p class="note">This position is taken out of the list on this device. Reset brings the nine back.</p>';
  document.getElementById('modal').innerHTML='<div class="sheet"><b>Remove '+esc(p.name)+'?</b>'+w+'<button class="btn" style="margin-top:16px" onclick="posDel(\''+esc(id)+'\')">Remove</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Keep it</button></div>';
  document.getElementById('modal').classList.add('show');
 }
@@ -716,14 +786,14 @@ function posDel(id){
  draw();toast('Position removed');
 }
 function posResetAsk(){
- document.getElementById('modal').innerHTML='<div class="sheet"><b>Reset to the eight shipped positions?</b><p class="note">Your added positions and renames go away, and the eight come back in their original order. Nothing else in the demo changes.</p><button class="btn" style="margin-top:16px" onclick="posReset()">Reset</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>';
+ document.getElementById('modal').innerHTML='<div class="sheet"><b>Reset to the nine shipped positions?</b><p class="note">Your added positions and renames go away, and the nine come back in their original order. Nothing else in the demo changes.</p><button class="btn" style="margin-top:16px" onclick="posReset()">Reset</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>';
  document.getElementById('modal').classList.add('show');
 }
 function posReset(){
  try{localStorage.removeItem(POSKEY)}catch(e){}
  POS=DEFPOS.map(function(p){return {id:p.id,name:p.name,base:p.base}});
  if(!posOf(S.pos)){S.pos='emp';S.role='emp';S.tab='home';S.deny=null}
- closeM();draw();toast('Back to the eight shipped positions');
+ closeM();draw();toast('Back to the nine shipped positions');
 }
 function asgHtml(){return ME.staff.map(x=>`<div class="item"><div class="t">${esc(ME.names[x.id]||'Loading…')}<small>${esc(posName(x.role))}</small></div><div class="act"><button class="c-bad" onclick="acDel('${esc(x.id)}')">Remove</button></div></div>`).join('')||'<div class="empty">Nobody assigned yet</div>'}
 function acView(){return `<h2>People and positions</h2><p class="note">Each person opens the app straight into their own position. Anyone who is not listed sees no access.</p><button class="row2" onclick="go('rp')"><span>The positions themselves</span><i>›</i></button><div class="form"><label>Find a person</label><input id="acq" placeholder="Type a name" oninput="acSearch(this.value)"><div id="res"></div></div><h2>Assigned</h2><div class="list" id="asg">${asgHtml()}</div>`+denyLog()}
@@ -749,7 +819,7 @@ return `<h2>Business overview · ${now.toLocaleDateString(L,{month:'long'})}</h2
 function smOps(){const p=smData().sort((a,b)=>b.pace-a.pace);return `<h2>Portfolios</h2><div class="list">${p.map(x=>`<div class="item"><div class="t">${x.n}<small>Ops manager ${x.om} · ${x.pres}/${x.size} present · KPI ${x.kpi}% · attrition ${x.attr.toFixed(1)}%</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each portfolio with where it should be by today’s date.</p>`}
 S.smReq=[{n:'Hossam',t:'Budget',d:'Month-end overtime, 18K over budget',status:'pending'},{n:'Waleed',t:'Headcount',d:'Replace 4 leavers in Early stage',status:'pending'},{n:'Nadia (HR)',t:'Policy',d:'Update the commission scheme from next month',status:'pending'}];
 const ns=()=>S.smReq.filter(r=>r.status==='pending').length;
-const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Commission'],['ss','Pay scheme']];
+const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function smApprovals(){return `<h2>Waiting for your decision</h2><div class="list">${S.smReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} · ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="smDecide(${i},false)">Reject</button><button class="c-ok" onclick="smDecide(${i},true)">Approve</button></div></div>`:'').join('')||'<div class="empty">Nothing waiting for you</div>'}</div>`}
 function smDecide(i,ok){S.smReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
 Object.assign(ICON,{hub:'<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>'});
@@ -768,17 +838,17 @@ openM(`<div class="sheet"><b>${t.n}</b>${t.note?'<p class="note">'+t.note+'</p>'
 function subTool(i){const els=[...document.querySelectorAll('#modal textarea,#modal input')];if(els.some(e=>!e.value.trim()))return toast('Please fill in all fields');closeM();toast(TOOLS[i].ok)}
 Object.assign(ICON,{svc:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'});
 const tile=(fn,ic,n,c)=>`<button class="tile" onclick="${fn}"><span class="ti ${c}"><svg viewBox="0 0 24 24">${ICON[ic]||ICON.pay}</svg></span><span>${n}</span></button>`;
-const navOn=k=>S.tab===k||(S.role==='emp'&&k==='svc'&&['att','leave','letters','it'].includes(S.tab));
+const navOn=k=>S.tab===k||(S.role==='emp'&&k==='svc'&&['att','leave','letters','it'].includes(S.tab))||(S.role!=='emp'&&k==='me'&&['att','leave','letters','it'].includes(S.tab));
 function dots(e){const w=e.firstElementChild.offsetWidth+12,i=Math.round(e.scrollLeft/w);[...e.nextElementSibling.children].forEach((x,k)=>{x.className=k===i?'on':''})}
 function services(){const g=(t,items)=>`<section class="card"><h3>${t}</h3><div class="grid">${items.join('')}</div></section>`;
 return `<div class="ban b0 tall"><small>New</small><b>Request leave, letters and IT help in a few taps</b><span>Everything you need, in one place</span></div>`+g('Requests',[tile("go('leave')",'leave','Leave','c2'),tile("go('letters')",'letters','HR letters','c1'),tile("go('it')",'tk','IT help','c3'),tile("openTool(3)",'ap','HR inquiries','c4')])+g('My records',[tile("go('att')",'att','Attendance','c1'),tile("go('pay')",'pay','Pay and KPI','c2'),tile("go('hub')",'hub','News','c4')])+g('Support and ideas',[tile("openTool(4)",'ap','Speak up','c3'),tile("openTool(5)",'tl','Referral','c1'),tile("openTool(6)",'hub','Request a comm.','c2')])}
 function moreView(){const ini=emp.name.split(' ').map(x=>x[0]).slice(0,2).join('');
 const row=(fn,ic,n)=>`<button class="row2" onclick="${fn}"><span class="ti c1"><svg viewBox="0 0 24 24">${ICON[ic]||ICON.pay}</svg></span><span>${n}</span><i>\u203a</i></button>`;
 const b3=(fn,ic,n,c)=>`<button class="big3 ${c}" onclick="${fn}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg><b>${n}</b></button>`;
-return `<section class="card prof"><span class="av big">${ini}</span><div><b>${emp.name}</b><small>ID ${emp.id} \u00b7 ${emp.job}</small></div></section><div class="three">${b3("go('att')",'att','Attendance','c1')}${b3("go('leave')",'leave','Leave','c2')}${b3("go('letters')",'letters','Letters','c3')}</div><section class="card"><h3>Other services</h3>${row("go('it')",'tk','Support')}${row("openTool(4)",'ap','Speak up')}${row("openTool(5)",'tl','Referral form')}${row('toggleTheme()','more','Appearance: light or dark')}</section><p class="note" style="text-align:center">Employee Self Service \u00b7 demo version</p>`}
+return `<section class="card prof"><span class="av big">${ini}</span><div><b>${emp.name}</b><small>ID ${emp.id} \u00b7 ${emp.job}</small></div></section><div class="three">${b3("go('att')",'att','Attendance','c1')}${b3("go('leave')",'leave','Leave','c2')}${b3("go('letters')",'letters','Letters','c3')}</div><section class="card"><h3>Other services</h3>${row("go('it')",'tk','Support')}${row("openTool(4)",'ap','Speak up')}${row("openTool(5)",'tl','Referral form')}${row('toggleTheme()','more','Appearance: light or dark')}</section>${accessLog()}<section class="card"><h3>This demo</h3>${row('tourStart()','hub','Show the tour again')}${row('resetAsk()','ap','Start over')}</section><p class="note" style="text-align:center">Employee Self Service \u00b7 demo version</p>`}
 function toggleTheme(){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
-const TITLES={att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',ns:'Position'};
-function chrome(){const h=['home','tl','od','sd','mo','hd','id','ac'].includes(S.tab),q=document.querySelector('.hi'),t=document.getElementById('tt');q.style.display=h?'':'none';t.style.display=h?'none':'';t.textContent=TITLES[S.tab]||(([...TLTABS(),...OMTABS(),...SMTABS(),...AMTABS(),...HRTABS(),...ITTABS(),...ADTABS()].find(x=>x[0]===S.tab)||[])[1]||'').replace(/ \(\d+\)$/,'')}
+const TITLES={att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',pm:'Who sees what',me:'Me',ow:'Overview',ope:'People',orq:'Requests',otk:'Tickets',orp:'Reports',ns:'Position'};
+function chrome(){const h=['home','tl','od','sd','mo','hd','id','ac'].includes(S.tab),q=document.querySelector('.hi'),t=document.getElementById('tt');q.style.display=h?'':'none';t.style.display=h?'none':'';t.textContent=TITLES[S.tab]||(([...TLTABS(),...OMTABS(),...SMTABS(),...AMTABS(),...HRTABS(),...ITTABS(),...ADTABS(),...OWTABS()].find(x=>x[0]===S.tab)||[])[1]||'').replace(/ \(\d+\)$/,'')}
 const SCH=[
 {r:'emp',p:'Agent',job:'Call Center Advisor',g:'G2',lo:900,hi:1200,car:.15,cola:.1,extra:[],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:300,rep:'Team Leader',mob:20,tax:.10},
 {r:'emp',p:'Senior Agent',job:'Senior Call Center Advisor',g:'G3',lo:1200,hi:1550,car:.15,cola:.1,extra:[['Mentoring allowance',120]],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:500,rep:'Team Leader',mob:20,tax:.11},
@@ -788,7 +858,7 @@ const SCH=[
 {r:'sm',p:'Senior Manager',job:'Senior Operations Manager',g:'G7',lo:5200,hi:7000,car:1200,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Annual bonus, up to 2 times monthly basic',vx:1000,rep:'Director',mob:0,tax:.18},
 {r:'hr',p:'HR Specialist',job:'HR Specialist',g:'G3',lo:1500,hi:2100,car:.15,cola:.1,extra:[],ot:'Not eligible',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'HR Manager',mob:0,tax:.11},
 {r:'it',p:'IT Support Engineer',job:'IT Support Engineer',g:'G4',lo:1800,hi:2500,car:.15,cola:.1,extra:[['On-call allowance',150]],ot:'Eligible for on-call work',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'IT Manager',mob:0,tax:.12}];
-function ssBody(){const all=S.role==='hr'||S.role==='ad',list=all?SCH:SCH.filter(x=>x.r===S.role),cur=list.find(x=>x.p===S.ps)||list[0],b=Math.round((cur.lo+cur.hi)/2),car=cur.car<=1?b*cur.car:cur.car,cola=b*cur.cola,ex=cur.extra.reduce((a,e)=>a+e[1],0),kv=b*cur.kpi*.85,gross=b+car+cola+ex+kv+cur.vx,si=Math.min(b*.11,300),tax=(gross-si)*cur.tax,mf=gross*.0005,net=gross-si-tax-cur.mob-mf;
+function ssBody(){const all=S.role==='hr'||S.role==='ad'||S.role==='ow',list=all?SCH:SCH.filter(x=>x.r===S.role),cur=list.find(x=>x.p===S.ps)||list[0],b=Math.round((cur.lo+cur.hi)/2),car=cur.car<=1?b*cur.car:cur.car,cola=b*cur.cola,ex=cur.extra.reduce((a,e)=>a+e[1],0),kv=b*cur.kpi*.85,gross=b+car+cola+ex+kv+cur.vx,si=Math.min(b*.11,300),tax=(gross-si)*cur.tax,mf=gross*.0005,net=gross-si-tax-cur.mob-mf;
 return (list.length>1?`<div class="chips" style="margin-top:12px">${list.map(x=>`<button class="${x.p===cur.p?'on':''}" onclick="S.ps='${x.p}';draw()">${x.p}</button>`).join('')}</div>`:'')+
 `<section class="status" style="margin-top:12px"><div class="sh"><b>${cur.p}</b><span class="chip c-info">${cur.g}</span></div><div class="two"><div><b class="n">${n0(cur.lo)} \u2013 ${n0(cur.hi)}</b><small>${CUR} basic range per month</small></div><div><b class="n r">${cur.rep}</b><small>Reports to</small></div></div></section>
 <h2>Fixed pay</h2><div class="list">${rr('Basic salary',CUR+' '+n0(cur.lo)+' \u2013 '+n0(cur.hi))}${rr('Car allowance',cur.car<=1?Math.round(cur.car*100)+'% of basic':CUR+' '+n0(cur.car))}${rr('Cost of living (COLA)',Math.round(cur.cola*100)+'% of basic')}${cur.extra.map(e=>rr(e[0],CUR+' '+n0(e[1]))).join('')}${rr('Overtime',cur.ot)}</div>
@@ -803,7 +873,7 @@ function amData(){const ex=expPct();return ACC.map(a=>({...a,coll:Math.round(a.t
 const slaChip=ok=>ok?'<span class="chip c-ok">SLA met</span>':'<span class="chip c-bad">SLA at risk</span>';
 S.amReq=[{n:'Retail Bank B',t:'Campaign',d:'Extend the settlement campaign by one week',status:'pending'},{n:'Telecom D',t:'Staffing',d:'Add 3 agents for month end',status:'pending'},{n:'Fintech C',t:'Script change',d:'New opening script from the client, from Monday',status:'pending'}];
 const na=()=>S.amReq.filter(r=>r.status==='pending').length;
-const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Commission'],['ss','Pay scheme']];
+const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function amDash(){const d=amData(),tg=d.reduce((a,x)=>a+x.tgt,0),co=d.reduce((a,x)=>a+x.coll,0),met=d.filter(x=>x.sla).length,iss=d.reduce((a,x)=>a+x.issues,0),att=d.filter(x=>!x.sla||x.pace<95||x.issues>0);
 return `<h2>My accounts</h2><div class="row"><div class="stat"><span>Clients</span><br><b>${d.length}</b></div><div class="stat"><span>SLA met</span><br><b>${met}/${d.length}</b></div><div class="stat"><span>Open issues</span><br><b>${iss}</b></div></div><div class="row" style="margin-top:12px"><div class="stat"><span>Collected so far</span><br><b>${n0(co/1000)}K</b> <span>of ${n0(tg/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,co/tg*100)}%"></i></div></div></div><h2>Needs attention</h2><div class="list">${att.map(x=>`<div class="item"><div class="t">${x.n}<small>${!x.sla?'Contact or promise to pay below target':'Pace '+Math.round(x.pace)+'% of plan'}${x.issues?' \u00b7 '+x.issues+' open issue'+(x.issues>1?'s':''):''}</small></div>${slaChip(x.sla)}</div>`).join('')||'<div class="empty">All accounts healthy</div>'}</div>`}
 function amClients(){const d=amData().sort((a,b)=>b.pace-a.pace);return `<h2>Client accounts</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.n}<small>${x.port} \u00b7 ${x.agents} agents \u00b7 contact ${x.cr.toFixed(1)}% (target ${x.crT}%) \u00b7 promise to pay ${x.ptp}% (target ${x.ptpT}%) \u00b7 review in ${x.next} days</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each client with where it should be by today\u2019s date.</p>`}
@@ -815,7 +885,7 @@ function tlPerf(){const t=TEAM.slice().sort((a,b)=>b.kpi-a.kpi),avg=Math.round(t
 return `<h2>KPI score · this month</h2><div class="row"><div class="stat"><b>${avg}%</b><br><span>Team average</span></div><div class="stat"><b>${t.filter(a=>a.kpi<85).length}</b><br><span>Below 85%, need coaching</span></div></div><div class="list" style="margin-top:14px">${t.map(a=>`<div class="item"><div class="t">${a.n}<div class="bar"><i style="width:${a.kpi}%;${a.kpi<85?'background:var(--warn)':''}"></i></div></div><b>${a.kpi}%</b></div>`).join('')}</div>`}
 function tick(){const e=document.getElementById('clk');if(e)e.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}
 setInterval(tick,1000);
-function gp(){const h=now.getHours();return [h<12?'Good morning':h<18?'Good afternoon':'Good evening',ME.name&&!ME.admin?ME.name.split(' ')[0]:({emp:emp.name.split(' ')[0],tl:'Mariam',hr:'Nadia',it:'Tarek',om:'Hossam',sm:'Hesham',am:'Youmna',ad:'Admin'})[S.role]||curPos().name]}
+function gp(){const h=now.getHours();return [h<12?'Good morning':h<18?'Good afternoon':'Good evening',ME.name&&!ME.admin?ME.name.split(' ')[0]:({emp:emp.name.split(' ')[0],tl:'Mariam',hr:'Nadia',it:'Tarek',om:'Hossam',sm:'Hesham',am:'Youmna',ad:'Admin',ow:'Owner'})[S.role]||curPos().name]}
 function greet(){const g=gp();document.getElementById('hi').textContent='Hi '+g[1];document.getElementById('hs').textContent=S.role==='emp'?'ID '+emp.id:curPos().name}
 
 function punch(){const t=hm(new Date());if(!S.inT){S.inT=t;toast('Checked in at '+fmt(t))}else{S.outT=t;toast('Checked out at '+fmt(t))}S._pop=1;save();draw()}
@@ -839,7 +909,208 @@ Human Resources
 function demoInfo(){openM('<div class="sheet"><b>DEMO VERSION — FOR TESTING ONLY</b><p class="note" style="font-size:15px;line-height:1.6">'+DEMO_TXT+'</p><button class="btn" onclick="closeM()">Close</button></div>')}
 function closeM(){const m=document.getElementById('modal');if(!m.classList.contains('show'))return;if(calm()){m.classList.remove('show','out');m.innerHTML='';return}m.classList.add('out');setTimeout(function(){m.classList.remove('show','out');m.innerHTML=''},210)}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+
+/* ---- who opened my record ----
+   The employee side of privacy: a plain list of every open of the record, with
+   the person, what they looked at and when. Dummy entries, as the note says. */
+const ACCESS_LOG=[
+ {n:'Nadia Kamal',r:'HR',w:'your salary certificate request',t:'Today, 9:12 AM'},
+ {n:'Mariam Fouad',r:'Team Leader',w:'your leave balance',t:'Yesterday, 4:40 PM'},
+ {n:'Nadia Kamal',r:'HR',w:'your leave balance',t:'24 Dec, 10:05 AM'},
+ {n:'Tarek Sobhy',r:'IT',w:'your IT ticket',t:'23 Dec, 2:18 PM'}];
+function accessLog(){
+ return '<h2>Who opened my record</h2><p class="note">Every time someone opens your record it lands here, in plain words. The entries below are dummy data for the demo.</p>'
+ +'<div class="list">'+ACCESS_LOG.map(function(x){
+  return '<div class="item"><div class="t">'+esc(x.n)+'<small>'+esc(x.r)+' \u00b7 '+esc(x.w)+'</small></div><small style="color:var(--mute);white-space:nowrap">'+esc(x.t)+'</small></div>';
+ }).join('')+'</div>';
+}
+
+/* ---- me: the self-service screens every position gets ----
+   Each position has its own record as well as its work on other people: a
+   check-in, leave requests, HR letters, IT tickets and its own pay. This is the
+   hub for them, so a team leader can do what an agent does. */
+const SELF_NAME={emp:'Ahmed Mohamed Ali',tl:'Mariam Fouad',om:'Hossam Adel',sm:'Hesham Fathy',am:'Youmna Sherif',hr:'Nadia Kamal',it:'Tarek Sobhy',ad:'Admin',ow:'Owner'};
+const SELF_ID={emp:'10458',tl:'20317',om:'30144',sm:'40021',am:'30208',hr:'20556',it:'20731',ad:'10001',ow:'10000'};
+function meView(){
+ const p=curPos(),name=SELF_NAME[S.role]||p.name;
+ const ini=name.split(' ').map(function(x){return x[0]}).slice(0,2).join('');
+ const openTk=S.tickets.filter(function(x){return x.status!=='resolved'}).length;
+ const payTab=S.role==='emp'?'pay':'ss';
+ const b3=function(fn,ic,n,c){return '<button class="big3 '+c+'" onclick="'+fn+'"><svg viewBox="0 0 24 24">'+(ICON[ic]||ICON.pay)+'</svg><b>'+n+'</b></button>'};
+ const row=function(fn,ic,n,sub){return '<button class="row2" onclick="'+fn+'"><span class="ti c1"><svg viewBox="0 0 24 24">'+(ICON[ic]||ICON.pay)+'</svg></span><span>'+n+(sub?'<small style="display:block;color:var(--mute);font-size:12px;font-weight:400">'+sub+'</small>':'')+'</span><i>\u203a</i></button>'};
+ return '<section class="card prof"><span class="av big">'+ini+'</span><div><b>'+esc(name)+'</b><small>'+esc(p.name)+' \u00b7 ID '+(SELF_ID[S.role]||'')+'</small></div></section>'
+ +'<div class="three">'+b3("go('att')",'att','Attendance','c1')+b3("go('leave')",'leave','Leave','c2')+b3("go('letters')",'letters','Letters','c3')+'</div>'
+ +row("go('it')",'tk','IT help',openTk?openTk+' open':'Nothing open')
+ +row("go('"+payTab+"')",'pay','My pay',S.role==='emp'?'This month, with commission':'My band and an example month')
+ +'<p class="note" style="margin-top:14px">Your own record, the same set every position gets. The screens for other people sit in the tabs beside this one.</p>'
+ +accessLog();
+}
+
+/* ---- owner: the whole company ----
+   Headcount, attendance, open requests, tickets, reports, and pay bands with
+   totals. Never another person's payslip: no screen here opens one. */
+const OWTABS=()=>[['ow','Overview'],['ope','People'],['orq','Requests'],['otk','Tickets'],['orp','Reports'],['me','Me']];
+function owAll(){const rows=[];S.others.forEach(function(l){rows.push({n:l.n,l:l})});S.leaves.forEach(function(l){rows.push({n:emp.name,l:l})});return rows}
+function owLetters(){const rows=[];S.hrLetters.forEach(function(l){rows.push({n:l.n,l:l})});S.letters.forEach(function(l){rows.push({n:emp.name,l:l})});return rows}
+function owDash(){
+ const t=team(),c=function(k){return t.filter(function(a){return a.s===k}).length};
+ const lv=owAll().filter(function(x){return x.l.status==='pending'}).length;
+ const lt=owLetters().filter(function(x){return x.l.status==='pending'}).length;
+ const tk=tks().filter(function(x){return x.status!=='resolved'}).length;
+ const lo=Math.min.apply(null,SCH.map(function(x){return x.lo})),hi=Math.max.apply(null,SCH.map(function(x){return x.hi}));
+ return '<h2>Company overview</h2><div class="row"><div class="stat"><span>Headcount</span><br><b>'+t.length+'</b><br><span>'+POS.length+' positions</span></div><div class="stat"><span>In today</span><br><b>'+(c('present')+c('late'))+'</b><br><span>of '+t.length+'</span><div class="bar"><i style="width:'+Math.round((c('present')+c('late'))/t.length*100)+'%"></i></div></div><div class="stat"><span>On leave</span><br><b>'+c('leave')+'</b></div></div>'
+ +'<div class="row" style="margin-top:12px"><div class="stat"><span>Leave requests open</span><br><b>'+lv+'</b></div><div class="stat"><span>Letters open</span><br><b>'+lt+'</b></div><div class="stat"><span>Tickets open</span><br><b>'+tk+'</b></div></div>'
+ +'<section class="status" style="margin-top:16px"><div class="sh"><span class="dot"></span><b>Pay</b></div><p style="margin:0 0 8px">Bands for '+SCH.length+' positions, '+money(lo)+' to '+money(hi)+' a month.</p><p style="margin:0">Bands and totals only. No screen in this demo opens another person\u2019s payslip, the owner\u2019s included.</p></section>'
+ +'<button class="row2" onclick="go(\'ss\')"><span>Every position\u2019s pay band</span><i>\u203a</i></button>'
+ +'<button class="row2" onclick="go(\'orp\')"><span>Reports</span><i>\u203a</i></button>';
+}
+function owPeople(){
+ return '<h2>People</h2><p class="note">Everyone in the demo company: their position, today and their leave balance.</p><div class="list">'
+ +team().map(function(a,k){const b=a.me?[TOTAL.annual-used('annual'),TOTAL.casual-used('casual')]:BAL[k];return '<div class="item"><div class="t">'+a.n+'<small>Customer Service Agent \u00b7 '+b[0]+' annual, '+b[1]+' casual left</small></div>'+chip(a.s)+'</div>'}).join('')
+ +'</div>';
+}
+function owReq(){
+ const lv=owAll(),lt=owLetters();
+ return '<h2>Leave requests</h2><div class="list">'+lv.map(function(x){return '<div class="item"><div class="t">'+esc(x.n)+'<small>'+TYPES[x.l.type]+' \u00b7 '+fd(x.l.from)+' \u2013 '+fd(x.l.to)+' \u00b7 '+x.l.days+' day'+(x.l.days>1?'s':'')+'</small></div>'+stChip(x.l.status)+'</div>'}).join('')+'</div>'
+ +'<h2>Letter requests</h2><div class="list">'+lt.map(function(x){return '<div class="item"><div class="t">'+esc(x.n)+'<small>'+esc(x.l.type)+' \u00b7 To '+esc(x.l.to)+'</small></div>'+stChip(x.l.status)+'</div>'}).join('')+'</div>'
+ +'<p class="note">Everything asked for across the company, whoever asked.</p>';
+}
+function owTk(){
+ return '<h2>Tickets</h2><p class="note">Everything raised with IT, whoever raised it.</p><div class="list">'+tks().map(function(x){return '<div class="item"><div class="t">'+esc(x.n)+' \u00b7 '+esc(x.t)+'<small>'+esc(x.d)+'</small></div>'+stChip(x.status)+'</div>'}).join('')+'</div>';
+}
+function owRep(){
+ const r=month(),pres=r.filter(function(x){return x.s==='present'||x.s==='late'}).length,rate=r.length?Math.round(pres/r.length*100):0;
+ const avgKpi=Math.round(TEAM.reduce(function(a,b){return a+b.kpi},0)/TEAM.length);
+ const days=owAll().filter(function(x){return x.l.status==='approved'}).reduce(function(a,x){return a+x.l.days},0);
+ const tk=tks(),open=tk.filter(function(x){return x.status!=='resolved'}).length,res=tk.filter(function(x){return x.status==='resolved'}).length;
+ return '<h2>Reports</h2><div class="row"><div class="stat"><span>Attendance</span><br><b>'+rate+'%</b><br><span>this month</span><div class="bar"><i style="width:'+rate+'%"></i></div></div><div class="stat"><span>Average KPI</span><br><b>'+avgKpi+'%</b></div></div>'
+ +'<div class="row" style="margin-top:12px"><div class="stat"><span>Leave approved</span><br><b>'+days+'</b><br><span>days this year</span></div><div class="stat"><span>Tickets</span><br><b>'+open+'</b><br><span>open, '+res+' resolved</span></div></div>'
+ +'<h2>Positions and bands</h2><div class="list">'+SCH.map(function(x){return '<div class="item"><div class="t">'+x.p+'<small>'+x.g+' \u00b7 reports to '+x.rep+'</small></div><b>'+n0(x.lo)+'\u2013'+n0(x.hi)+'</b></div>'}).join('')+'</div><p class="note">Bands only: the demo has no payslips to open.</p>';
+}
+
+/* ---- who sees what ----
+   The admin screen that answers the first question an HR visitor asks: who can
+   see salaries, and what each position can open. Two tables, because the answer
+   has two halves: what a position does for itself, and what it sees of other
+   people. Every cell follows the same one-screen-list-per-position rule the app
+   enforces (SCOPE), so the tables describe what the demo actually does. */
+const PM_SELF=[['self','Own<br>record'],['pay','Pay']];
+const PM_OTHERS=[['att','Attendance'],['leave','Leave'],['letters','HR<br>letters'],['it','IT<br>tickets'],['pay','Pay &amp;<br>salary'],['rec','Employee<br>records'],['rep','Reports']];
+const PM_TXT={all:'All',team:'Team',own:'Own',bands:'Bands',none:'\u2014',yes:'\u2713',ownpay:'Own pay',ownband:'Own band',allbands:'All bands'};
+const PM_CLS={yes:'own',ownpay:'own',ownband:'own',allbands:'bands'};
+/* what a position sees of other people's records */
+const PM_OTHERS_LEVEL={
+ emp:{att:'none',leave:'none',letters:'none',it:'none',pay:'none',rec:'none',rep:'none'},
+ tl:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
+ om:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
+ sm:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
+ am:{att:'none',leave:'none',letters:'none',it:'none',pay:'none',rec:'none',rep:'own'},
+ hr:{att:'all',leave:'all',letters:'all',it:'none',pay:'bands',rec:'all',rep:'all'},
+ it:{att:'none',leave:'none',letters:'none',it:'all',pay:'none',rec:'none',rep:'none'},
+ ad:{att:'none',leave:'none',letters:'none',it:'none',pay:'bands',rec:'all',rep:'none'},
+ ow:{att:'all',leave:'all',letters:'all',it:'all',pay:'bands',rec:'all',rep:'all'},
+ none:{att:'none',leave:'none',letters:'none',it:'none',pay:'none',rec:'none',rep:'none'}};
+/* the pay a position can open for itself */
+const PM_PAY={emp:'ownpay',tl:'ownband',om:'ownband',sm:'ownband',am:'ownband',hr:'allbands',it:'ownband',ad:'allbands',ow:'allbands',none:'none'};
+function pmOpen(id){
+ const p=posOf(id);if(!p)return;
+ S.pos=p.id;S.role=p.base;S.tab=FIRST[p.base]||'ns';S.sub=null;S.cat=null;S.hm=null;S.ps=null;S.deny=null;
+ draw();scrollTo(0,0);toast('Now viewing as '+p.name);
+}
+function pmCell(v){return '<td class="pmc pm-'+(PM_CLS[v]||v)+'">'+PM_TXT[v]+'</td>'}
+function pmTr(p,cells){
+ const sub=p.base==='none'?'No screens behind it':(p.id===p.base?'The demo\u2019s '+BASES[p.base]+' screens':'Same screens as '+BASES[p.base]);
+ const open='pmOpen(\''+esc(p.id)+'\')';
+ return '<tr tabindex="0" onclick="'+open+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();pmOpen(\''+esc(p.id)+'\')}"><th scope="row"><b>'+esc(p.name)+'</b><small>'+esc(sub)+'</small></th>'+cells+'</tr>';
+}
+function pmTable(cols,rows){
+ return '<div class="pmframe"><div class="pmwrap"><table class="pm"><thead><tr><th scope="col">Position</th>'+cols.map(function(c){return '<th scope="col">'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+}
+function pmKey(items){return '<div class="pmkey">'+items.map(function(k){return '<span><i class="pmsw pm-'+(PM_CLS[k[0]]||k[0])+'"></i>'+k[1]+'</span>'}).join('')+'</div>'}
+function pmView(){
+ const selfRows=POS.map(function(p){
+  const pay=PM_PAY[p.base]||'none';
+  return pmTr(p,PM_SELF.map(function(c){return pmCell(c[0]==='pay'?pay:'yes')}).join(''));
+ }).join('');
+ const otherRows=POS.map(function(p){
+  const lv=PM_OTHERS_LEVEL[p.base]||PM_OTHERS_LEVEL.none;
+  return pmTr(p,PM_OTHERS.map(function(c){return pmCell(lv[c[0]]||'none')}).join(''));
+ }).join('');
+ return '<h2>Who sees what</h2><p class="note">Every position in the demo, what it does for itself and what it sees of other people. Tap a row to open the app as that position.</p>'
+ +'<section class="status pmask"><b>Privacy, in plain words</b><ul class="privacy">'
+ +'<li>No one sees another person\u2019s payslip. Each position sees its own pay only.</li>'
+ +'<li>A manager sees what they are approving, not everything about the person.</li>'
+ +'<li>HR sees what the job needs, not everything.</li>'
+ +'<li>The owner sees totals and pay bands, never an individual\u2019s payslip.</li>'
+ +'</ul></section>'
+ +'<section class="card pmcard"><h3>For myself</h3><p class="note pmk">Every position, the owner included, keeps its own record: check-in, leave, letters and IT tickets. The pay column is what it can open for itself.</p>'
+ +pmTable(PM_SELF,selfRows)
+ +'<p class="note" style="margin:12px 2px 0">A payslip is the month\u2019s own figures. A band is the position\u2019s range with an example month. HR, Admin and the Owner see every band; nobody sees another person\u2019s payslip.</p></section>'
+ +'<section class="card pmcard"><h3>For other people</h3><p class="note pmk">What each position sees of everyone else. Swipe the table sideways for the last areas.</p>'
+ +pmKey([['all','All'],['team','Team'],['own','Own area'],['bands','Bands'],['none','None']])
+ +pmTable(PM_OTHERS,otherRows)
+ +'<p class="note" style="margin:12px 2px 0">These are the rules the demo enforces inside the app. A real deployment enforces the same rules on the server. Admin can also switch into any position from the badge at the top, which is how a visitor looks around.</p></section>';
+}
+
+/* ---- start over ----
+   Puts the demo back to what a first visitor gets: no requests, tickets or
+   letters, the nine shipped positions, no saved rate, no denied attempts, and
+   the first-run tour again. Only this device's copy is cleared. */
+const RESET_KEYS=[KEY,DKEY,POSKEY,FX_KEY,'ess-tour-v1'];
+function resetAsk(){
+ openM('<div class="sheet"><b>Start over?</b><p class="note">The demo goes back to how it opens: no requests, tickets or letters, the nine shipped positions, and the first-run tour again. It is all stored on this device, so this clears it here.</p><button class="btn" style="margin-top:16px" onclick="resetGo()">Start over</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>');
+}
+function resetGo(){
+ try{RESET_KEYS.forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
+ closeM();toast('Back to the starting demo');
+ setTimeout(function(){location.reload()},420);
+}
+
+/* ---- first-run tour ----
+   Four steps that name the main areas, one tap to skip, and it never returns
+   once it has been seen. More has a way to play it again on purpose. */
+const TOURKEY='ess-tour-v1';
+const TOUR=[
+ {el:'#role',t:'This is the demo switcher',b:'Open the app as a Team Leader, HR, IT or Admin, and look around every position.'},
+ {el:'#nav',t:'The five areas of the app',b:'Home, Services, Pay, Hub and More. Each position gets only the ones it needs.'},
+ {el:'.scroller',t:'What an employee does here',b:'Attendance, leave, HR letters, IT help and pay, all from the home screen.'},
+ {el:'#startover',t:'Nothing here is real',b:'Try anything, then use Start over at the bottom of any screen to put it all back.'}];
+let TI=0;
+function tourEnd(){const o=document.getElementById('tour');if(!o)return;try{localStorage.setItem(TOURKEY,'1')}catch(e){}o.classList.add('out');setTimeout(function(){o.remove()},240)}
+function tourNext(){if(TI>=TOUR.length-1)return tourEnd();TI++;tourShow()}
+function tourStart(){
+ if(document.getElementById('tour'))return;
+ TI=0;
+ const o=document.createElement('div');o.id='tour';
+ o.innerHTML='<i class="tshine" id="tshine"></i><div class="tbox" id="tbox" role="dialog" aria-labelledby="ttl"><small id="tnum"></small><b id="ttl"></b><p id="tb"></p><div class="trow"><button class="tlink" onclick="tourEnd()">Skip</button><button class="btn tnext" id="tnext" onclick="tourNext()">Next</button></div></div>';
+ o.addEventListener('click',function(e){if(!e.target.closest('.tbox'))tourEnd()});
+ document.body.appendChild(o);
+ tourShow();
+}
+function tourShow(){
+ const s=TOUR[TI],el=document.querySelector(s.el),sh=document.getElementById('tshine'),box=document.getElementById('tbox');
+ if(!sh||!box)return;
+ document.getElementById('tnum').textContent='Step '+(TI+1)+' of '+TOUR.length;
+ document.getElementById('ttl').textContent=s.t;
+ document.getElementById('tb').textContent=s.b;
+ document.getElementById('tnext').textContent=TI===TOUR.length-1?'Got it':'Next';
+ if(el)el.scrollIntoView({block:'center'});
+ requestAnimationFrame(function(){
+  const r=el?el.getBoundingClientRect():null,ok=!!r&&r.width>0&&r.height>0;
+  if(ok){sh.style.display='block';sh.style.left=(r.left-8)+'px';sh.style.top=(r.top-8)+'px';sh.style.width=(r.width+16)+'px';sh.style.height=(r.height+16)+'px'}
+  else sh.style.display='none';
+  box.classList.toggle('top',ok&&r.top+r.height/2>innerHeight*.55);
+  box.classList.toggle('mid',!ok);
+ });
+}
+function tourMaybe(){
+ try{if(localStorage.getItem(TOURKEY))return}catch(e){}
+ const wait=function(){if(document.getElementById('splash')){setTimeout(wait,250);return}tourStart()};
+ wait();
+}
+
 draw();
+tourMaybe();
 (function(){const t=fromHash();if(t)go(t)})();
 </script>
 <script>
