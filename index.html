@@ -1107,7 +1107,7 @@ try{const q=JSON.parse(localStorage.getItem(SETKEY)||'null');
  if(q&&Array.isArray(q.types)&&q.types.length)SET={country:q.country||'eg',cur:q.cur||'EGP',weekend:Array.isArray(q.weekend)&&q.weekend.length?q.weekend:[5,6],hol:Array.isArray(q.hol)?q.hol:[],types:q.types,lang:q.lang==='ar'?'ar':'en',fx:Object.assign(setDefault().fx,q.fx||{})};
 }catch(e){}
 function setSave(){try{localStorage.setItem(SETKEY,JSON.stringify(SET))}catch(e){}}
-function setLang(v){SET.lang=v==='ar'?'ar':'en';setSave();applySet();var nv=document.getElementById('nav');if(nv)nv.dataset.sig='';draw();scrollTo(0,0)}
+function setLang(v){SET.lang=v==='ar'?'ar':'en';setSave();applySet();var nv=document.getElementById('nav');if(nv)nv.dataset.sig='';var db=document.querySelector('button.demo');if(db)db.textContent='Demo version \u2014 for testing only';draw();scrollTo(0,0)}
 function applySet(){CUR=SET.cur;L=SET.lang==='ar'?'ar-EG-u-nu-latn':'en-GB';document.documentElement.lang=SET.lang==='ar'?'ar':'en';document.documentElement.dir=SET.lang==='ar'?'rtl':'ltr';TYPES={};TOTAL={};SET.types.forEach(function(t){TYPES[t.k]=t.label;TOTAL[t.k]=Number(t.days)||0});if(!('annual' in TOTAL))TOTAL.annual=0}
 const isWeekend=w=>SET.weekend.indexOf(w)>-1;
 const isHol=k=>SET.hol.some(function(h){return h.d===k});
