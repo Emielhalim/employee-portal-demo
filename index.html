@@ -322,6 +322,15 @@ table.pm tbody tr:active th{background:color-mix(in srgb,var(--ink) 5%,var(--car
 .rec .svc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .rec .svc span{font-size:13px;padding:6px 13px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
 .rec .svc b{font-weight:700;color:var(--brand)}
+
+.setrow{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.setrow:last-child{border:0}
+.setrow .g{flex:1;min-width:0}
+.setrow input{width:100%;border-radius:12px;padding:9px 12px;font-size:14px}
+.setrow input.num{width:74px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px inherit;font-family:inherit;padding:8px 16px;border-radius:99px;cursor:pointer}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:var(--on)}
 </style>
 <!-- Home-screen app (PWA). Relative paths keep the manifest and the service
      worker inside this folder, so the portfolio's worker at the site root is
@@ -369,10 +378,11 @@ am:['mo','mc','mr','cs','ss'].concat(SELF5),hr:['hd','hr','he','cs','ss'].concat
 ow:['ow','ope','orq','otk','orp','cs','ss'].concat(SELF5)};
 /* announcements are readable by every position: the feed is broadcast */
 Object.keys(SCOPE).forEach(function(k){if(SCOPE[k].indexOf('ann')<0)SCOPE[k].push('ann')});
+SCOPE.ad.push('set');SCOPE.ow.push('set');
 const DENY_MSG='You are not authorized to view this data';
 const ROLE_LABEL={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
 const ROLE_FULL={emp:'Employee',tl:'Team Leader',om:'Operations Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
-const TABNAME={ann:'Announcements',home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',pm:'Who sees what',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
+const TABNAME={ann:'Announcements',set:'Settings',home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',pm:'Who sees what',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
 const canOpen=(t,role)=>{const r=role||S.role;if(!t)return false;if(r==='none')return t==='ns';return (SCOPE[r]||[]).indexOf(t)>-1};
 const DKEY='ess-denied-v1';
 let DENY=[];
@@ -381,10 +391,33 @@ function logDeny(t){DENY=[{at:new Date().toISOString(),role:S.role,tab:String(t|
 document.getElementById('lg').src=PARTS[0];
 (function(){const sp=document.getElementById('splash');if(!sp)return;try{if(sessionStorage.getItem('ess-sp')){sp.remove();return}sessionStorage.setItem('ess-sp','1')}catch(e){}document.getElementById('s1').src=LOGO;const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.addEventListener('click',hide);setTimeout(hide,3700)})();
 const emp={name:'Ahmed Mohamed Ali',id:'10458',job:'Customer Service Agent',join:'2023-03-01'};
-const TOTAL={annual:21,casual:6};
-const TYPES={annual:'Annual leave',casual:'Casual leave',sick:'Sick leave'};
+let TOTAL={annual:21,casual:6};
+let TYPES={annual:'Annual leave',casual:'Casual leave',sick:'Sick leave'};
 const LETTERS=['Salary certificate','Experience certificate','Letter to bank','Letter to embassy'];
 const WHOM='To whom it may concern';
+/* ---- company settings ----
+   One file, three countries. A preset sets the currency, the weekend, the
+   seeded holidays and the exchange pair; everything stays editable by hand
+   afterwards. Stored on this device, and Start over puts it back. */
+const SETKEY='ess-set-v1',DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const PRESETS={
+eg:{name:'Egypt',cur:'EGP',weekend:[5,6],fx:{from:'USD',to:'EGP'},
+ hol:[{d:'2027-01-01',n:'New Year\u2019s Day',ex:1},{d:'2027-01-07',n:'Coptic Christmas',ex:1},{d:'2027-01-25',n:'Revolution Day',ex:1}]},
+sa:{name:'Saudi Arabia',cur:'SAR',weekend:[5,6],fx:{from:'USD',to:'SAR'},
+ hol:[{d:'2027-01-01',n:'New Year\u2019s Day',ex:1},{d:'2027-02-22',n:'Founding Day',ex:1},{d:'2027-09-23',n:'National Day',ex:1}]},
+ae:{name:'United Arab Emirates',cur:'AED',weekend:[0,6],fx:{from:'USD',to:'AED'},
+ hol:[{d:'2027-01-01',n:'New Year\u2019s Day',ex:1},{d:'2027-12-01',n:'Commemoration Day',ex:1},{d:'2027-12-02',n:'National Day',ex:1}]}};
+const TYPES0=[{k:'annual',label:'Annual leave',days:21},{k:'casual',label:'Casual leave',days:6},{k:'sick',label:'Sick leave',days:0}];
+function setDefault(){const p=PRESETS.eg;return {country:'eg',cur:p.cur,weekend:p.weekend.slice(),hol:p.hol.map(function(h){return {d:h.d,n:h.n,ex:1}}),types:TYPES0.map(function(t){return {k:t.k,label:t.label,days:t.days}}),fx:{on:true,from:p.fx.from,to:p.fx.to,src:'live',fixed:53.9319}}}
+let SET=setDefault();
+try{const q=JSON.parse(localStorage.getItem(SETKEY)||'null');
+ if(q&&Array.isArray(q.types)&&q.types.length)SET={country:q.country||'eg',cur:q.cur||'EGP',weekend:Array.isArray(q.weekend)&&q.weekend.length?q.weekend:[5,6],hol:Array.isArray(q.hol)?q.hol:[],types:q.types,fx:Object.assign(setDefault().fx,q.fx||{})};
+}catch(e){}
+function setSave(){try{localStorage.setItem(SETKEY,JSON.stringify(SET))}catch(e){}}
+function applySet(){CUR=SET.cur;TYPES={};TOTAL={};SET.types.forEach(function(t){TYPES[t.k]=t.label;TOTAL[t.k]=Number(t.days)||0});if(!('annual' in TOTAL))TOTAL.annual=0}
+const isWeekend=w=>SET.weekend.indexOf(w)>-1;
+const isHol=k=>SET.hol.some(function(h){return h.d===k});
+const fxKey=()=>'ess-fx-'+SET.fx.from+'-'+SET.fx.to;
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -422,9 +455,9 @@ const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 function fmt(t){if(!t)return '--:--';const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+pad(m)+' '+(h<12?'AM':'PM')}
 function used(type){return S.leaves.filter(l=>l.type===type&&l.status==='approved').reduce((a,l)=>a+l.days,0)}
 function pend(type){return S.leaves.filter(l=>l.type===type&&l.status==='pending').reduce((a,l)=>a+l.days,0)}
-function countDays(a,b){let n=0;for(let d=new Date(a+'T00:00');d<=new Date(b+'T00:00');d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==5&&w!==6)n++}return n}
+function countDays(a,b){let n=0;for(let d=new Date(a+'T00:00');d<=new Date(b+'T00:00');d.setDate(d.getDate()+1)){if(isWeekend(d.getDay())||isHol(ymd(d)))continue;n++}return n}
 function onLeave(date){return S.leaves.some(l=>l.status==='approved'&&date>=l.from&&date<=l.to)}
-function month(){const rows=[];for(let d=now.getDate();d>=1;d--){const dt=new Date(Y,M,d),w=dt.getDay();if(w===5||w===6)continue;const k=ymd(dt);let r={k,dt};
+function month(){const rows=[];for(let d=now.getDate();d>=1;d--){const dt=new Date(Y,M,d),w=dt.getDay(),k=ymd(dt);if(isWeekend(w)||isHol(k))continue;let r={k,dt};
 if(k===TODAY){r.s=S.inT?'present':'none';r.i=S.inT;r.o=S.outT;if(S.inT&&S.inT>'09:10')r.s='late'}
 else if(onLeave(k))r.s='leave';
 else{r.s='present';r.i='08:'+(40+d%15);r.o='17:0'+(d%6)}
@@ -452,7 +485,7 @@ function leave(){return `<h2>Leave balance</h2><div class="row">${bal('annual','
 <h2>New leave request</h2><div class="form"><label>Leave type</label><select id="lt">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
 <label>From</label><input type="date" id="lf" value="${TODAY}"><label>To</label><input type="date" id="le" value="${TODAY}">
 <label>Notes (optional)</label><textarea id="ln" rows="2"></textarea><button class="btn" onclick="reqLeave()">Submit request</button></div>
-<h2>My requests</h2><div class="list">${S.leaves.slice().reverse().map(l=>`<div class="item"><div class="t">${TYPES[l.type]}<small>${fd(l.from)} – ${fd(l.to)} · ${l.days} day${l.days>1?'s':''}</small>${l.status==='rejected'&&l.why?`<small class="why">Declined: ${esc(l.why)}</small>`:''}</div>${stChip(l.status)}</div>`).join('')||'<div class="empty">No requests yet</div>'}</div>`}
+<h2>My requests</h2><div class="list">${S.leaves.slice().reverse().map(l=>`<div class="item"><div class="t">${esc(TYPES[l.type]||l.type)}<small>${fd(l.from)} – ${fd(l.to)} · ${l.days} day${l.days>1?'s':''}</small>${l.status==='rejected'&&l.why?`<small class="why">Declined: ${esc(l.why)}</small>`:''}</div>${stChip(l.status)}</div>`).join('')||'<div class="empty">No requests yet</div>'}</div>`}
 
 function letters(){return `<h2>New letter request</h2><div class="form"><label>Letter type</label><select id="xt">${LETTERS.map(t=>`<option>${t}</option>`).join('')}</select>
 <label>Addressed to</label><input id="xo" placeholder="e.g. Example Bank"><button class="btn" onclick="reqLetter()">Submit request</button></div>
@@ -460,7 +493,7 @@ function letters(){return `<h2>New letter request</h2><div class="form"><label>L
 
 const ICON={like:'<path d="M12 20s-7-4.4-7-9.2A4 4 0 0112 8.1a4 4 0 017 2.7c0 4.8-7 9.2-7 9.2z"/>',pin:'<path d="M6 3v18M6 4h11l-2 3.6L17 11H6"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
 const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
-function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}syncPos();if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,pm:pmView,me:meView,ow:owDash,ope:owPeople,orq:owReq,otk:owTk,orp:owRep,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq,rp:posView,ns:noScreens,ann:annView}[S.tab]();
+function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}syncPos();if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,pm:pmView,me:meView,ow:owDash,ope:owPeople,orq:owReq,otk:owTk,orp:owRep,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq,rp:posView,ns:noScreens,ann:annView,set:setView}[S.tab]();
 const key=S.role+'|'+S.tab+'|'+(S.sub||'')+'|'+(S.cat||'')+'|'+(S.hm||'');const moved=key!==lastKey;lastKey=key;const view=document.getElementById('view');
 view.innerHTML=(S.tab==='ann'?'<button class="back" onclick="go(\''+FIRST[S.role]+'\')">‹ Back</button>':(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':''))+v+DEMO_FOOT;
 view.className=moved?(S.role==='emp'?'v-in emp':'v-in mgr'):'v-q';
@@ -612,8 +645,9 @@ const qualPts=q=>q>=94?10:q>=92?5:0;
 const commOf=c=>{let v=0;COMM.forEach(b=>{if(c>=b[0])v=b[1]});return v};
 function lateMin(){return month().reduce((a,r)=>a+(r.s==='late'&&r.i?Math.max(0,+r.i.slice(0,2)*60+ +r.i.slice(3,5)-540):0),0)}
 function kpi(){const p={coll:collPts(LV.coll),q:qualPts(LV.q),pos:LV.pos>=16?10:0,abs:absPct()<=5?25:0,conf:LV.conf>=99.75?10:0},lm=lateMin(),gate=lm>10?5:0,sum=p.coll+p.q+p.pos+p.abs+p.conf;return {p,lm,gate,tot:Math.max(0,sum-gate)}}
-const CUR='USD';
+let CUR='USD';
 const money=n=>CUR+' '+Math.round(n).toLocaleString('en-US');
+applySet();
 /* USD to EGP: one live figure for the whole app.
    ExchangeRate-API's free endpoint is read on every load (no key, open to the
    browser, updated once a day). The last good rate and its date are kept in
@@ -621,6 +655,8 @@ const money=n=>CUR+' '+Math.round(n).toLocaleString('en-US');
    file is opened straight from disk. FX_SEED is only the placeholder used
    before the first successful fetch. */
 const FX_URL='https://open.er-api.com/v6/latest/USD',FX_KEY='ess-fx-usd-egp',FX_SEED=53.9319;
+const fxOn=()=>!!(SET.fx&&SET.fx.on);
+const FXF=()=>SET.fx.from||'USD',FXT=()=>SET.fx.to||'EGP';
 /* The day before. The live feed publishes today only, so the previous day is
    taken from this device's own record of the same feed when it has one, and
    otherwise from the free currency-api daily history files. Those are used
@@ -648,11 +684,13 @@ const fxChip=()=>FXSTATE==='live'?'<span class="chip c-ok">Live</span>':FXSTATE=
 const fxCredit='rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ExchangeRate-API</a>';
 const fxHintBase=()=>FXSTATE==='live'?'Kept on the device, so the figures still work offline.':FXSTATE==='stale'?'The rate feed could not be reached, so the last saved figure is showing.':'The rate feed could not be reached and nothing is saved yet, so a reference figure is showing.';
 const fxHint=()=>fxHintBase()+fxChangeNote();
-const fxStamp=()=>`<p class="note">1 USD = ${fxNum(FX)} EGP \u00b7 ${fxPubTxt()}${FXCHG?' \u00b7 '+fxDelta():''} \u00b7 ${fxCredit}</p>`;
-const fxBox=()=>`<div class="list"><div class="item"><div class="t">Exchange rate ${fxChip()}<small>1 USD = ${fxNum(FX)} EGP${FXCHG?' \u00b7 '+fxDelta():''} \u00b7 ${fxPubTxt()} \u00b7 ${fxCredit}</small></div><b>${fxNum(FX)}</b></div><div class="item"><div class="t">${fxNextTitle()}<small>${fxNextTxt()} ${fxHint()}</small></div><button class="chip c-info" style="border:0;cursor:pointer" onclick="fxRefresh(true)">Refresh</button></div></div>`;
-const egpOf=n=>'EGP '+Math.round(n*FX).toLocaleString('en-US');
-function fxRead(){try{const c=JSON.parse(localStorage.getItem(FX_KEY)||'null');if(c&&c.rate>0){FX=c.rate;FXAT=c.at||null;FXNEXT=c.next||null;FXDAY=c.day||null;FXSTATE='cached'}if(c&&c.days&&typeof c.days==='object')FXHIST=c.days}catch(e){}}
-function fxWrite(){try{localStorage.setItem(FX_KEY,JSON.stringify({rate:FX,at:FXAT,next:FXNEXT,day:FXDAY,days:FXHIST}))}catch(e){}}
+const fxStamp=()=>!fxOn()?'':(SET.fx.src==='fixed'
+ ?`<p class="note">1 ${FXF()} = ${fxNum(FX)} ${FXT()} \u00b7 fixed rate set in company settings</p>`
+ :`<p class="note">1 ${FXF()} = ${fxNum(FX)} ${FXT()} \u00b7 ${fxPubTxt()}${FXCHG?' \u00b7 '+fxDelta():''} \u00b7 ${fxCredit}</p>`);
+const fxBox=()=>!fxOn()?'<p class="note">The exchange rate is switched off in company settings.</p>':`<div class="list"><div class="item"><div class="t">Exchange rate ${fxChip()}<small>1 ${FXF()} = ${fxNum(FX)} ${FXT()}${FXCHG?' \u00b7 '+fxDelta():''} \u00b7 ${fxPubTxt()} \u00b7 ${fxCredit}</small></div><b>${fxNum(FX)}</b></div><div class="item"><div class="t">${fxNextTitle()}<small>${fxNextTxt()} ${fxHint()}</small></div><button class="chip c-info" style="border:0;cursor:pointer" onclick="fxRefresh(true)">Refresh</button></div></div>`;
+const fxAlt=n=>!fxOn()?'':'<span>\u2248 '+FXT()+' '+Math.round(n*FX).toLocaleString('en-US')+'</span>';
+function fxRead(){try{const c=JSON.parse(localStorage.getItem(fxKey())||'null');if(c&&c.rate>0){FX=c.rate;FXAT=c.at||null;FXNEXT=c.next||null;FXDAY=c.day||null;FXSTATE='cached'}if(c&&c.days&&typeof c.days==='object')FXHIST=c.days}catch(e){}}
+function fxWrite(){try{localStorage.setItem(fxKey(),JSON.stringify({rate:FX,at:FXAT,next:FXNEXT,day:FXDAY,days:FXHIST}))}catch(e){}}
 const fxDayOf=ms=>new Date(ms).toISOString().slice(0,10);
 const fxDayBefore=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)};
 const fxDayLbl=d=>new Date(d+'T00:00:00Z').toLocaleDateString(L,{day:'numeric',month:'short',timeZone:'UTC'});
@@ -665,6 +703,7 @@ const fxDelta=()=>{if(!FXCHG)return '';
   return '<span style="white-space:nowrap"><span style="color:'+col+'">'+amt+'</span> <span style="color:var(--mute)">vs the '+fxDayLbl(FXCHG.date)+' publication</span></span>'};
 const fxChangeNote=()=>!FXCHG?'':FXCHG.src==='own'?' Both figures are from the same feed.':' The earlier figure is from a free daily history feed.';
 async function fxChange(){
+  if(!fxOn()||SET.fx.src!=='live'||FXF()!=='USD'||FXT()!=='EGP'){FXCHG=null;return fxPaint()}
   if(!FXDAY){FXCHG=null;return fxPaint()}
   const prev=fxDayBefore(FXDAY);
   if(FXHIST[prev]>0){FXCHG={d:FX-FXHIST[prev],date:prev,src:'own'};return fxPaint()}
@@ -682,17 +721,19 @@ async function fxChange(){
 }
 function fxPaint(){if(['pay','cs','ss'].indexOf(S.tab)>-1&&!(document.activeElement&&document.activeElement.id==='fx'))draw()}
 let FXTIMER=null;
-function fxPlan(){if(FXTIMER)clearTimeout(FXTIMER);FXTIMER=null;if(!FXNEXT)return;const ms=FXNEXT+90000-Date.now();if(ms>0&&ms<12*3600*1000)FXTIMER=setTimeout(()=>fxRefresh(false),ms)}
+function fxPlan(){if(FXTIMER)clearTimeout(FXTIMER);FXTIMER=null;if(!FXNEXT||!fxOn()||SET.fx.src!=='live')return;const ms=FXNEXT+90000-Date.now();if(ms>0&&ms<12*3600*1000)FXTIMER=setTimeout(()=>fxRefresh(false),ms)}
 async function fxRefresh(loud){
+  if(!fxOn()||SET.fx.src!=='live')return false;
   try{
     const r=await fetch(FX_URL,{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json(),v=j&&j.rates&&parseFloat(j.rates.EGP);
-    if(!(v>0))throw new Error('no EGP rate');
+    const j=await r.json(),rf=j&&j.rates&&parseFloat(j.rates[FXF()]),rt=j&&j.rates&&parseFloat(j.rates[FXT()]);
+    if(!(rf>0&&rt>0))throw new Error('no rate for '+FXF()+'/'+FXT());
+    const v=rt/rf;
     FX=v;FXAT=j.time_last_update_unix?j.time_last_update_unix*1000:Date.now();FXSTATE='live';
     FXNEXT=j.time_next_update_unix?j.time_next_update_unix*1000:null;
     FXDAY=fxDayOf(FXAT);FXHIST[FXDAY]=v;fxKeep();fxWrite();fxPaint();fxChange();fxPlan();
-    if(loud)toast('1 USD = '+fxNum(FX)+' EGP');
+    if(loud)toast('1 '+FXF()+' = '+fxNum(FX)+' '+FXT());
     return true;
   }catch(e){
     FXSTATE=FXAT?'stale':'seed';
@@ -729,8 +770,8 @@ function calc(){const K=kpi(),t=K.tot,base=commOf(LV.coll),com=K.gate?base*.95:b
 const snap=()=>{const k=calc();return `<h2>Month to date</h2><div class="row"><div class="stat"><span>Total KPI</span><br><b>${k.t.toFixed(0)}%</b></div><div class="stat"><span>Commission</span><br><b>${money(k.com)}</b></div></div><button class="btn ghost" style="margin-top:12px" onclick="go('pay')">View pay details</button>`};
 function scheme(cur){const T=[[0,0],...COMM];return `<h2>Commission scheme</h2><div class="list">${T.map((b,i)=>{const lab=i===0?'Below '+n0(T[1][0]):i===T.length-1?n0(b[0])+'+':n0(b[0])+' – '+n0(T[i+1][0]-1),st=i?b[1]-T[i-1][1]:0;return `<div class="item"${i===cur?' style="background:color-mix(in srgb,var(--brand) 10%,transparent)"':''}><div class="t">${lab} ${CUR}${i===cur?' <span class="chip c-ok">You are here</span>':''}</div><div style="text-align:end"><b>${money(b[1])}</b><br><small style="color:var(--mute)">${i?'+'+n0(st)+' over the band below':'Entry band'}</small></div></div>`}).join('')}</div><p class="note">Commission is set by the bucket your total monthly collection falls in. Lateness over 10 minutes in the month cuts it by 5%.</p>`+fxStamp()}
 function payKpi(c){const K=c.K,ap=absPct();return `<div class="row"><div class="stat"><b>${c.t.toFixed(0)}%</b><br><span>Total KPI · updated ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})}</span><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="list" style="margin-top:12px">${mr('Collection',CUR+' '+n0(LV.coll)+' · weight 45%',K.p.coll+' / 45',K.p.coll/45*100)}${mr('Quality','Target 94% · now '+LV.q.toFixed(1)+'% · weight 10%',K.p.q+' / 10',K.p.q*10)}${mr('Positive connect','Target 16% · now '+LV.pos.toFixed(1)+'% · weight 10%',K.p.pos+' / 10',K.p.pos*10)}${mr('Absenteeism','Target 5% or less · now '+ap.toFixed(1)+'% · weight 25%',K.p.abs+' / 25',K.p.abs*4)}${mr('Conformance','Target 99.75% · now '+LV.conf.toFixed(2)+'% · weight 10%',K.p.conf+' / 10',K.p.conf*10)}${K.gate?rr('Gatekeeper: tardiness ('+K.lm+' min late)','-5'):''}</div><h2>Scoring rules</h2><div class="list">${rr('Collection 15K–21K','15 pts')}${rr('Collection 21.1K–27K','25 pts')}${rr('Collection 27.1K–33K','35 pts')}${rr('Collection 33.1K–38.9K','40 pts')}${rr('Collection 39K','45 pts, +1 per extra 1K')}${rr('Tardiness over 10 min a month','-5 pts, -5% commission')}${rr('Under 90 accounts a day','-10%')}${rr('Valid dispute case','-10% of full score')}</div><p class="note">The last two are listed for reference. The app does not apply them yet.</p>`}
-function payComm(c){const T=[[0,0],...COMM],cur=T.filter(b=>LV.coll>=b[0]).length-1,nb=c.nb;return `<div class="row"><div class="stat"><span>Your commission</span><br><b>${money(c.com)}</b><br><span>≈ ${egpOf(c.com)}</span></div><div class="stat"><span>Collection</span><br><b>${n0(LV.coll)}</b><br><span>${CUR} collected</span></div></div><p class="note">${nb?CUR+' '+n0(nb[0]-LV.coll)+' more to reach '+CUR+' '+n0(nb[1]):'Top band reached'}${c.K.gate?' · 5% tardiness deduction applied':''}</p>`+scheme(cur)+fxStamp()}
-function paySal(c){return `<h2>${now.toLocaleDateString(L,{month:'long',year:'numeric'})} · estimate</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(c.gross)}</b><br><span>≈ ${egpOf(c.gross)}</span></div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(c.net)}</b><br><span>≈ ${egpOf(c.net)}</span></div></div><div class="list" style="margin-top:12px">${rr('Basic salary',amt2(PAY.basic))}${rr('Car allowance',amt2(PAY.car))}${rr('COLA',amt2(PAY.cola))}${rr('Overtime',amt2(PAY.ot))}${rr('Commission',amt2(c.com))}${rr('KPI variable',amt2(c.kv))}${rr('Total payment',amt2(c.gross),1)}${rr('Social insurance (employee)','-'+amt2(PAY.si))}${rr('Income tax (estimate)','-'+amt2(c.tax))}${rr('Mobile phone deduction','-'+amt2(PAY.mobile))}${rr('Staff welfare fund','-'+amt2(c.mf))}${rr('Net pay',amt2(c.net),1)}</div><p class="note">Based on results so far this month. Final amounts come from payroll after month end.</p>`+fxStamp()}
+function payComm(c){const T=[[0,0],...COMM],cur=T.filter(b=>LV.coll>=b[0]).length-1,nb=c.nb;return `<div class="row"><div class="stat"><span>Your commission</span><br><b>${money(c.com)}</b><br>${fxAlt(c.com)}</div><div class="stat"><span>Collection</span><br><b>${n0(LV.coll)}</b><br><span>${CUR} collected</span></div></div><p class="note">${nb?CUR+' '+n0(nb[0]-LV.coll)+' more to reach '+CUR+' '+n0(nb[1]):'Top band reached'}${c.K.gate?' · 5% tardiness deduction applied':''}</p>`+scheme(cur)+fxStamp()}
+function paySal(c){return `<h2>${now.toLocaleDateString(L,{month:'long',year:'numeric'})} · estimate</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(c.gross)}</b><br>${fxAlt(c.gross)}</div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(c.net)}</b><br>${fxAlt(c.net)}</div></div><div class="list" style="margin-top:12px">${rr('Basic salary',amt2(PAY.basic))}${rr('Car allowance',amt2(PAY.car))}${rr('COLA',amt2(PAY.cola))}${rr('Overtime',amt2(PAY.ot))}${rr('Commission',amt2(c.com))}${rr('KPI variable',amt2(c.kv))}${rr('Total payment',amt2(c.gross),1)}${rr('Social insurance (employee)','-'+amt2(PAY.si))}${rr('Income tax (estimate)','-'+amt2(c.tax))}${rr('Mobile phone deduction','-'+amt2(PAY.mobile))}${rr('Staff welfare fund','-'+amt2(c.mf))}${rr('Net pay',amt2(c.net),1)}</div><p class="note">Based on results so far this month. Final amounts come from payroll after month end.</p>`+fxStamp()}
 function pay(){const c=calc();return fxBox()+seg()+({kpi:payKpi,comm:payComm,sal:paySal,scheme:ssBody}[S.sub||'kpi'])(c)}
 function commView(){return fxBox()+scheme(-2)}
 Object.assign(ICON,{od:ICON.perf,ot:ICON.tl,oa:ICON.ap});
@@ -771,7 +812,7 @@ me:'<circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c0-4.2 3.3-6.6 7.4-6.6s7.4 2
 ow:'<path d="M12 3l9 5v2H3V8zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
 ope:ICON.tl,orq:ICON.letters,otk:ICON.tk,orp:ICON.perf});
 const gate=()=>!ME.ready?'<div class="empty">Loading…</div>':(!ME.admin&&!ME.role)?'<h2>No access yet</h2><p class="note">Your account has not been given a position in this app. Ask the app admin to add you.</p>':null;
-const ADTABS=()=>[['ac','Access'],['pm','Who sees what'],['rp','Positions'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const ADTABS=()=>[['ac','Access'],['set','Settings'],['pm','Who sees what'],['rp','Positions'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function refresh(){const a=document.activeElement;if(a&&a.id==='acq')return;draw()}
 function syncPos(){
  let p=posOf(S.pos);
@@ -914,7 +955,7 @@ const row=(fn,ic,n)=>`<button class="row2" onclick="${fn}"><span class="ti c1"><
 const b3=(fn,ic,n,c)=>`<button class="big3 ${c}" onclick="${fn}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg><b>${n}</b></button>`;
 return `<section class="card prof"><span class="av big">${ini}</span><div><b>${emp.name}</b><small>ID ${emp.id} \u00b7 ${emp.job}</small></div></section><div class="three">${b3("go('att')",'att','Attendance','c1')}${b3("go('leave')",'leave','Leave','c2')}${b3("go('letters')",'letters','Letters','c3')}</div><section class="card"><h3>Other services</h3>${row("go('it')",'tk','Support')}${row("go('ann')",'hub','Announcements')}${row("openTool(4)",'ap','Speak up')}${row("openTool(5)",'tl','Referral form')}${row('toggleTheme()','more','Appearance: light or dark')}</section>${accessLog()}<section class="card"><h3>This demo</h3>${row('tourStart()','hub','Show the tour again')}${row('resetAsk()','ap','Start over')}</section><p class="note" style="text-align:center">Employee Self Service \u00b7 demo version</p>`}
 function toggleTheme(){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
-const TITLES={ann:'Announcements',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',pm:'Who sees what',me:'Me',ow:'Overview',ope:'People',orq:'Requests',otk:'Tickets',orp:'Reports',ns:'Position'};
+const TITLES={ann:'Announcements',set:'Settings',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',pm:'Who sees what',me:'Me',ow:'Overview',ope:'People',orq:'Requests',otk:'Tickets',orp:'Reports',ns:'Position'};
 function chrome(){const h=['home','tl','od','sd','mo','hd','id','ac'].includes(S.tab),q=document.querySelector('.hi'),t=document.getElementById('tt');q.style.display=h?'':'none';t.style.display=h?'none':'';t.textContent=TITLES[S.tab]||(([...TLTABS(),...OMTABS(),...SMTABS(),...AMTABS(),...HRTABS(),...ITTABS(),...ADTABS(),...OWTABS()].find(x=>x[0]===S.tab)||[])[1]||'').replace(/ \(\d+\)$/,'')}
 const SCH=[
 {r:'emp',p:'Agent',job:'Call Center Advisor',g:'G2',lo:900,hi:1200,car:.15,cola:.1,extra:[],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:300,rep:'Team Leader',mob:20,tax:.10},
@@ -989,7 +1030,7 @@ function inboxFor(role){
  };
  const leaveRow=function(l,i,src,who){
   const left=src==='m'?TOTAL.annual-used('annual'):balOf(who)[0];
-  return {src:src,i:i,who:who,kind:'Leave',what:TYPES[l.type],
+  return {src:src,i:i,who:who,kind:'Leave',what:(TYPES[l.type]||l.type),
    fact:fd(l.from)+' \u2013 '+fd(l.to)+' \u00b7 '+l.days+' day'+(l.days>1?'s':'')+' \u00b7 '+left+' annual left',
    when:l.at||'today'};
  };
@@ -1056,6 +1097,93 @@ function apvDecide(src,i,ok,why){
  toast(ok?(letter?'Letter issued':'Approved'):'Declined');
  draw();
 }
+
+/* ---- company settings: one file, three countries ----
+   The preset is a starting point, not a lock: currency, weekend, holidays,
+   leave types and the exchange rate can all be edited by hand afterwards, and
+   every screen reads from here instead of hardcoded values. */
+function setView(){
+ const f=SET.fx;
+ const dayBtn=function(i){const work=!isWeekend(i);return '<button class="'+(work?'on':'')+'" onclick="setDay('+i+')">'+DAYN[i]+'</button>'};
+ const curOpt=function(c){return '<option value="'+c+'"'+(SET.cur===c?' selected':'')+'>'+c+'</option>'};
+ const fxOpt=function(c){return '<option value="'+c+'"'+(f.from===c?' selected':'')+'>'+c+'</option>'};
+ const fxOpt2=function(c){return '<option value="'+c+'"'+(f.to===c?' selected':'')+'>'+c+'</option>'};
+ const CURC=['EGP','SAR','AED','USD','GBP','EUR'];
+ const hol=SET.hol.length?SET.hol.map(function(h,i){
+  return '<div class="item"><div class="t">'+esc(h.n)+'<small>'+new Date(h.d+'T00:00').toLocaleDateString(L,{weekday:'short',day:'numeric',month:'long',year:'numeric'})+'</small></div>'
+   +(h.ex?'<span class="chip c-info">Example</span>':'')+'<button class="cbtn" onclick="delHol('+i+')">Remove</button></div>';
+ }).join(''):'<div class="empty">No public holidays</div>';
+ const types=SET.types.map(function(t,i){
+  return '<div class="setrow"><div class="g"><input value="'+esc(t.label)+'" onchange="setTypeLab('+i+',this.value)" aria-label="Leave type name"></div>'
+   +'<input class="num" type="number" min="0" max="90" value="'+t.days+'" onchange="setTypeDays('+i+',this.value)" aria-label="Days a year">'
+   +'<button class="cbtn" onclick="delType('+i+')">Remove</button></div>';
+ }).join('');
+ return '<h2>Company settings</h2><p class="note">These change the demo itself: the currency on every amount, the working week, the holiday list, the leave types and the exchange rate. Stored on this device; Start over puts them back.</p>'
+ +'<h2>Country</h2><div class="chips">'+['eg','sa','ae'].map(function(k){return '<button class="'+(SET.country===k?'on':'')+'" onclick="setCountry(\''+k+'\')">'+PRESETS[k].name+'</button>'}).join('')+'</div>'
+ +'<p class="note">A preset sets the currency, the weekend, the example holidays and the exchange pair. Everything below can be edited by hand after that.</p>'
+ +'<h2>Currency</h2><div class="form"><label>Shown on every amount in the app</label><select onchange="setCur(this.value)">'+CURC.map(curOpt).join('')+'</select></div>'
+ +'<p class="note">Amounts are demo figures and are not converted when the currency changes: the symbol changes, the numbers stay.</p>'
+ +'<h2>Working week</h2><div class="chips">'+[0,1,2,3,4,5,6].map(dayBtn).join('')+'</div>'
+ +'<p class="note">A day that is on is a working day. Leave days and the attendance month are counted from this.</p>'
+ +'<h2>Public holidays</h2><div class="list">'+hol+'</div>'
+ +'<div class="form" style="margin-top:12px"><label>Holiday name</label><input id="holN" placeholder="e.g. National Day"><label>Date</label><input type="date" id="holD" value="'+TODAY+'"><button class="btn" onclick="addHol()">Add holiday</button></div>'
+ +'<h2>Leave types</h2><div class="list">'+types+'</div>'
+ +'<div class="form" style="margin-top:12px"><label>New leave type</label><input id="typeN" placeholder="e.g. Unpaid leave"><label>Days a year</label><input id="typeD" type="number" min="0" max="90" value="0"><button class="btn" onclick="addType()">Add leave type</button></div>'
+ +'<h2>Exchange rate</h2><div class="form">'
+ +'<label style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="fxOn" '+(f.on?'checked':'')+' onchange="setFxOn(this.checked)" style="width:auto;margin:0"> Show a converted amount on pay screens</label>'
+ +'<label>Pair</label><div style="display:flex;gap:8px;align-items:center"><select onchange="setFxPair(\'from\',this.value)">'+CURC.map(fxOpt).join('')+'</select><span>to</span><select onchange="setFxPair(\'to\',this.value)">'+CURC.map(fxOpt2).join('')+'</select></div>'
+ +'<label>Source</label><select onchange="setFxSrc(this.value)"><option value="live"'+(f.src==='live'?' selected':'')+'>Live feed, open.er-api.com</option><option value="fixed"'+(f.src==='fixed'?' selected':'')+'>A fixed rate</option></select>'
+ +(f.src==='fixed'?'<label>Fixed rate (units of '+FXT()+' per 1 '+FXF()+')</label><input type="number" step="0.0001" min="0" value="'+f.fixed+'" onchange="setFxFixed(this.value)">':'')
+ +'</div>';
+}
+function setCountry(k){
+ const p=PRESETS[k];if(!p)return;
+ SET.country=k;SET.cur=p.cur;SET.weekend=p.weekend.slice();
+ SET.hol=p.hol.map(function(h){return {d:h.d,n:h.n,ex:1}});
+ SET.fx.from=p.fx.from;SET.fx.to=p.fx.to;
+ setSave();applySet();FXAT=null;FXSTATE='seed';FXCHG=null;
+ toast(p.name+' preset applied');draw();
+ if(SET.fx.on&&SET.fx.src==='live')fxRefresh(false);
+}
+function setCur(c){SET.cur=c;setSave();applySet();toast('Currency set to '+c);draw()}
+function setDay(i){
+ const at=SET.weekend.indexOf(i);
+ if(at>-1){if(SET.weekend.length>5)return toast('Keep at least one working day');SET.weekend.splice(at,1)}
+ else SET.weekend.push(i);
+ SET.weekend.sort(function(a,b){return a-b});setSave();draw();
+}
+function addHol(){
+ const n=document.getElementById('holN'),d=document.getElementById('holD');
+ const name=n&&n.value.trim(),date=d&&d.value;
+ if(!name||!date)return toast('Add a name and a date');
+ SET.hol.push({d:date,n:name.slice(0,40),ex:0});
+ SET.hol.sort(function(a,b){return a.d<b.d?-1:1});setSave();toast('Holiday added');draw();
+}
+function delHol(i){SET.hol.splice(i,1);setSave();draw()}
+function setTypeLab(i,v){const t=SET.types[i];if(!t)return;const x=String(v||'').trim();if(!x)return draw();t.label=x.slice(0,32);setSave();applySet();draw()}
+function setTypeDays(i,v){const t=SET.types[i];if(!t)return;t.days=Math.max(0,Math.min(90,Math.round(Number(v)||0)));setSave();applySet();draw()}
+function addType(){
+ const n=document.getElementById('typeN'),d=document.getElementById('typeD');
+ const lab=n&&n.value.trim();if(!lab)return toast('Give the leave type a name');
+ const k='t'+Date.now();
+ SET.types.push({k:k,label:lab.slice(0,32),days:Math.max(0,Math.min(90,Math.round(Number(d&&d.value)||0)))});
+ setSave();applySet();toast('Leave type added');draw();
+}
+function delType(i){if(SET.types.length<2)return toast('Keep at least one leave type');SET.types.splice(i,1);setSave();applySet();draw()}
+function setFxOn(b){SET.fx.on=!!b;setSave();toast(b?'Exchange rate on':'Exchange rate off');draw();if(b&&SET.fx.src==='live')fxRefresh(false)}
+function setFxPair(which,v){
+ if(!v)return;
+ SET.fx[which]=v;
+ if(SET.fx.from===SET.fx.to)SET.fx[which]=which==='from'?'USD':'EGP';
+ setSave();FXAT=null;FXSTATE='seed';FXCHG=null;fxRead();draw();
+ if(SET.fx.on&&SET.fx.src==='live')fxRefresh(false);
+}
+function setFxSrc(v){
+ SET.fx.src=v==='fixed'?'fixed':'live';setSave();
+ if(SET.fx.src==='fixed'){FX=Number(SET.fx.fixed)||FX;FXSTATE='seed'}else{fxRead();if(SET.fx.on)fxRefresh(false)}
+ draw();
+}
+function setFxFixed(v){SET.fx.fixed=Math.max(0,Number(v)||0);FX=SET.fx.fixed;setSave();draw()}
 
 /* ---- announcements: one feed, one reaction, one comment box ----
    Broadcast only: the poster picks everyone, one team or one position, and the
@@ -1182,7 +1310,7 @@ function meView(){
 /* ---- owner: the whole company ----
    Headcount, attendance, open requests, tickets, reports, and pay bands with
    totals. Never another person's payslip: no screen here opens one. */
-const OWTABS=()=>[['ow','Overview'],['ope','People'],['orq','Requests'],['otk','Tickets'],['orp','Reports'],['me','Me']];
+const OWTABS=()=>[['ow','Overview'],['set','Settings'],['ope','People'],['orq','Requests'],['otk','Tickets'],['orp','Reports'],['me','Me']];
 function owAll(){const rows=[];S.others.forEach(function(l){rows.push({n:l.n,l:l})});S.leaves.forEach(function(l){rows.push({n:emp.name,l:l})});return rows}
 function owLetters(){const rows=[];S.hrLetters.forEach(function(l){rows.push({n:l.n,l:l})});S.letters.forEach(function(l){rows.push({n:emp.name,l:l})});return rows}
 function owDash(){
@@ -1289,12 +1417,12 @@ function pmView(){
    Puts the demo back to what a first visitor gets: no requests, tickets or
    letters, the nine shipped positions, no saved rate, no denied attempts, and
    the first-run tour again. Only this device's copy is cleared. */
-const RESET_KEYS=[KEY,DKEY,POSKEY,FX_KEY,'ess-tour-v1'];
+const RESET_KEYS=[KEY,DKEY,POSKEY,FX_KEY,SETKEY,'ess-tour-v1'];
 function resetAsk(){
  openM('<div class="sheet"><b>Start over?</b><p class="note">The demo goes back to how it opens: the same starting requests, tickets and letters, the nine shipped positions, and the first-run tour again. It is all stored on this device, so this clears it here.</p><button class="btn" style="margin-top:16px" onclick="resetGo()">Start over</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>');
 }
 function resetGo(){
- try{RESET_KEYS.forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
+ try{RESET_KEYS.forEach(function(k){localStorage.removeItem(k)});Object.keys(localStorage).forEach(function(k){if(k.indexOf('ess-fx')===0)localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
  closeM();toast('Back to the starting demo');
  setTimeout(function(){location.reload()},420);
 }
