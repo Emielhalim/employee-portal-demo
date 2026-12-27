@@ -227,6 +227,18 @@ nav button.on svg{animation:navPop .34s var(--es)}
 .pmask p{margin:0;font-size:14.5px;line-height:1.55}
 .pmcard{padding:16px 14px 18px}
 .pmcard h3{margin:0 0 6px}
+.apv{display:block;max-height:260px;transition:opacity .22s var(--e),transform .22s var(--e),max-height .3s var(--e),padding .3s var(--e)}
+.apv .t{flex:none}
+.apv .act{margin-top:10px}
+.apv.out{opacity:0;transform:translateX(26px);max-height:0;padding-top:0;padding-bottom:0;border-bottom-color:transparent}
+.apv .t b{font-weight:700}
+.apv .t .chip{margin-inline-start:4px;vertical-align:1px}
+.apv-when{color:var(--mute);font-size:12px;margin-top:2px}
+.apv-done{text-align:center;padding:32px 22px 30px}
+.apv-done .dic{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--okb);color:var(--ok);font-size:30px;font-weight:800;animation:popIn .4s var(--es) both}
+.apv-done b{display:block;font-size:19px;font-weight:800;margin-bottom:6px}
+.apv-done p{margin:0 auto;max-width:32ch}
+.why{color:var(--warn)!important}
 .privacy{list-style:none;padding:0;margin:0}
 .privacy li{position:relative;padding:0 0 0 20px;margin:0 0 9px;font-size:14.5px;line-height:1.45}
 .privacy li:last-child{margin-bottom:0}
@@ -343,6 +355,9 @@ const now=new Date(),TODAY=ymd(now),Y=now.getFullYear(),M=now.getMonth();
 let S={role:'emp',tab:'home',inT:null,outT:null,tickets:[],
 leaves:[{type:'annual',from:Y+'-'+pad(M+1)+'-04',to:Y+'-'+pad(M+1)+'-05',days:2,status:'approved'},{type:'annual',from:(Y-1)+'-12-20',to:(Y-1)+'-12-25',days:4,status:'approved'},{type:'casual',from:(Y-1)+'-11-10',to:(Y-1)+'-11-11',days:2,status:'approved'}],
 letters:[{type:'Experience certificate',to:WHOM,date:TODAY,status:'ready'}]};
+/* one request of the demo employee's own is already waiting, so a manager's inbox
+   has something of his to decide and his own screen shows the answer */
+S.leaves.push({type:'casual',from:ymd(new Date(Date.now()+4*864e5)),to:ymd(new Date(Date.now()+4*864e5)),days:1,status:'pending',at:'Today, 8:05 AM'});
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.leaves=r.leaves||S.leaves;S.letters=r.letters||S.letters;S.tickets=r.tickets||S.tickets;if(r.day===TODAY){S.inT=r.inT;S.outT=r.outT}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({leaves:S.leaves,letters:S.letters,tickets:S.tickets,inT:S.inT,outT:S.outT,day:TODAY}))}catch(e){}}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)}
@@ -381,11 +396,11 @@ function leave(){return `<h2>Leave balance</h2><div class="row">${bal('annual','
 <h2>New leave request</h2><div class="form"><label>Leave type</label><select id="lt">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
 <label>From</label><input type="date" id="lf" value="${TODAY}"><label>To</label><input type="date" id="le" value="${TODAY}">
 <label>Notes (optional)</label><textarea id="ln" rows="2"></textarea><button class="btn" onclick="reqLeave()">Submit request</button></div>
-<h2>My requests</h2><div class="list">${S.leaves.slice().reverse().map(l=>`<div class="item"><div class="t">${TYPES[l.type]}<small>${fd(l.from)} – ${fd(l.to)} · ${l.days} day${l.days>1?'s':''}</small></div>${stChip(l.status)}</div>`).join('')||'<div class="empty">No requests yet</div>'}</div>`}
+<h2>My requests</h2><div class="list">${S.leaves.slice().reverse().map(l=>`<div class="item"><div class="t">${TYPES[l.type]}<small>${fd(l.from)} – ${fd(l.to)} · ${l.days} day${l.days>1?'s':''}</small>${l.status==='rejected'&&l.why?`<small class="why">Declined: ${esc(l.why)}</small>`:''}</div>${stChip(l.status)}</div>`).join('')||'<div class="empty">No requests yet</div>'}</div>`}
 
 function letters(){return `<h2>New letter request</h2><div class="form"><label>Letter type</label><select id="xt">${LETTERS.map(t=>`<option>${t}</option>`).join('')}</select>
 <label>Addressed to</label><input id="xo" placeholder="e.g. Example Bank"><button class="btn" onclick="reqLetter()">Submit request</button></div>
-<h2>My letters</h2><div class="list">${S.letters.slice().reverse().map((l,i)=>`<div class="item"><div class="t">${esc(l.type)}<small>To ${esc(l.to)} · ${fd(l.date)}</small></div>${l.status==='ready'?`<button class="chip c-info" style="border:0;cursor:pointer;font-family:inherit" onclick="preview(${S.letters.length-1-i})">Preview</button>`:stChip(l.status)}</div>`).join('')||'<div class="empty">No letters yet</div>'}</div>`}
+<h2>My letters</h2><div class="list">${S.letters.slice().reverse().map((l,i)=>`<div class="item"><div class="t">${esc(l.type)}<small>To ${esc(l.to)} · ${fd(l.date)}</small>${l.status==='rejected'&&l.why?`<small class="why">Declined: ${esc(l.why)}</small>`:''}</div>${l.status==='ready'?`<button class="chip c-info" style="border:0;cursor:pointer;font-family:inherit" onclick="preview(${S.letters.length-1-i})">Preview</button>`:stChip(l.status)}</div>`).join('')||'<div class="empty">No letters yet</div>'}</div>`}
 
 const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
 const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
@@ -516,22 +531,20 @@ function swap(){if(!ME.admin)return;const i=POS.findIndex(function(p){return p.i
 const plus=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
 const seed=(n,type,a,b)=>({n,type,from:plus(a),to:plus(b),days:Math.max(1,countDays(plus(a),plus(b))),status:'pending'});
 S.others=[seed('Sara Hassan','annual',7,9),seed('Omar Khaled','casual',2,2),seed('Nour Ibrahim','sick',1,2)];
+S.others[0].at='Yesterday, 4:12 PM';S.others[1].at='Yesterday, 9:30 AM';S.others[2].at='Monday, 11:05 AM';
 const TEAM=[{n:'Ahmed Mohamed Ali',kpi:92,me:1},{n:'Sara Hassan',s:'present',i:'08:52',kpi:96},{n:'Omar Khaled',s:'late',i:'09:22',kpi:84},{n:'Mona Adel',s:'leave',kpi:90},{n:'Youssef Nabil',s:'absent',kpi:78},{n:'Nour Ibrahim',s:'present',i:'08:41',kpi:88},{n:'Hana Samir',s:'present',i:'08:58',kpi:94},{n:'Karim Fathy',s:'none',kpi:81}];
 const team=()=>TEAM.map(a=>a.me?{...a,s:S.inT?(S.inT>'09:10'?'late':'present'):'none',i:S.inT}:a);
 const np=()=>S.others.filter(r=>r.status==='pending').length+S.leaves.filter(l=>l.status==='pending').length;
 const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function tlTeam(){const t=team(),c=k=>t.filter(a=>a.s===k).length,n=np(),cov=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today · ${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="row"><div class="stat"><b>${c('present')+c('late')}</b><br><span>In, of ${t.length}</span><div class="bar"><i style="width:${cov}%"></i></div></div><div class="stat"><b>${c('late')}</b><br><span>Late</span></div><div class="stat"><b>${c('absent')+c('leave')}</b><br><span>Absent / leave</span></div></div>${n?`<button class="btn" style="margin-top:14px" onclick="go('ap')">${n} request${n>1?'s':''} waiting for approval</button>`:''}<h2>My team</h2><div class="list">${t.map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):''}</small></div>${chip(a.s)}</div>`).join('')}</div>`}
-function tlApprovals(){const items=[];S.others.forEach((l,i)=>l.status==='pending'&&items.push({src:'o',i,n:l.n,l}));S.leaves.forEach((l,i)=>l.status==='pending'&&items.push({src:'m',i,n:emp.name,l}));
-return `<h2>Leave requests</h2><div class="list">${items.map(x=>`<div class="item"><div class="t">${x.n}<small>${TYPES[x.l.type]} · ${fd(x.l.from)} – ${fd(x.l.to)} · ${x.l.days} day${x.l.days>1?'s':''}</small></div><div class="act"><button class="c-bad" onclick="decide('${x.src}',${x.i},false)">Reject</button><button class="c-ok" onclick="decide('${x.src}',${x.i},true)">Approve</button></div></div>`).join('')||'<div class="empty">All caught up. No pending requests.</div>'}</div>`}
-S.hrLetters=[{n:'Sara Hassan',type:'Salary certificate',to:'Example Bank',date:TODAY,status:'pending'},{n:'Omar Khaled',type:'Letter to embassy',to:'Embassy of Italy',date:TODAY,status:'pending'}];
+function tlApprovals(){return inboxView('tl')}
+S.hrLetters=[{n:'Sara Hassan',type:'Salary certificate',to:'Example Bank',date:TODAY,status:'pending',at:'Today, 8:20 AM'},{n:'Omar Khaled',type:'Letter to embassy',to:'Embassy of Italy',date:TODAY,status:'pending',at:'Yesterday, 3:45 PM'}];
 const nl=()=>S.hrLetters.filter(r=>r.status==='pending').length+S.letters.filter(l=>l.status==='pending').length;
 const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function hrDash(){const t=team(),c=k=>t.filter(a=>a.s===k).length,rate=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today</h2><div class="row"><div class="stat"><b>${t.length}</b><br><span>Employees (demo team)</span></div><div class="stat"><b>${rate}%</b><br><span>Attendance rate</span><div class="bar"><i style="width:${rate}%"></i></div></div></div><div class="row"><div class="stat"><b>${nl()}</b><br><span>Letters to issue</span></div><div class="stat"><b>${np()}</b><br><span>Leaves awaiting approval</span></div><div class="stat"><b>${c('late')}</b><br><span>Late today</span></div></div><h2>Needs attention</h2><div class="list">${t.filter(a=>a.s==='absent'||a.s==='late').map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):'No check-in'}</small></div>${chip(a.s)}</div>`).join('')||'<div class="empty">Nothing to flag today</div>'}</div>`}
-function hrReq(){const it=[];S.hrLetters.forEach((l,i)=>l.status==='pending'&&it.push({s:'h',i,n:l.n,l}));S.letters.forEach((l,i)=>l.status==='pending'&&it.push({s:'m',i,n:emp.name,l}));
-return `<h2>Letter requests</h2><div class="list">${it.map(x=>`<div class="item"><div class="t">${x.n}<small>${esc(x.l.type)} · To ${esc(x.l.to)}</small></div><div class="act"><button class="c-bad" onclick="decideL('${x.s}',${x.i},false)">Decline</button><button class="c-ok" onclick="decideL('${x.s}',${x.i},true)">Issue</button></div></div>`).join('')||'<div class="empty">No letters waiting. All issued.</div>'}</div>`}
-function decideL(s,i,ok){const r=s==='h'?S.hrLetters[i]:S.letters[i];r.status=ok?'ready':'rejected';save();toast(ok?'Letter issued':'Request declined');draw()}
+function hrReq(){return inboxView('hr')}
 const BAL=[null,[12,4],[9,2],[18,6],[6,1],[14,5],[20,6],[3,0]];
 function hrEmp(){return `<h2>Leave balances</h2><div class="list">${TEAM.map((a,k)=>{const b=a.me?[TOTAL.annual-used('annual'),TOTAL.casual-used('casual')]:BAL[k];return `<div class="item"><div class="t">${a.n}<small>Customer Service · ${b[0]} annual · ${b[1]} casual left</small></div>${b[0]<=5?'<span class="chip c-warn">Low balance</span>':''}</div>`}).join('')}</div>`}
 const LV={coll:24600,q:94.6,pos:17.8,conf:99.82};
@@ -673,11 +686,10 @@ const paceChip=p=>p>=95?'<span class="chip c-ok">On track</span>':p>=85?'<span c
 function omDash(){const d=omData(),sz=d.reduce((a,x)=>a+x.size,0),pr=d.reduce((a,x)=>a+x.pres,0),mtd=d.reduce((a,x)=>a+x.coll,0)+OM.extra,tg=d.reduce((a,x)=>a+x.tgt,0),pc=mtd/tg*100,att=d.filter(x=>x.pace<95||x.pres/x.size<.9),oc=Math.min(OM.onCall,pr);
 return `<h2>Live operations</h2><div class="row"><div class="stat"><span>Collection today</span><br><b>${n0(OM.today)}</b><br><span>${CUR}</span></div><div class="stat"><span>Contact rate</span><br><b>${OM.contact.toFixed(1)}%</b></div></div><div class="row"><div class="stat"><span>Month to date</span><br><b>${n0(mtd/1000)}K</b> <span>of ${n0(tg/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div></div></div><div class="row"><div class="stat"><span>Present</span><br><b>${pr}/${sz}</b><br><span>${Math.round(pr/sz*100)}% attendance</span></div><div class="stat"><span>On call now</span><br><b>${oc}</b><br><span>${Math.round(oc/pr*100)}% occupancy</span></div></div><h2>Needs attention</h2><div class="list">${att.map(x=>`<div class="item"><div class="t">${x.tl}’s team<small>${x.pres}/${x.size} present · pace ${Math.round(x.pace)}% of plan</small></div>${paceChip(x.pace)}</div>`).join('')||'<div class="empty">All teams on track</div>'}</div>`}
 function omTeams(){const d=omData().sort((a,b)=>b.pace-a.pace);return `<h2>Teams · ${now.toLocaleDateString(L,{month:'long'})}</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.tl}<small>${x.pres}/${x.size} present · avg KPI ${x.kpi}% · ${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each team with where it should be by today’s date.</p>`}
-S.omReq=[{n:'Karim Adel',t:'Overtime',d:'Friday shift, 6 agents, 4 hours',status:'pending'},{n:'Dina Samir',t:'Long leave',d:'Hana Salem, 7 days',status:'pending'},{n:'Rania Ali',t:'Headcount',d:'2 extra agents for month end',status:'pending'}];
+S.omReq=[{n:'Karim Adel',t:'Overtime',d:'Friday shift, 6 agents, 4 hours',status:'pending',at:'Today, 7:55 AM'},{n:'Dina Samir',t:'Long leave',d:'Hana Salem, 7 days',status:'pending',at:'Yesterday, 5:20 PM'},{n:'Rania Ali',t:'Headcount',d:'2 extra agents for month end',status:'pending',at:'Monday, 10:40 AM'}];
 const no=()=>S.omReq.filter(r=>r.status==='pending').length;
 const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
-function omApprovals(){return `<h2>Escalations</h2><div class="list">${S.omReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} · ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="omDecide(${i},false)">Reject</button><button class="c-ok" onclick="omDecide(${i},true)">Approve</button></div></div>`:'').join('')||'<div class="empty">Nothing waiting for you</div>'}</div>`}
-function omDecide(i,ok){S.omReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
+function omApprovals(){return inboxView('om')}
 setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){softView(omDash)}},4000);
 const ROLES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT'};
 /* ---- positions ----
@@ -817,11 +829,10 @@ return [retail,mk('SME collections','Salma',38,35,420000,1.04,90,3.1),mk('Early 
 function smDash(){const p=smData(),sum=k=>p.reduce((a,x)=>a+x[k],0),tgt=sum('tgt'),coll=sum('coll'),fc=coll/(expPct()/100),hc=sum('size'),pr=sum('pres'),attr=p.reduce((a,x)=>a+x.attr*x.size,0)/hc,w=p.filter(x=>x.pace<95||x.attr>5);
 return `<h2>Business overview · ${now.toLocaleDateString(L,{month:'long'})}</h2><div class="row"><div class="stat"><span>Collected so far</span><br><b>${n0(coll/1000)}K</b> <span>of ${n0(tgt/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,coll/tgt*100)}%"></i></div></div></div><div class="row"><div class="stat"><span>Forecast at month end</span><br><b>${n0(fc/1000)}K</b><br><span>${Math.round(fc/tgt*100)}% of target</span></div><div class="stat"><span>Attrition</span><br><b>${attr.toFixed(1)}%</b><br><span>this month</span></div></div><div class="row"><div class="stat"><span>Headcount</span><br><b>${hc}</b></div><div class="stat"><span>Attendance today</span><br><b>${Math.round(pr/hc*100)}%</b></div></div><h2>Watch list</h2><div class="list">${w.map(x=>`<div class="item"><div class="t">${x.n}<small>${x.pace<95?'Pace '+Math.round(x.pace)+'% of plan':''}${x.pace<95&&x.attr>5?' · ':''}${x.attr>5?'Attrition '+x.attr.toFixed(1)+'%':''}</small></div>${paceChip(x.pace)}</div>`).join('')||'<div class="empty">All portfolios on track</div>'}</div>`}
 function smOps(){const p=smData().sort((a,b)=>b.pace-a.pace);return `<h2>Portfolios</h2><div class="list">${p.map(x=>`<div class="item"><div class="t">${x.n}<small>Ops manager ${x.om} · ${x.pres}/${x.size} present · KPI ${x.kpi}% · attrition ${x.attr.toFixed(1)}%</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each portfolio with where it should be by today’s date.</p>`}
-S.smReq=[{n:'Hossam',t:'Budget',d:'Month-end overtime, 18K over budget',status:'pending'},{n:'Waleed',t:'Headcount',d:'Replace 4 leavers in Early stage',status:'pending'},{n:'Nadia (HR)',t:'Policy',d:'Update the commission scheme from next month',status:'pending'}];
+S.smReq=[{n:'Hossam',t:'Budget',d:'Month-end overtime, 18K over budget',status:'pending',at:'Today, 8:05 AM'},{n:'Waleed',t:'Headcount',d:'Replace 4 leavers in Early stage',status:'pending',at:'Yesterday, 1:30 PM'},{n:'Nadia (HR)',t:'Policy',d:'Update the commission scheme from next month',status:'pending',at:'Monday, 9:15 AM'}];
 const ns=()=>S.smReq.filter(r=>r.status==='pending').length;
 const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
-function smApprovals(){return `<h2>Waiting for your decision</h2><div class="list">${S.smReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} · ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="smDecide(${i},false)">Reject</button><button class="c-ok" onclick="smDecide(${i},true)">Approve</button></div></div>`:'').join('')||'<div class="empty">Nothing waiting for you</div>'}</div>`}
-function smDecide(i,ok){S.smReq[i].status=ok?'approved':'rejected';toast(ok?'Approved':'Rejected');draw()}
+function smApprovals(){return inboxView('sm')}
 Object.assign(ICON,{hub:'<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>'});
 const CATS=['All','Benefits & Offers','Events','HR Tools','Recognition'];
 const POSTS=[{t:'Language course discount',c:['Benefits & Offers'],d:-1,v:320,tr:2},{t:'Team celebration day',c:['Events'],d:-3,v:210,tr:5},{t:'New office opening',c:['Events'],d:-6,v:540,tr:9},{t:'Request HR letters online',c:['HR Tools'],d:-9,v:150,tr:1},{t:'Star Program: recognizing talent',c:['Recognition'],d:-12,v:480,tr:7},{t:'Medical insurance network update',c:['Benefits & Offers'],d:-15,v:390,tr:3}];
@@ -871,16 +882,14 @@ function ssView(){return ssBody()}
 const ACC=[{n:'Retail Bank A',port:'Retail collections',tgt:320000,f:1.02,agents:34,cr:34.5,crT:33,ptp:71,ptpT:70,next:6,issues:0},{n:'Retail Bank B',port:'Retail collections',tgt:210000,f:.93,agents:26,cr:31.8,crT:33,ptp:66,ptpT:70,next:12,issues:2},{n:'Fintech C',port:'SME collections',tgt:280000,f:1.07,agents:30,cr:36.1,crT:34,ptp:74,ptpT:72,next:20,issues:0},{n:'Telecom D',port:'Early stage',tgt:360000,f:.82,agents:46,cr:29.4,crT:32,ptp:62,ptpT:68,next:3,issues:3}];
 function amData(){const ex=expPct();return ACC.map(a=>({...a,coll:Math.round(a.tgt*ex/100*a.f),pace:a.f*100,sla:a.cr>=a.crT&&a.ptp>=a.ptpT}))}
 const slaChip=ok=>ok?'<span class="chip c-ok">SLA met</span>':'<span class="chip c-bad">SLA at risk</span>';
-S.amReq=[{n:'Retail Bank B',t:'Campaign',d:'Extend the settlement campaign by one week',status:'pending'},{n:'Telecom D',t:'Staffing',d:'Add 3 agents for month end',status:'pending'},{n:'Fintech C',t:'Script change',d:'New opening script from the client, from Monday',status:'pending'}];
+S.amReq=[{n:'Retail Bank B',t:'Campaign',d:'Extend the settlement campaign by one week',status:'pending',at:'Today, 8:40 AM'},{n:'Telecom D',t:'Staffing',d:'Add 3 agents for month end',status:'pending',at:'Yesterday, 2:10 PM'},{n:'Fintech C',t:'Script change',d:'New opening script from the client, from Monday',status:'pending',at:'Monday, 11:50 AM'}];
 const na=()=>S.amReq.filter(r=>r.status==='pending').length;
 const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function amDash(){const d=amData(),tg=d.reduce((a,x)=>a+x.tgt,0),co=d.reduce((a,x)=>a+x.coll,0),met=d.filter(x=>x.sla).length,iss=d.reduce((a,x)=>a+x.issues,0),att=d.filter(x=>!x.sla||x.pace<95||x.issues>0);
 return `<h2>My accounts</h2><div class="row"><div class="stat"><span>Clients</span><br><b>${d.length}</b></div><div class="stat"><span>SLA met</span><br><b>${met}/${d.length}</b></div><div class="stat"><span>Open issues</span><br><b>${iss}</b></div></div><div class="row" style="margin-top:12px"><div class="stat"><span>Collected so far</span><br><b>${n0(co/1000)}K</b> <span>of ${n0(tg/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,co/tg*100)}%"></i></div></div></div><h2>Needs attention</h2><div class="list">${att.map(x=>`<div class="item"><div class="t">${x.n}<small>${!x.sla?'Contact or promise to pay below target':'Pace '+Math.round(x.pace)+'% of plan'}${x.issues?' \u00b7 '+x.issues+' open issue'+(x.issues>1?'s':''):''}</small></div>${slaChip(x.sla)}</div>`).join('')||'<div class="empty">All accounts healthy</div>'}</div>`}
 function amClients(){const d=amData().sort((a,b)=>b.pace-a.pace);return `<h2>Client accounts</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.n}<small>${x.port} \u00b7 ${x.agents} agents \u00b7 contact ${x.cr.toFixed(1)}% (target ${x.crT}%) \u00b7 promise to pay ${x.ptp}% (target ${x.ptpT}%) \u00b7 review in ${x.next} days</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each client with where it should be by today\u2019s date.</p>`}
-function amReq(){return `<h2>Client requests</h2><div class="list">${S.amReq.map((r,i)=>r.status==='pending'?`<div class="item"><div class="t">${r.n} \u00b7 ${r.t}<small>${esc(r.d)}</small></div><div class="act"><button class="c-bad" onclick="amDecide(${i},false)">Decline</button><button class="c-ok" onclick="amDecide(${i},true)">Accept</button></div></div>`:'').join('')||'<div class="empty">No client requests waiting</div>'}</div>`}
+function amReq(){return inboxView('am')}
 Object.assign(ICON,{mo:ICON.perf,mc:ICON.tl,mr:ICON.ap,ss:ICON.letters});
-function amDecide(i,ok){S.amReq[i].status=ok?'approved':'rejected';toast(ok?'Accepted':'Declined');draw()}
-function decide(src,i,ok){const r=src==='o'?S.others[i]:S.leaves[i];r.status=ok?'approved':'rejected';save();toast((ok?'Approved ':'Rejected ')+(src==='o'?r.n:emp.name.split(' ')[0])+'’s request');draw()}
 function tlPerf(){const t=TEAM.slice().sort((a,b)=>b.kpi-a.kpi),avg=Math.round(t.reduce((a,x)=>a+x.kpi,0)/t.length);
 return `<h2>KPI score · this month</h2><div class="row"><div class="stat"><b>${avg}%</b><br><span>Team average</span></div><div class="stat"><b>${t.filter(a=>a.kpi<85).length}</b><br><span>Below 85%, need coaching</span></div></div><div class="list" style="margin-top:14px">${t.map(a=>`<div class="item"><div class="t">${a.n}<div class="bar"><i style="width:${a.kpi}%;${a.kpi<85?'background:var(--warn)':''}"></i></div></div><b>${a.kpi}%</b></div>`).join('')}</div>`}
 function tick(){const e=document.getElementById('clk');if(e)e.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}
@@ -892,9 +901,9 @@ function punch(){const t=hm(new Date());if(!S.inT){S.inT=t;toast('Checked in at 
 function reqLeave(){const type=document.getElementById('lt').value,f=document.getElementById('lf').value,e=document.getElementById('le').value;
 if(!f||!e||e<f)return toast('Check the leave dates');const days=countDays(f,e);if(!days)return toast('That period is all weekend');
 if(TOTAL[type]&&TOTAL[type]-used(type)-pend(type)<days)return toast('Not enough balance');
-S.leaves.push({type,from:f,to:e,days,status:'pending'});save();toast('Request sent ('+days+' day'+(days>1?'s':'')+')');cheer();draw()}
+S.leaves.push({type,from:f,to:e,days,status:'pending',at:'Today, '+fmt(hm(new Date()))});save();toast('Request sent ('+days+' day'+(days>1?'s':'')+')');cheer();draw()}
 function reqLetter(){const type=document.getElementById('xt').value,to=document.getElementById('xo').value.trim()||WHOM;
-const l={type,to,date:TODAY,status:'pending'};S.letters.push(l);save();toast('Request sent to HR');cheer();draw()}
+const l={type,to,date:TODAY,status:'pending',at:'Today, '+fmt(hm(new Date()))};S.letters.push(l);save();toast('Request sent to HR');cheer();draw()}
 
 function preview(i){const l=S.letters[i],j=new Date(emp.join+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'});
 openM(`<div class="sheet"><div class="logo" style="margin-bottom:12px;width:max-content;padding:8px 12px"><div style="width:64px">${PARTS.map(x=>`<img src="${x}" alt="" style="height:auto;width:100%">`).join('')}</div></div><b>${esc(l.type)}</b><div class="letter">Date: ${new Date(l.date+'T00:00').toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})}
@@ -909,6 +918,88 @@ Human Resources
 function demoInfo(){openM('<div class="sheet"><b>DEMO VERSION — FOR TESTING ONLY</b><p class="note" style="font-size:15px;line-height:1.6">'+DEMO_TXT+'</p><button class="btn" onclick="closeM()">Close</button></div>')}
 function closeM(){const m=document.getElementById('modal');if(!m.classList.contains('show'))return;if(calm()){m.classList.remove('show','out');m.innerHTML='';return}m.classList.add('out');setTimeout(function(){m.classList.remove('show','out');m.innerHTML=''},210)}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+
+/* ---- the approvals inbox ----
+   One place for whatever a position has to decide: a team leader's team leave,
+   HR's letter requests, an operations manager's escalations. Each row carries
+   only what the decision needs, who asked, what for, when, and the one fact
+   that settles it, so the approver never reads the person's whole record. */
+function inboxFor(role){
+ const out=[];
+ const add=function(o){out.push(o)};
+ const balOf=function(name){
+  for(let k=0;k<TEAM.length;k++)if(TEAM[k].n===name)return BAL[k]||[12,4];
+  return [12,4];
+ };
+ const leaveRow=function(l,i,src,who){
+  const left=src==='m'?TOTAL.annual-used('annual'):balOf(who)[0];
+  return {src:src,i:i,who:who,kind:'Leave',what:TYPES[l.type],
+   fact:fd(l.from)+' \u2013 '+fd(l.to)+' \u00b7 '+l.days+' day'+(l.days>1?'s':'')+' \u00b7 '+left+' annual left',
+   when:l.at||'today'};
+ };
+ if(role==='tl'){
+  S.others.forEach(function(l,i){if(l.status==='pending')add(leaveRow(l,i,'o',l.n))});
+  S.leaves.forEach(function(l,i){if(l.status==='pending')add(leaveRow(l,i,'m',emp.name))});
+ }
+ if(role==='hr'){
+  S.hrLetters.forEach(function(l,i){if(l.status==='pending')add({src:'h',i:i,who:l.n,kind:'Letter',what:l.type,fact:'addressed to '+l.to,when:l.at||'today'})});
+  S.letters.forEach(function(l,i){if(l.status==='pending')add({src:'l',i:i,who:emp.name,kind:'Letter',what:l.type,fact:'addressed to '+l.to,when:l.at||'today'})});
+ }
+ const plain=function(arr,src){arr.forEach(function(r,i){if(r.status==='pending')add({src:src,i:i,who:r.n,kind:r.t,what:r.d,fact:'',when:r.at||'today'})})};
+ if(role==='om')plain(S.omReq,'om');
+ if(role==='sm')plain(S.smReq,'sm');
+ if(role==='am')plain(S.amReq,'am');
+ return out;
+}
+const APV_TITLE={tl:'Approvals',om:'Approvals',sm:'Approvals',hr:'Letter requests',am:'Client requests'};
+function inboxView(role){
+ const items=inboxFor(role);
+ const title=APV_TITLE[role]||'Approvals';
+ if(!items.length){
+  return '<h2>'+title+'</h2><section class="card apv-done"><div class="dic">\u2713</div><b>Nothing waiting for you</b><p class="note">Every request has been answered. New ones land here as they come in.</p></section>';
+ }
+ return '<h2>'+title+'</h2><p class="note">What is waiting for your decision. You see what you are approving, nothing else about the person.</p>'
+ +'<div class="list">'+items.map(function(x){
+  return '<div class="item apv" id="apv-'+x.src+'-'+x.i+'">'
+   +'<div class="t"><b>'+esc(x.who)+'</b> <span class="chip c-info">'+esc(x.kind)+'</span>'
+   +'<small>'+esc(x.what)+(x.fact?' \u00b7 '+esc(x.fact):'')+'</small>'
+   +'<small class="apv-when">Asked '+esc(x.when)+'</small></div>'
+   +'<div class="act"><button class="c-bad" onclick="askWhy(\''+x.src+'\','+x.i+')">Decline</button><button class="c-ok" onclick="apvGo(\''+x.src+'\','+x.i+',true)">Approve</button></div>'
+   +'</div>';
+ }).join('')+'</div>';
+}
+function itemOf(src,i){
+ const all=inboxFor(S.role);
+ for(let k=0;k<all.length;k++)if(all[k].src===src&&all[k].i===i)return all[k];
+ return null;
+}
+let WHY=null;
+function askWhy(src,i){
+ const x=itemOf(src,i);if(!x)return;
+ WHY={src:src,i:i};
+ openM('<div class="sheet"><b>Decline this request?</b><p class="note">'+esc(x.who)+' \u00b7 '+esc(x.what)+(x.fact?', '+esc(x.fact):'')+'</p><label>Reason (optional)</label><textarea id="whyTxt" rows="2" placeholder="For example: too close to month end"></textarea><button class="btn" style="margin-top:16px" onclick="whyGo()">Decline request</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Keep it</button></div>');
+}
+function whyGo(){
+ const t=document.getElementById('whyTxt'),w=t?t.value.trim():'',s=WHY;
+ closeM();
+ if(s)apvGo(s.src,s.i,false,w);
+}
+function apvGo(src,i,ok,why){
+ const row=document.getElementById('apv-'+src+'-'+i);
+ if(row&&!calm())row.classList.add('out');
+ setTimeout(function(){apvDecide(src,i,ok,why)},row&&!calm()?230:0);
+}
+function apvDecide(src,i,ok,why){
+ const map={o:S.others,m:S.leaves,h:S.hrLetters,l:S.letters,om:S.omReq,sm:S.smReq,am:S.amReq};
+ const r=(map[src]||[])[i];
+ if(!r)return;
+ const letter=(src==='h'||src==='l');
+ r.status=ok?(letter?'ready':'approved'):'rejected';
+ if(!ok&&why)r.why=why;
+ save();
+ toast(ok?(letter?'Letter issued':'Approved'):'Declined');
+ draw();
+}
 
 /* ---- who opened my record ----
    The employee side of privacy: a plain list of every open of the record, with
