@@ -1363,13 +1363,18 @@ const fxSameDay=(a,b)=>{const x=new Date(a),y=new Date(b);return x.getFullYear()
 const fxPubTxt=()=>{if(!FXAT)return 'reference figure, never published';
   return fxSameDay(FXAT,Date.now())?'published today, '+fxTime(FXAT):'last published '+fxWhen()};
 const fxNextTitle=()=>FXNEXT?'Next update':'Updated daily';
-const fxNextTxt=()=>{if(!FXNEXT)return 'The feed publishes once a day; the next update time is not known here.';
+const fxNextTxt=()=>{const ar=LANG()==='ar';
+  if(!FXNEXT)return ar?'التغذية تُنشر مرة واحدة يوميًا، ووقت التحديث القادم غير معروف هنا.':'The feed publishes once a day; the next update time is not known here.';
   const s=new Date(FXNEXT).toLocaleString(L,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),m=Math.round((FXNEXT-Date.now())/60000);
-  if(m>0)return 'Due '+s+', in '+(m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m')+'.';
-  return 'Was due '+s+', so a new figure should be out. Refresh to check.'};
+  const left=m>=60?(ar?Math.floor(m/60)+' س '+(m%60)+' د':Math.floor(m/60)+'h '+(m%60)+'m'):(ar?m+' د':m+'m');
+  if(m>0)return ar?('الاستحقاق '+s+'، بعد '+left+'.'):('Due '+s+', in '+left+'.');
+  return ar?('كان مستحقًا '+s+'، فيجب أن يصدر رقم جديد. حدّث للتحقق.'):('Was due '+s+', so a new figure should be out. Refresh to check.');};
 const fxChip=()=>FXSTATE==='live'?'<span class="chip c-ok">Live</span>':FXSTATE==='seed'?'<span class="chip c-warn">Reference</span>':'<span class="chip c-info">Saved</span>';
 const fxCredit='rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ExchangeRate-API</a>';
-const fxHintBase=()=>FXSTATE==='live'?'Kept on the device, so the figures still work offline.':FXSTATE==='stale'?'The rate feed could not be reached, so the last saved figure is showing.':'The rate feed could not be reached and nothing is saved yet, so a reference figure is showing.';
+const fxHintBase=()=>{const ar=LANG()==='ar';
+ if(FXSTATE==='live')return ar?'محفوظ على الجهاز، فالأرقام تعمل دون اتصال.':'Kept on the device, so the figures still work offline.';
+ if(FXSTATE==='stale')return ar?'لم يتم الوصول إلى تغذية الأسعار، لذا يظهر آخر رقم محفوظ.':'The rate feed could not be reached, so the last saved figure is showing.';
+ return ar?'لم يتم الوصول إلى تغذية الأسعار ولا يوجد رقم محفوظ، لذا يظهر رقم مرجعي.':'The rate feed could not be reached and nothing is saved yet, so a reference figure is showing.';};
 const fxHint=()=>fxHintBase()+fxChangeNote();
 const fxStamp=()=>!fxOn()?'':(SET.fx.src==='fixed'
  ?`<p class="note">1 ${FXF()} = ${fxNum(FX)} ${FXT()} \u00b7 fixed rate set in company settings</p>`
@@ -1388,7 +1393,8 @@ const fxDelta=()=>{if(!FXCHG)return '';
   const col=flat?'var(--mute)':up?'var(--ok)':'var(--bad)';
   const amt=flat?'no change':(up?'\u25B2':'\u25BC')+' '+fxPiastres(v)+' piastres';
   return '<span style="white-space:nowrap"><span style="color:'+col+'">'+amt+'</span> <span style="color:var(--mute)">vs the '+fxDayLbl(FXCHG.date)+' publication</span></span>'};
-const fxChangeNote=()=>!FXCHG?'':FXCHG.src==='own'?' Both figures are from the same feed.':' The earlier figure is from a free daily history feed.';
+const fxChangeNote=()=>{const ar=LANG()==='ar';if(!FXCHG)return '';
+ return FXCHG.src==='own'?(ar?' الرقمان من التغذية نفسها.':' Both figures are from the same feed.'):(ar?' الرقم السابق من تغذية تاريخية يومية مجانية.':' The earlier figure is from a free daily history feed.');};
 async function fxChange(){
   if(!fxOn()||SET.fx.src!=='live'||FXF()!=='USD'||FXT()!=='EGP'){FXCHG=null;return fxPaint()}
   if(!FXDAY){FXCHG=null;return fxPaint()}
@@ -2010,7 +2016,7 @@ function owDash(){
  const lo=Math.min.apply(null,SCH.map(function(x){return x.lo})),hi=Math.max.apply(null,SCH.map(function(x){return x.hi}));
  return '<h2>Company overview</h2><div class="row"><div class="stat"><span>Headcount</span><br><b>'+t.length+'</b><br><span>'+POS.length+' positions</span></div><div class="stat"><span>In today</span><br><b>'+(c('present')+c('late'))+'</b><br><span>of '+t.length+'</span><div class="bar"><i style="width:'+Math.round((c('present')+c('late'))/t.length*100)+'%"></i></div></div><div class="stat"><span>On leave</span><br><b>'+c('leave')+'</b></div></div>'
  +'<div class="row" style="margin-top:12px"><div class="stat"><span>Leave requests open</span><br><b>'+lv+'</b></div><div class="stat"><span>Letters open</span><br><b>'+lt+'</b></div><div class="stat"><span>Tickets open</span><br><b>'+tk+'</b></div></div>'
- +'<section class="status" style="margin-top:16px"><div class="sh"><span class="dot"></span><b>Pay</b></div><p style="margin:0 0 8px">Bands for '+SCH.length+' positions, '+money(lo)+' to '+money(hi)+' a month.</p><p style="margin:0">Bands and totals only. No screen in this demo opens another person\u2019s payslip, the owner\u2019s included.</p></section>'
+ +'<section class="status" style="margin-top:16px"><div class="sh"><span class="dot"></span><b>Pay</b></div><p style="margin:0 0 8px">'+(LANG()==='ar'?('نطاقات '+SCH.length+' وظائف، من '+n0(lo)+' إلى '+n0(hi)+' جنيه شهريًا.'):('Bands for '+SCH.length+' positions, '+money(lo)+' to '+money(hi)+' a month.'))+'</p><p style="margin:0">Bands and totals only. No screen in this demo opens another person\u2019s payslip, the owner\u2019s included.</p></section>'
  +'<button class="row2" onclick="go(\'ss\')"><span>Every position\u2019s pay band</span><i>\u203a</i></button>'
  +'<button class="row2" onclick="go(\'orp\')"><span>Reports</span><i>\u203a</i></button>';
 }
