@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Employee Self Service Portal (Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f3f5;--card:#ffffff;--ink:#17171c;--mute:#6f6f78;--line:#e7e7ec;--brand:#4a3d8f;--on:#fff;--ok:#1b7a49;--okb:#e3f3ea;--warn:#a85f00;--warnb:#fdf0dc;--bad:var(--brand);--badb:color-mix(in srgb,var(--brand) 9%,var(--card));--info:#2a5d9f;--infob:#e5eefa;
@@ -331,6 +332,14 @@ table.pm tbody tr:active th{background:color-mix(in srgb,var(--ink) 5%,var(--car
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px inherit;font-family:inherit;padding:8px 16px;border-radius:99px;cursor:pointer}
 .chips button.on{background:var(--brand);border-color:var(--brand);color:var(--on)}
+
+html[dir="rtl"] body{font-family:"Cairo","IBM Plex Sans",system-ui,Arial,sans-serif}
+html[dir="rtl"] .bar{display:flex;justify-content:flex-start}
+html[dir="rtl"] .stat b,html[dir="rtl"] .n,html[dir="rtl"] .num{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .item .t,html[dir="rtl"] .ann .ah b,html[dir="rtl"] .ann .ah small{text-align:right}
+html[dir="rtl"] .react span{direction:ltr}
+html[dir="rtl"] .clock{direction:ltr}
+html[dir="rtl"] .punchinfo,html[dir="rtl"] .date{text-align:center}
 </style>
 <!-- Home-screen app (PWA). Relative paths keep the manifest and the service
      worker inside this folder, so the portfolio's worker at the site root is
@@ -367,7 +376,644 @@ const LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMj
 const PARTS=[LOGO];
 const DEMO_TXT='This prototype is not connected to any live server, database, company system, or external service. All features, requests, and calculations are for demonstration only. Access rules in this demo are enforced inside the app itself; a real deployment enforces them on the server.';
 const DEMO_FOOT='<p class="note demo-foot"><b>DEMO VERSION — FOR TESTING ONLY</b><br>'+DEMO_TXT+'</p><div class="foot-act"><button class="resetbtn" id="startover" onclick="resetAsk()"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3.1-6.8"/><path d="M3 4v5h5"/></svg>Start over</button></div>';
-const L='en-GB',KEY='ess-demo-v1';
+let L='en-GB';
+const KEY='ess-demo-v1';
+/* ---- Arabic ----
+   Every visible string is looked up after a screen is drawn: the page is built
+   in English and a text pass swaps in Arabic when the language is Arabic. That
+   keeps one source of truth for the layout and puts the translation in one
+   place. Dates use the Arabic locale and digits stay Western. */
+const AR=Object.assign({},{
+"+ Add a position":"+ إضافة وظيفة",
+"A day that is on is a working day. Leave days and the attendance month are counted from this.":"اليوم المفعّل يوم عمل. أيام الإجازة وشهر الحضور تُحسب على هذا الأساس.",
+"A fixed rate":"سعر صرف ثابت",
+"A manager sees what they are approving, not everything about the person.":"المدير يرى ما يوافق عليه فقط، لا كل ما يخص الشخص.",
+"A payslip is the month’s own figures. A band is the position’s range with an example month. HR, Admin and the Owner see every band; nobody sees another person’s payslip.":"قسيمة الراتب هي أرقام الشهر نفسه. النطاق هو مدى الوظيفة مع شهر كمثال. الموارد البشرية والمسؤول والمالك يرون كل النطاقات، ولا أحد يرى قسيمة راتب شخص آخر.",
+"A preset sets the currency, the weekend, the example holidays and the exchange pair. Everything below can be edited by hand after that.":"الإعداد الجاهز يضبط العملة ونهاية الأسبوع والأعياد التجريبية وزوج سعر الصرف، وكل ما بالأسفل يمكن تعديله يدويًا بعد ذلك.",
+"A reminder on leave: please give at least five working days notice, and hand over open cases before you go. Requests that arrive the day before cannot always be covered.":"تذكير بشأن الإجازات: يُرجى تقديم الطلب قبل خمسة أيام عمل على الأقل، وتسليم الملفات المفتوحة قبل المغادرة. الطلبات التي تصل قبل يوم لا يمكن تغطيتها دائمًا.",
+"A screen a position tries to open outside its own scope lands here. Nothing else happens to the person.":"أي شاشة تحاول وظيفة فتحها خارج نطاقها تُسجَّل هنا، ولا يحدث للشخص أي شيء آخر.",
+"Absent":"غائب",
+"Absent / leave":"غياب / إجازة",
+"Absenteeism":"الغياب",
+"Access":"الصلاحيات",
+"Access / Account":"الصلاحيات / الحساب",
+"Access / Account · CRM password reset needed":"الصلاحيات / الحساب · مطلوب إعادة تعيين كلمة مرور النظام",
+"Account Manager ⇄":"مدير حسابات ⇄",
+"Add holiday":"إضافة عطلة",
+"Add leave type":"إضافة نوع إجازة",
+"Addressed to":"موجّه إلى",
+"Admin":"المسؤول",
+"Admin ⇄":"المسؤول ⇄",
+"Agent":"موظف خدمة عملاء",
+"All":"الجميع",
+"All bands":"كل النطاقات",
+"All positions":"كل الوظائف",
+"Amounts are demo figures and are not converted when the currency changes: the symbol changes, the numbers stay.":"المبالغ أرقام تجريبية ولا تُحوَّل عند تغيير العملة: يتغير الرمز وتبقى الأرقام كما هي.",
+"Announcement":"إعلان",
+"Announcements":"الإعلانات",
+"Annual":"سنوية",
+"Annual leave":"إجازة سنوية",
+"Appearance: light or dark":"المظهر: فاتح أو داكن",
+"Approvals":"الموافقات",
+"Approve":"موافقة",
+"Approved":"تمت الموافقة",
+"Assets":"العهد",
+"Assigned":"مُسلَّم",
+"Assigned equipment":"العهد المسلَّمة",
+"Attendance":"الحضور",
+"Attendance rate":"نسبة الحضور",
+"Attendance today":"حضور اليوم",
+"Attrition":"معدل التسرب",
+"Average KPI":"متوسط المؤشر",
+"Bands":"النطاقات",
+"Bands and totals only. No screen in this demo opens another person’s payslip, the owner’s included.":"النطاقات والإجماليات فقط. لا تفتح أي شاشة في هذا العرض قسيمة راتب شخص آخر، بما في ذلك المالك.",
+"Bands only: the demo has no payslips to open.":"النطاقات فقط: لا توجد قسائم رواتب لفتحها في هذا العرض.",
+"Basic (mid range)":"الأساسي (وسط النطاق)",
+"Basic salary":"الراتب الأساسي",
+"Behind":"متأخر",
+"Benefits & Offers":"مزايا وعروض",
+"Budget":"الميزانية",
+"Built into the demo. Not editable.":"مدمج في العرض وغير قابل للتعديل.",
+"Business overview · December":"نظرة عامة على الأعمال · ديسمبر",
+"COLA":"بدل غلاء المعيشة",
+"CRM password reset needed":"مطلوب إعادة تعيين كلمة مرور النظام",
+"Campaign":"حملة",
+"Cancel":"إلغاء",
+"Car allowance":"بدل سيارة",
+"Casual":"عارضة",
+"Casual leave":"إجازة عارضة",
+"Category":"التصنيف",
+"Celebrating this month’s outstanding agents and team leaders":"نحتفي هذا الشهر بالموظفين وقادة الفرق المتميزين",
+"Check in":"تسجيل الحضور",
+"Client accounts":"حسابات العملاء",
+"Client requests":"طلبات العملاء",
+"Clients":"العملاء",
+"Close":"إغلاق",
+"Collected so far":"المحصّل حتى الآن",
+"Collection":"التحصيل",
+"Collection today":"تحصيل اليوم",
+"Collections team":"فريق التحصيل",
+"Commission":"العمولة",
+"Commission scheme":"جدول العمولة",
+"Company notices, newest first, with the important ones pinned to the top. Everyone in the audience sees the same post. Nobody sees who read it, and reactions show only as a count.":"إعلانات الشركة، الأحدث أولًا، والمهم منها مثبّت في الأعلى. كل من في الجمهور يرى المنشور نفسه، ولا أحد يرى من قرأه، والتفاعلات تظهر كعدد فقط.",
+"Company overview":"نظرة عامة على الشركة",
+"Company settings":"إعدادات الشركة",
+"Conformance":"الالتزام بالدوام",
+"Contact rate":"نسبة التواصل",
+"Cost of living (COLA)":"بدل غلاء المعيشة",
+"Country":"الدولة",
+"Currency":"العملة",
+"Customer experience workshop":"ورشة تجربة العميل",
+"DEMO VERSION — FOR TESTING ONLY":"نسخة تجريبية — للاختبار فقط",
+"Dashboard":"لوحة المتابعة",
+"Date":"التاريخ",
+"Days a year":"أيام في السنة",
+"December":"ديسمبر",
+"Decline":"رفض",
+"Deductions":"الاستقطاعات",
+"Demo figures only. The real pay structure is set by HR and payroll.":"أرقام تجريبية فقط. هيكل الأجور الحقيقي تحدده الموارد البشرية وإدارة الرواتب.",
+"Demo version — for testing only":"نسخة تجريبية — للاختبار فقط",
+"Denied attempts":"محاولات مرفوضة",
+"Director":"المدير التنفيذي",
+"EGP basic range per month":"جنيه نطاق الراتب الأساسي شهريًا",
+"ERP Password Reset":"إعادة تعيين كلمة مرور النظام",
+"Each person opens the app straight into their own position. Anyone who is not listed sees no access.":"كل شخص يفتح التطبيق مباشرة على وظيفته، ومن ليس في القائمة لا يرى شيئًا.",
+"Early stage":"مرحلة مبكرة",
+"Egypt":"مصر",
+"Eligible for on-call work":"مستحق للعمل الاحتياطي",
+"Eligible, paid per hour":"مستحق، يُدفع بالساعة",
+"Employee":"موظف",
+"Employee Self Service · demo version":"الخدمة الذاتية للموظف · نسخة تجريبية",
+"Employee of the month":"موظف الشهر",
+"Employee ⇄":"موظف ⇄",
+"Employees":"الموظفون",
+"Employees (demo team)":"الموظفون (فريق العرض)",
+"Entry band":"شريحة البداية",
+"Events":"فعاليات",
+"Every position in the demo, what it does for itself and what it sees of other people. Tap a row to open the app as that position.":"كل وظيفة في العرض: ما تفعله لنفسها وما تراه عن الآخرين. اضغط على صف لتفتح التطبيق بصلاحية تلك الوظيفة.",
+"Every position, the owner included, keeps its own record: check-in, leave, letters and IT tickets. The pay column is what it can open for itself.":"كل وظيفة، بما فيها المالك، لها سجلها الخاص: الحضور والإجازات والخطابات وتذاكر الدعم. وعمود الأجر هو ما تستطيع فتحه لنفسها.",
+"Every position’s pay band":"نطاق أجر كل وظيفة",
+"Every time someone opens your record it lands here, in plain words. The entries below are dummy data for the demo.":"كل مرة يفتح فيها أحد سجلك تُسجَّل هنا بكلمات واضحة، والمدخلات بالأسفل بيانات تجريبية للعرض.",
+"Everyone":"الجميع",
+"Everyone in the demo company: their position, today and their leave balance.":"كل من في الشركة التجريبية: وظيفته وحضوره اليوم ورصيد إجازاته.",
+"Everything asked for across the company, whoever asked.":"كل ما طُلب على مستوى الشركة، أيًّا كان من طلبه.",
+"Everything raised with IT, whoever raised it.":"كل ما رُفع للدعم الفني، أيًّا كان من رفعه.",
+"Everything you need, in one place":"كل ما تحتاجه في مكان واحد",
+"Example":"مثال",
+"Example month":"شهر كمثال",
+"Exchange rate":"سعر الصرف",
+"Experience certificate":"شهادة خبرة",
+"Experience certificate · To To whom it may concern":"شهادة خبرة · إلى من يهمه الأمر",
+"Extend the settlement campaign by one week":"تمديد حملة التسوية أسبوعًا",
+"Find a person":"ابحث عن شخص",
+"Fixed pay":"الأجر الثابت",
+"For myself":"لنفسي",
+"For other people":"للآخرين",
+"Forecast at month end":"توقّع نهاية الشهر",
+"From":"من",
+"HR Inquiries":"استفسارات الموارد البشرية",
+"HR Specialist":"أخصائي موارد بشرية",
+"HR Tools":"أدوات الموارد البشرية",
+"HR inquiries":"استفسارات الموارد البشرية",
+"HR letters":"خطابات الموارد البشرية",
+"HR sees what the job needs, not everything.":"الموارد البشرية ترى ما تحتاجه الوظيفة فقط، لا كل شيء.",
+"HR · your leave balance":"الموارد البشرية · رصيد إجازاتك",
+"HR · your salary certificate request":"الموارد البشرية · طلب شهادة الراتب",
+"HR ⇄":"الموارد البشرية ⇄",
+"Hardware":"أجهزة",
+"Hardware · Headset has no sound":"أجهزة · السماعة بلا صوت",
+"Headcount":"عدد الموظفين",
+"Headset has no sound":"السماعة بلا صوت",
+"Holiday name":"اسم العطلة",
+"Home":"الرئيسية",
+"Hub":"المركز",
+"IT Manager":"مدير الدعم الفني",
+"IT Support Engineer":"مهندس دعم فني",
+"IT help":"الدعم الفني",
+"IT · your IT ticket":"الدعم الفني · تذكرة الدعم الخاصة بك",
+"IT ⇄":"الدعم الفني ⇄",
+"Important":"مهم",
+"In progress":"قيد التنفيذ",
+"In today":"حاضر اليوم",
+"Income tax":"ضريبة الدخل",
+"Income tax (estimate)":"ضريبة الدخل (تقديرية)",
+"It lands on the home screen of everyone in the audience, newest first. An important one pins to the top.":"يظهر في الصفحة الرئيسية لكل من في الجمهور، الأحدث أولًا، والمهم يُثبَّت في الأعلى.",
+"KPI score · this month":"مؤشر الأداء · هذا الشهر",
+"KPI variable":"متغير المؤشر",
+"KPIs":"مؤشرات الأداء",
+"Language course discount":"خصم دورة لغة",
+"Late":"متأخر",
+"Late today":"تأخير اليوم",
+"Latest":"الأحدث",
+"Leave":"الإجازات",
+"Leave approved":"إجازة معتمدة",
+"Leave balance":"رصيد الإجازات",
+"Leave balances":"أرصدة الإجازات",
+"Leave requests":"طلبات الإجازة",
+"Leave requests open":"طلبات إجازة مفتوحة",
+"Leave type":"نوع الإجازة",
+"Leave types":"أنواع الإجازات",
+"Leaves awaiting approval":"إجازات بانتظار الموافقة",
+"Letter":"خطاب",
+"Letter requests":"طلبات الخطابات",
+"Letter to bank":"خطاب إلى بنك",
+"Letter to embassy":"خطاب إلى سفارة",
+"Letter to embassy · To Embassy of Italy":"خطاب إلى سفارة · إلى سفارة إيطاليا",
+"Letter to embassy · addressed to Embassy of Italy":"خطاب إلى سفارة · موجّه إلى سفارة إيطاليا",
+"Letter type":"نوع الخطاب",
+"Letters":"الخطابات",
+"Letters open":"خطابات مفتوحة",
+"Letters to issue":"خطابات للإصدار",
+"Live":"مباشر",
+"Live feed, open.er-api.com":"تغذية مباشرة، open.er-api.com",
+"Live operations":"العمليات الآن",
+"Long leave":"إجازة طويلة",
+"Low":"منخفض",
+"Low balance":"رصيد منخفض"
+},{
+"Mariam Fouad’s team":"فريق مريم فؤاد",
+"Mark as important":"وضع علامة مهم",
+"Me":"ملفي",
+"Medical insurance network update":"تحديث شبكة التأمين الطبي",
+"Mobile phone":"الهاتف المحمول",
+"Month to date":"من بداية الشهر",
+"More":"المزيد",
+"My accounts":"حساباتي",
+"My band and an example month":"نطاقي وشهر كمثال",
+"My letters":"خطاباتي",
+"My month":"شهري",
+"My pay":"راتبي",
+"My records":"سجلي",
+"My requests":"طلباتي",
+"My team":"فريقي",
+"My tickets":"تذاكري",
+"Nadia (HR)":"نادية (الموارد البشرية)",
+"Needs attention":"يحتاج متابعة",
+"Needs service":"يحتاج صيانة",
+"Net pay":"صافي الراتب",
+"Network":"الشبكة",
+"Network · VPN disconnects every hour":"الشبكة · الشبكة الخاصة تنقطع كل ساعة",
+"New":"جديد",
+"New Year’s Day":"رأس السنة الميلادية",
+"New announcement":"إعلان جديد",
+"New leave request":"طلب إجازة جديد",
+"New leave type":"نوع إجازة جديد",
+"New letter request":"طلب خطاب جديد",
+"New office opening":"افتتاح مكتب جديد",
+"New opening script from the client, from Monday":"نص افتتاحية جديد من العميل بدءًا من الاثنين",
+"Newcomers corner":"ركن الوافدين الجدد",
+"News":"أخبار",
+"Next":"التالي",
+"Next update":"التحديث القادم",
+"No check-in":"لم يسجّل الحضور",
+"No commission, KPI variable only":"لا عمولة، متغير المؤشر فقط",
+"No denied attempts":"لا محاولات مرفوضة",
+"No one sees another person’s payslip. Each position sees its own pay only.":"لا أحد يرى قسيمة راتب شخص آخر. كل وظيفة ترى أجرها هي فقط.",
+"No tickets yet":"لا تذاكر بعد",
+"Nobody assigned yet":"لم يُسنَد إلى أحد بعد",
+"None":"لا شيء",
+"Normal":"عادي",
+"Not checked in":"لم يسجّل الحضور",
+"Not eligible":"غير مستحق",
+"Noted, thank you. I will remind the team on Monday.":"تم، شكرًا. سأذكّر الفريق يوم الاثنين.",
+"Notes (optional)":"ملاحظات (اختياري)",
+"Nothing open":"لا شيء مفتوح",
+"Omar Khaled · Hardware":"عمر خالد · أجهزة",
+"On call now":"على الخط الآن",
+"On leave":"في إجازة",
+"On track":"على المسار",
+"On-call allowance":"بدل عمل احتياطي",
+"Open":"مفتوح",
+"Open issues":"مشكلات مفتوحة",
+"Open the app as a Team Leader, HR, IT or Admin, and look around every position.":"افتح التطبيق كقائد فريق أو موارد بشرية أو دعم فني أو مسؤول، وتجوّل في كل وظيفة.",
+"Open tickets":"تذاكر مفتوحة",
+"Ops Manager ⇄":"مدير عمليات ⇄",
+"Other":"أخرى",
+"Other services":"خدمات أخرى",
+"Overtime":"العمل الإضافي",
+"Overview":"نظرة عامة",
+"Own":"الخاصة",
+"Own area":"نطاقي",
+"Own band":"نطاقي",
+"Own pay":"أجري",
+"Owner":"المالك",
+"Owner ⇄":"المالك ⇄",
+"PC · Headset (faulty) · Badge":"حاسب · سماعة (تالفة) · شارة",
+"PC · Headset · Badge":"حاسب · سماعة · شارة",
+"Pace compares each client with where it should be by today’s date.":"المعدل يقارن كل عميل بما كان يجب أن يكون عليه حتى تاريخ اليوم.",
+"Pace compares each portfolio with where it should be by today’s date.":"المعدل يقارن كل محفظة بما كان يجب أن تكون عليه حتى تاريخ اليوم.",
+"Pace compares each team with where it should be by today’s date.":"المعدل يقارن كل فريق بما كان يجب أن يكون عليه حتى تاريخ اليوم.",
+"Pair":"الزوج",
+"Pay":"الراتب",
+"Pay and KPI":"الراتب ومؤشر الأداء",
+"Pay scheme":"هيكل الأجور",
+"Pending review":"بانتظار المراجعة",
+"People":"الأشخاص",
+"People and positions":"الأشخاص والوظائف",
+"Performance pay":"أجر الأداء",
+"Please welcome Youssef Nabil, who joins the collections team this week from retail banking. Say hello when you pass his desk.":"نرحب بيوسف نبيل الذي ينضم هذا الأسبوع إلى فريق التحصيل قادمًا من القطاع المصرفي. مرّ عليه وألقِ التحية.",
+"Policy":"سياسة",
+"Popular":"شائع",
+"Portfolios":"المحافظ",
+"Position":"الوظيفة",
+"Position · Account Manager":"وظيفة · مدير حسابات",
+"Position · Admin":"وظيفة · المسؤول",
+"Position · Employee":"وظيفة · موظف",
+"Position · HR":"وظيفة · الموارد البشرية",
+"Position · IT":"وظيفة · الدعم الفني",
+"Position · Operations Manager":"وظيفة · مدير عمليات",
+"Position · Senior Manager":"وظيفة · مدير أول",
+"Position · Team Leader":"وظيفة · قائد فريق",
+"Positions":"الوظائف",
+"Positions and bands":"الوظائف والنطاقات",
+"Positive connect":"التواصل الإيجابي",
+"Post":"نشر",
+"Present":"حاضر",
+"Preview":"معاينة",
+"Priority":"الأولوية",
+"Privacy, in plain words":"الخصوصية بكلمات واضحة",
+"Public holidays":"الأعياد والعطلات",
+"Quality":"الجودة",
+"Quick tools":"أدوات سريعة",
+"Ready":"جاهز",
+"Recognition":"التقدير",
+"Referral":"ترشيح",
+"Referral form":"نموذج ترشيح",
+"Refresh":"تحديث",
+"Remove":"حذف",
+"Report an IT issue":"الإبلاغ عن مشكلة تقنية",
+"Reports":"التقارير",
+"Reports to":"يتبع",
+"Request HR Letter":"طلب خطاب من الموارد البشرية",
+"Request HR letters online":"اطلب خطابات الموارد البشرية إلكترونيًا",
+"Request a Communication":"طلب تعميم",
+"Request a comm.":"طلب تعميم",
+"Request leave, letters and IT help in a few taps":"اطلب الإجازة والخطابات والدعم الفني بضغطات قليلة",
+"Requests":"الطلبات",
+"Reset to the nine shipped positions":"العودة إلى الوظائف التسع الأصلية",
+"Resolve":"حل",
+"Resolved":"تم الحل",
+"Retail collections":"تحصيل أفراد",
+"SLA at risk":"مستوى الخدمة في خطر",
+"SLA met":"مستوى الخدمة محقق",
+"SME collections":"تحصيل شركات صغيرة",
+"Salary":"الراتب",
+"Salary certificate":"شهادة راتب",
+"Salary certificate · To Example Bank":"شهادة راتب · إلى بنك تجريبي",
+"Salary certificate · addressed to Example Bank":"شهادة راتب · موجّه إلى بنك تجريبي",
+"Scheme":"الجدول",
+"Scoring rules":"قواعد الاحتساب",
+"Screens: Account Manager":"شاشات: مدير حسابات",
+"Screens: Employee":"شاشات: موظف",
+"Screens: HR":"شاشات: الموارد البشرية",
+"Screens: IT":"شاشات: الدعم الفني",
+"Screens: Ops Manager":"شاشات: مدير عمليات",
+"Screens: Owner":"شاشات: المالك",
+"Screens: Senior Manager":"شاشات: مدير أول",
+"Screens: Team Leader":"شاشات: قائد فريق",
+"Script change":"تغيير النص",
+"Send":"إرسال",
+"Senior Manager ⇄":"مدير أول ⇄",
+"Services":"الخدمات",
+"Settings":"الإعدادات",
+"Show a converted amount on pay screens":"إظهار المبلغ المحوَّل في شاشات الراتب",
+"Show the tour again":"إعادة الجولة التعريفية",
+"Shown on every amount in the app":"يظهر على كل مبلغ في التطبيق",
+"Sick leave":"إجازة مرضية",
+"Skip":"تخطي",
+"Social insurance":"التأمين الاجتماعي",
+"Social insurance (employee)":"التأمين الاجتماعي (حصة الموظف)",
+"Software":"برمجيات",
+"Source":"المصدر",
+"Speak up":"بلّغ عن مخالفة",
+"Staff welfare fund":"صندوق رعاية العاملين",
+"Staffing":"التوظيف",
+"Star Program: recognizing talent":"برنامج النجوم: تقدير المواهب",
+"Start":"ابدأ",
+"Start over":"البدء من جديد",
+"Submit request":"إرسال الطلب",
+"Submit ticket":"إرسال التذكرة",
+"Support":"الدعم",
+"Support and ideas":"الدعم والأفكار",
+"Support desk":"مكتب الدعم",
+"Team":"الفريق",
+"Team Leader · your leave balance":"قائد الفريق · رصيد إجازاتك",
+"Team Leader ⇄":"قائد فريق ⇄",
+"Team average":"متوسط الفريق",
+"Team building day":"يوم بناء الفريق",
+"Team celebration day":"يوم احتفال الفريق",
+"Team · Accounts":"فريق · الحسابات",
+"Team · Admin":"فريق · الإدارة",
+"Team · Collections team":"فريق · التحصيل",
+"Team · HR":"فريق · الموارد البشرية",
+"Team · IT":"فريق · الدعم الفني",
+"Team · Operations":"فريق · العمليات",
+"Teams":"الفرق",
+"Teams · December":"الفرق · ديسمبر",
+"The demo’s Account Manager screens":"شاشات مدير الحسابات في العرض",
+"The demo’s Admin screens":"شاشات المسؤول في العرض",
+"The demo’s Employee screens":"شاشات الموظف في العرض",
+"The demo’s HR screens":"شاشات الموارد البشرية في العرض",
+"The demo’s IT screens":"شاشات الدعم الفني في العرض",
+"The demo’s Ops Manager screens":"شاشات مدير العمليات في العرض",
+"The demo’s Owner screens":"شاشات المالك في العرض",
+"The demo’s Senior Manager screens":"شاشات المدير الأول في العرض",
+"The demo’s Team Leader screens":"شاشات قائد الفريق في العرض",
+"The last two are listed for reference. The app does not apply them yet.":"البندان الأخيران للعلم فقط، والتطبيق لا يطبقهما بعد.",
+"The owner sees totals and pay bands, never an individual’s payslip.":"المالك يرى الإجماليات ونطاقات الأجور، ولا يرى قسيمة راتب فرد أبدًا.",
+"The positions themselves":"الوظائف نفسها",
+"These are the rules the demo enforces inside the app. A real deployment enforces the same rules on the server. Admin can also switch into any position from the badge at the top, which is how a visitor looks around.":"هذه هي القواعد التي يطبّقها العرض داخل التطبيق، والتطبيق الحقيقي يطبّق القواعد نفسها على الخادم. ويستطيع المسؤول أيضًا الانتقال إلى أي وظيفة من الشارة في الأعلى، وهكذا يتجول الزائر.",
+"These change the demo itself: the currency on every amount, the working week, the holiday list, the leave types and the exchange rate. Stored on this device; Start over puts them back.":"هذه الإعدادات تغيّر العرض نفسه: العملة على كل مبلغ، وأيام العمل، وقائمة العطلات، وأنواع الإجازات، وسعر الصرف. تُحفظ على هذا الجهاز، و«البدء من جديد» يعيدها.",
+"This demo":"هذا العرض",
+"This is the demo switcher":"هذا هو مبدّل الوظائف",
+"This is the structure the demo shows. Rename a position, move it up or down, remove one, or add your own, so it matches the real structure. Saved on this device only: the file everyone else opens still has the nine.":"هذا هو الهيكل الذي يعرضه التطبيق. أعد تسمية وظيفة أو رتّبها أو احذفها أو أضف وظيفتك، ليطابق الهيكل الحقيقي. يُحفظ على هذا الجهاز فقط: الملف الذي يفتحه الآخرون يبقى بالوظائف التسع.",
+"This prototype is not connected to any live server, database, company system, or external service. All features, requests, and calculations are for demonstration only. Access rules in this demo are enforced inside the app itself; a real deployment enforces them on the server.":"هذا النموذج غير متصل بأي خادم أو قاعدة بيانات أو نظام شركة أو خدمة خارجية. كل الميزات والطلبات والحسابات للعرض فقط. وقواعد الصلاحيات هنا تُطبَّق داخل التطبيق نفسه، أما التطبيق الحقيقي فيطبّقها على الخادم.",
+"Tickets":"التذاكر",
+"Tickets open":"تذاكر مفتوحة",
+"To":"إلى",
+"Today":"اليوم",
+"Tools":"الأدوات",
+"Total payment":"إجمالي المستحقات",
+"Town hall meeting":"اجتماع الشركة العام",
+"Trending":"الأكثر تفاعلًا",
+"Upcoming events":"فعاليات قادمة",
+"Update the commission scheme from next month":"تحديث جدول العمولة من الشهر القادم",
+"Urgent":"عاجل",
+"Urgent now":"عاجل الآن",
+"VPN / Phone Request":"طلب شبكة خاصة / هاتف",
+"VPN disconnects every hour":"الشبكة الخاصة تنقطع كل ساعة",
+"Valid dispute case":"حالة اعتراض صحيحة",
+"Variable pay":"الأجر المتغير",
+"Watch":"متابعة",
+"Watch list":"قائمة المتابعة",
+"Welcome":"مرحبًا",
+"Welcome Youssef!":"أهلًا يوسف!",
+"Welcome aboard.":"أهلًا بك معنا.",
+"What each position sees of everyone else. Swipe the table sideways for the last areas.":"ما تراه كل وظيفة عن الآخرين. اسحب الجدول جانبيًا لرؤية بقية المجالات.",
+"What happened?":"ماذا حدث؟",
+"What is waiting for your decision. You see what you are approving, nothing else about the person.":"ما ينتظر قرارك. ترى ما توافق عليه فقط، ولا شيء آخر عن الشخص.",
+"What’s new":"الجديد",
+"Who opened my record":"من فتح سجلي",
+"Who sees it":"من يراه",
+"Who sees what":"من يرى ماذا",
+"Working week":"أسبوع العمل",
+"Years of service":"سنوات الخدمة",
+"Your own record, the same set every position gets. The screens for other people sit in the tabs beside this one.":"سجلك الخاص، وهو نفس ما تحصل عليه كل وظيفة. وشاشات الآخرين في التبويبات المجاورة.",
+"days this year":"يوم هذا العام",
+"letters":"خطابات",
+"record":"سجل",
+"records":"سجلات",
+"salary":"راتب",
+"this month":"هذا الشهر",
+"tickets":"تذاكر",
+"to":"إلى",
+"· rates by":"· الأسعار من",
+"‹ Back":"‹ رجوع",
+"‹ Services":"‹ الخدمات",
+"↻ Updated just now":"↻ حُدّث الآن",
+"Asked":"طُلب",
+"Leave request":"طلب إجازة",
+"Letter request":"طلب خطاب",
+"All requests":"كل الطلبات",
+"Nothing waiting for you":"لا شيء بانتظارك",
+"Every request has been answered. New ones land here as they come in.":"تم الرد على كل الطلبات، والجديدة تصل هنا فور وصولها.",
+"Decline this request?":"رفض هذا الطلب؟",
+"Reason (optional)":"السبب (اختياري)",
+"For example: too close to month end":"مثال: قريب جدًا من إقفال الشهر",
+"Decline request":"رفض الطلب",
+"Keep it":"إبقاؤه",
+"Add a comment":"أضف تعليقًا",
+"Add a comment":"أضف تعليقًا",
+"Add a name and a date":"أضف اسمًا وتاريخًا",
+"Give the leave type a name":"أعطِ نوع الإجازة اسمًا",
+"Write the announcement first":"اكتب الإعلان أولًا",
+"Write something first":"اكتب شيئًا أولًا",
+"Keep at least one working day":"أبقِ يوم عمل واحدًا على الأقل",
+"Keep at least one leave type":"أبقِ نوع إجازة واحدًا على الأقل",
+"Check the leave dates":"تحقق من تواريخ الإجازة",
+"That period is all weekend":"هذه الفترة كلها نهاية أسبوع",
+"Not enough balance":"الرصيد غير كافٍ",
+"Start over?":"البدء من جديد؟",
+"The demo goes back to how it opens: the same starting requests, tickets and letters, the nine shipped positions, and the first-run tour again. It is all stored on this device, so this clears it here.":"يعود العرض إلى حالته الأولى: نفس الطلبات والتذاكر والخطابات، والوظائف التسع، والجولة التعريفية مرة أخرى. كل شيء محفوظ على هذا الجهاز، لذا سيمسح هنا فقط.",
+"Back to the starting demo":"عدنا إلى بداية العرض",
+"No new notifications":"لا إشعارات جديدة",
+"Switch position":"تغيير الوظيفة",
+"Language":"اللغة",
+"English":"English",
+"العربية":"العربية",
+"Position name":"اسم الوظيفة",
+"Type a name":"اكتب اسمًا",
+"Days a year":"أيام في السنة",
+"Leave type name":"اسم نوع الإجازة",
+"What do people need to know?":"ما الذي يجب أن يعرفه الفريق؟",
+"e.g. Example Bank":"مثال: بنك تجريبي",
+"e.g. National Day":"مثال: العيد الوطني",
+"e.g. Unpaid leave":"مثال: إجازة بدون راتب",
+"Close":"إغلاق",
+"Next":"التالي",
+"Done":"تم"});
+
+const AR_RULES=[
+[/^Today, (.+)$/, function(m){return 'اليوم، '+m[1]}],
+[/^Yesterday, (.+)$/, function(m){return 'أمس، '+m[1]}],
+[/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (.+)$/, function(m){return ({Monday:'الاثنين',Tuesday:'الثلاثاء',Wednesday:'الأربعاء',Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت',Sunday:'الأحد'})[m[1]]+'، '+m[2]}],
+[/^(\d{1,2}:\d{2}) (AM|PM)$/, function(m){return m[1]+' '+(m[2]==='AM'?'ص':'م')}],
+[/^(\d+) days? left$/, function(m){return m[1]+' يوم متبقٍ'}],
+[/^of (\d+) annual leave$/, function(m){return 'من '+m[1]+' يوم إجازة سنوية'}],
+[/^(\d+) annual left$/, function(m){return m[1]+' سنوية متبقية'}],
+[/^(\d+) comments?$/, function(m){return m[1]+' تعليق'}],
+[/^(\d+) posted$/, function(m){return m[1]+' منشور'}],
+[/^(\d+) open$/, function(m){return m[1]+' مفتوح'}],
+[/^(\d+) requests? waiting for approval$/, function(m){return m[1]+' طلب بانتظار الموافقة'}],
+[/^(\d+) years?$/, function(m){return m[1]+' سنة'}],
+[/^(\d+) positions?$/, function(m){return m[1]+' وظيفة'}],
+[/^(\d+) of (\d+) days$/, function(m){return m[1]+' من '+m[2]+' يوم'}],
+[/^(\d+) day(s?)$/, function(m){return m[1]+' يوم'}],
+[/^(\d+) people$/, function(m){return m[1]+' شخص'}],
+[/^(\d+)\/(\d+) present · pace (\d+)% of plan$/, function(m){return m[1]+'/'+m[2]+' حاضر · المعدل '+m[3]+'% من الخطة'}],
+[/^(\d+)% of basic × KPI score$/, function(m){return m[1]+'% من الأساسي × نتيجة المؤشر'}],
+[/^(\d+)% of basic$/, function(m){return m[1]+'% من الأساسي'}],
+[/^about ([\d.]+)% \(estimate\)$/, function(m){return 'نحو '+m[1]+'% (تقديري)'}],
+[/^(\d+) pts$/, function(m){return m[1]+' نقطة'}],
+[/^(\d+)% attendance$/, function(m){return 'حضور '+m[1]+'%'}],
+[/^(\d+)% of target$/, function(m){return m[1]+'% من المستهدف'}],
+[/^(\d+)% occupancy$/, function(m){return 'إشغال '+m[1]+'%'}],
+[/^(\d+) pts, \+1 per extra 1K$/, function(m){return m[1]+' نقطة، +1 لكل ألف إضافي'}],
+[/^(.+) · reports to (.+)$/, function(m){return tr(m[1])+' · يتبع '+tr(m[2])}],
+[/^(\d+) (day|days)$/, function(m){return m[1]+' يوم'}],
+[/^To (.+) · (.+)$/, function(m){return 'إلى '+tr(m[1])+' · '+tr(m[2])}],
+[/^Total KPI · updated (.+)$/, function(m){return 'إجمالي المؤشر · حُدّث '+tr(m[1])}],
+[/^vs the (.+) publication$/, function(m){return 'مقارنة بنشر '+tr(m[1])}],
+[/^▼ ([\d.]+) piastres$/, function(m){return '▼ '+m[1]+' قرش'}],
+[/^(\d{1,2}) ([A-Z][a-z]{2}), (.+)$/, function(m){return m[1]+' '+tr(m[2])+'، '+tr(m[3])}],
+[/^EGP ([\d,]+)K of ([\d,]+)K$/, function(m){return m[1]+' ألف من '+m[2]+' ألف جنيه'}],
+[/^(.+) · EGP ([\d,]+) of EGP ([\d,]+)$/, function(m){return tr(m[1])+' · '+m[2]+' من '+m[3]+' جنيه'}],
+[/^Target (.+) · now ([\d.]+)% · الوزن (\d+)%$/, function(m){return 'المستهدف '+m[1]+' · الآن '+m[2]+'% · الوزن '+m[3]+'%'}],
+[/^(.+)'s team$/, function(m){return 'فريق '+tr(m[1])}],
+[/^(.+), (\d+) days$/, function(m){return tr(m[1])+'، '+m[2]+' أيام'}],
+[/^(.+) · (\d+) حاضر · المؤشر (\d+)% · التسرب ([\d.]+)%$/, function(m){return m[1]+' · '+m[2]+' حاضر · المؤشر '+m[3]+'% · التسرب '+m[4]+'%'}]
+];
+Object.assign(AR,{
+"United Arab Emirates":"الإمارات العربية المتحدة","Saudi Arabia":"السعودية",
+"Sun":"الأحد","Mon":"الاثنين","Tue":"الثلاثاء","Wed":"الأربعاء","Thu":"الخميس","Fri":"الجمعة","Sat":"السبت",
+"The whole demo switches language and lays itself out right to left in Arabic.":"يتحول العرض كله إلى العربية ويصبح تنسيقه من اليمين إلى اليسار.",
+"Explore All":"استكشف الكل","Referral Form":"نموذج ترشيح","Speak Up":"بلّغ عن مخالفة","Star Program":"برنامج النجوم",
+"Senior Agent":"موظف أول","Senior Manager":"مدير أول","Team Leader":"قائد فريق","Operations Manager":"مدير عمليات","Ops Manager":"مدير عمليات","Account Manager":"مدير حسابات",
+"Shift 9:00 AM – 5:00 PM":"الوردية 9:00 ص – 5:00 م",
+"Coptic Christmas":"عيد الميلاد القبطي","Revolution Day":"عيد الثورة","Founding Day":"يوم التأسيس","National Day":"اليوم الوطني","Commemoration Day":"يوم الشهيد",
+"See all":"عرض الكل","Pay &":"الراتب و",
+"Commission by collection band, USD 100 to 1,600":"عمولة حسب شريحة التحصيل، من 100 إلى 1,600 دولار",
+"Annual bonus, up to 2 times monthly basic":"مكافأة سنوية تصل إلى ضعف الأساسي الشهري",
+"Team achievement bonus, up to USD 900 by team pace":"مكافأة إنجاز الفريق، حتى 900 دولار حسب معدل الفريق",
+"Portfolio bonus, up to 25% of basic by pace":"مكافأة المحفظة، حتى 25% من الأساسي حسب المعدل",
+"Account performance bonus, up to 25% of basic by client SLA":"مكافأة أداء الحساب، حتى 25% من الأساسي حسب مستوى خدمة العميل",
+"Commission is set by the bucket your total monthly collection falls in. Lateness over 10 minutes in the month cuts it by 5%.":"تُحدَّد العمولة حسب شريحة إجمالي تحصيلك الشهري، والتأخير أكثر من 10 دقائق في الشهر يخفضها 5%.",
+"Public holiday: the office is closed on Thursday 1 January. Payroll runs one day early that week, so approve any timesheets by Tuesday afternoon.":"عطلة رسمية: المكتب مغلق الخميس 1 يناير، وتُصرف الرواتب قبل يوم في ذلك الأسبوع، لذا اعتمد سجلات الدوام قبل ظهر الثلاثاء.",
+"Month-end overtime, 18K over budget":"عمل إضافي في إقفال الشهر، 18 ألفًا فوق الميزانية",
+"Friday shift, 6 agents, 4 hours":"وردية الجمعة، 6 موظفين، 4 ساعات",
+"Replace 4 leavers in Early stage":"استبدال 4 من المستقيلين في مرحلة مبكرة",
+"2 extra agents for month end":"موظفان إضافيان لإقفال الشهر","Add 3 agents for month end":"إضافة 3 موظفين لإقفال الشهر",
+"Tardiness over 10 min a month":"تأخير أكثر من 10 دقائق شهريًا","Under 90 accounts a day":"أقل من 90 حسابًا يوميًا",
+"KPI variable at 85%":"متغير المؤشر عند 85%","Below 85%, need coaching":"أقل من 85%، يحتاج تدريبًا",
+"of 21 days":"من 21 يومًا","of 6 days":"من 6 أيام",
+"Contact or promise to pay below target":"التواصل أو الوعد بالسداد أقل من المستهدف",
+"Collections · 98% KPI, no missed callbacks":"التحصيل · 98% مؤشر، بلا مكالمات فائتة",
+"Collection 15K–21K":"التحصيل 15–21 ألف","Collection 21.1K–27K":"التحصيل 21.1–27 ألف","Collection 27.1K–33K":"التحصيل 27.1–33 ألف","Collection 33.1K–38.9K":"التحصيل 33.1–38.9 ألف","Collection 39K":"التحصيل 39 ألف",
+"open, 0 resolved":"مفتوحة، 0 مغلقة",
+"Annual leave":"إجازة سنوية","Casual leave":"إجازة عارضة","Sick leave":"إجازة مرضية","Casual":"عارضة","Annual":"سنوية",
+"Approvals":"الموافقات","Requests":"الطلبات","Tickets":"التذاكر","Announcements":"الإعلانات","Access":"الصلاحيات","Dashboard":"لوحة المتابعة",
+"Overview":"نظرة عامة","People":"الأشخاص","Reports":"التقارير","Positions":"الوظائف","Employees":"الموظفون","Teams":"الفرق","Clients":"العملاء",
+"Client requests":"طلبات العملاء","Support":"الدعم","Support desk":"مكتب الدعم","Assets":"العهد","Commission":"العمولة","Pay scheme":"هيكل الأجور",
+"Who sees what":"من يرى ماذا","Me":"ملفي","Team":"الفريق","Services":"الخدمات","Hub":"المركز","More":"المزيد","Home":"الرئيسية","Pay":"الراتب",
+"Attendance":"الحضور","Leave":"الإجازات","Letters":"الخطابات","KPIs":"مؤشرات الأداء","Announcement":"إعلان","Settings":"الإعدادات",
+"Approved":"تمت الموافقة","Pending review":"بانتظار المراجعة","Rejected":"مرفوض","Ready":"جاهز","Open":"مفتوح","In progress":"قيد التنفيذ","Resolved":"تم الحل",
+"Present":"حاضر","Late":"متأخر","Absent":"غائب","On leave":"في إجازة","Not checked in":"لم يسجّل الحضور",
+"Ahmed Mohamed Ali":"أحمد محمد علي","Sara Hassan":"سارة حسن","Omar Khaled":"عمر خالد","Mona Adel":"منى عادل","Youssef Nabil":"يوسف نبيل","Nour Ibrahim":"نور إبراهيم",
+"Hana Samir":"هناء سمير","Karim Fathy":"كريم فتحي","Mariam Fouad":"مريم فؤاد","Hossam Adel":"حسام عادل","Hesham Fathy":"هشام فتحي","Youmna Sherif":"يمنى شريف",
+"Nadia Kamal":"نادية كمال","Tarek Sobhy":"طارق صبحي","Dina Samir":"دينا سمير","Karim Adel":"كريم عادل","Waleed":"وليد","Tamer Nabil":"تامر نبيل","Rania Ali":"رانيا علي",
+"Farah Tarek":"فرح طارق","Laila Mostafa":"ليلى مصطفى","Mahmoud Gamal":"محمود جمال","Hana Salem":"هناء سالم","Hossam":"حسام","Salma":"سلمى",
+"Retail Bank A":"بنك التجزئة أ","Retail Bank B":"بنك التجزئة ب","Fintech C":"فنتك ج","Telecom D":"اتصالات د",
+"Retail collections":"تحصيل أفراد","SME collections":"تحصيل شركات صغيرة","Early stage":"مرحلة مبكرة"
+});
+Object.assign(AR,{"Customer Service Agent":"موظف خدمة عملاء","Customer Service":"خدمة العملاء","reports to":"يتبع","To whom it may concern":"إلى من يهمه الأمر","HR Manager":"مدير الموارد البشرية","IT Manager":"مدير الدعم الفني","Dina’s team":"فريق دينا","Karim’s team":"فريق كريم","Operations":"العمليات","Total KPI":"إجمالي المؤشر","views":"مشاهدة","English":"English","Close":"إغلاق","Next":"التالي","Done":"تم","Date":"التاريخ","Notes (optional)":"ملاحظات (اختياري)","Add a comment":"أضف تعليقًا","Send":"إرسال","Post":"نشر","Cancel":"إلغاء","Remove":"حذف","Refresh":"تحديث","Preview":"معاينة","Start":"ابدأ","Skip":"تخطي","Submit request":"إرسال الطلب","Submit ticket":"إرسال التذكرة","Report an IT issue":"الإبلاغ عن مشكلة تقنية","Request HR Letter":"طلب خطاب من الموارد البشرية","Request a comm.":"طلب تعميم","Quick tools":"أدوات سريعة","Other services":"خدمات أخرى","Show the tour again":"إعادة الجولة التعريفية","Start over":"البدء من جديد","Reset to the nine shipped positions":"العودة إلى الوظائف التسع الأصلية"});
+Object.assign(AR,{"Collections":"التحصيل","Business overview":"نظرة عامة على الأعمال","Tamer Nabil’s team":"فريق تامر نبيل","Ahmed":"أحمد","Hesham":"هشام","Mariam":"مريم","Nadia":"نادية","Tarek":"طارق","Youmna":"يمنى","Salma":"سلمى","Hossam":"حسام","Waleed":"وليد","Dina":"دينا","Karim":"كريم","Mona":"منى","Sara":"سارة","Omar":"عمر","Nour":"نور","Hana":"هناء","Youssef":"يوسف","Jan":"يناير","Feb":"فبراير","Mar":"مارس","Apr":"أبريل","May":"مايو","Jun":"يونيو","Jul":"يوليو","Aug":"أغسطس","Sep":"سبتمبر","Oct":"أكتوبر","Nov":"نوفمبر","Dec":"ديسمبر"});
+const AR_RULES3=[
+[/^Approvals \((\d+)\)$/, function(m){return 'الموافقات ('+m[1]+')'}],
+[/^Requests \((\d+)\)$/, function(m){return 'الطلبات ('+m[1]+')'}],
+[/^Tickets \((\d+)\)$/, function(m){return 'التذاكر ('+m[1]+')'}],
+[/^See all \((\d+)\)$/, function(m){return 'عرض الكل ('+m[1]+')'}],
+[/^Hi (.+)$/, function(m){return 'أهلًا '+tr(m[1])}],
+[/^Asked (.+)$/, function(m){return 'طُلب '+tr(m[1])}],
+[/^Checked in (.+)$/, function(m){return 'سجّل الحضور '+tr(m[1])}],
+[/^ID (\d+) · (.+)$/, function(m){return 'الرقم '+m[1]+' · '+tr(m[2])}],
+[/^(.+) · ID (\d+)$/, function(m){return tr(m[1])+' · الرقم '+m[2]}],
+[/^(.+) · (\d+) days?$/, function(m){return tr(m[1])+' · '+m[2]+' يوم'}],
+[/^(.+) · (\d+) days? · (\d+) annual left$/, function(m){return tr(m[1])+' · '+m[2]+' يوم · '+m[3]+' سنوية متبقية'}],
+[/^(.+) · (\d+) annual left$/, function(m){return tr(m[1])+' · '+m[2]+' سنوية متبقية'}],
+[/^(.+) · (\d+) annual, (\d+) casual left$/, function(m){return tr(m[1])+' · '+m[2]+' سنوية، '+m[3]+' عارضة متبقية'}],
+[/^(.+) · (\d+) annual · (\d+) casual left$/, function(m){return tr(m[1])+' · '+m[2]+' سنوية · '+m[3]+' عارضة متبقية'}],
+[/^of (\d+) days · (\d+) pending$/, function(m){return 'من '+m[1]+' يومًا · '+m[2]+' معلّق'}],
+[/^(.+) · joined (.+)$/, function(m){return tr(m[1])+' · انضم '+tr(m[2])}],
+[/^in (\d+) days?$/, function(m){return 'بعد '+m[1]+' يوم'}],
+[/^of ([\d,]+)K EGP$/, function(m){return 'من '+m[1]+' ألف جنيه'}],
+[/^Target (\d+)% · now ([\d.]+)% · weight (\d+)%$/, function(m){return 'المستهدف '+m[1]+'% · الآن '+m[2]+'% · الوزن '+m[3]+'%'}],
+[/^(.+) · weight (\d+)%$/, function(m){return m[1]+' · الوزن '+m[2]+'%'}],
+[/^Bands for (\d+) positions, (.+)$/, function(m){return 'نطاقات '+m[1]+' وظائف، '+m[2]}],
+[/^(.+) · (\d+) open issues?$/, function(m){return tr(m[1])+' · '+m[2]+' مشكلة مفتوحة'}],
+[/^Pace (\d+)% of plan · Attrition ([\d.]+)%$/, function(m){return 'المعدل '+m[1]+'% من الخطة · التسرب '+m[2]+'%'}],
+[/^Pace (\d+)% of plan$/, function(m){return 'المعدل '+m[1]+'% من الخطة'}],
+[/^(\d+)\/(\d+) present · avg KPI (\d+)% · EGP ([\d,]+)K of ([\d,]+)K$/, function(m){return m[1]+'/'+m[2]+' حاضر · متوسط المؤشر '+m[3]+'% · '+m[4]+' ألف من '+m[5]+' ألف جنيه'}],
+[/^Ops manager (.+) · (\d+)\/(\d+) present · KPI (\d+)% · attrition ([\d.]+)%$/, function(m){return 'مدير العمليات '+m[1]+' · '+m[2]+'/'+m[3]+' حاضر · المؤشر '+m[4]+'% · التسرب '+m[5]+'%'}],
+[/^(.+) · (\d+) agents · contact ([\d.]+)% \(target (\d+)%\) · promise to pay (\d+)% \(target (\d+)%\) · review in (\d+) days$/, function(m){return m[1]+' · '+m[2]+' موظفًا · التواصل '+m[3]+'% (المستهدف '+m[4]+'%) · الوعد بالسداد '+m[5]+'% (المستهدف '+m[6]+'%) · المراجعة بعد '+m[7]+' يوم'}],
+[/^published today, (.+)$/, function(m){return 'نُشر اليوم، '+m[1]}],
+[/^(\d+) views$/, function(m){return m[1]+' مشاهدة'}],
+[/^(.+) over the band below$/, function(m){return m[1]+' فوق الشريحة الأدنى'}],
+[/^(\d+)% of full score$/, function(m){return m[1]+'% من الدرجة الكاملة'}],
+[/^-(\d+) pts, -(\d+)% commission$/, function(m){return '-'+m[1]+' نقاط، -'+m[2]+'% عمولة'}],
+[/^([\d.]+)% of total payment$/, function(m){return m[1]+'% من إجمالي المستحقات'}],
+[/^(\d+)% of basic, up to USD (\d+)$/, function(m){return m[1]+'% من الأساسي، بحد أقصى '+m[2]+' دولار'}]
+];
+AR_RULES.push.apply(AR_RULES,AR_RULES3);
+
+const LANG=()=>SET.lang||'en';
+function tr(x){
+ var y=arOf(x);if(y!=null)return y;
+ if(String(x).indexOf(' \u00b7 ')>-1){var ch=false;var p=String(x).split(' \u00b7 ').map(function(q){var z=arOf(q.trim());if(z!=null){ch=true;return z}return q.trim()});if(ch)return p.join(' \u00b7 ')}
+ return x;
+}
+function arOf(k){
+ if(AR[k])return AR[k];
+ for(var i=0;i<AR_RULES.length;i++){var r=AR_RULES[i],m=k.match(r[0]);if(m)return r[1](m)}
+ return null;
+}
+function localize(root){
+ if(LANG()!=='ar'||!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+ while((n=w.nextNode())){var t=n.nodeValue;if(!t||!t.trim())continue;if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;list.push(n)}
+ list.forEach(function(node){
+  var raw=node.nodeValue,key=raw.trim(),v=arOf(key);
+  if(v==null&&key.indexOf(' \u00b7 ')>-1){
+   /* a line made of parts, such as "Annual leave \u00b7 3 Jan \u00b7 3 days":
+      each part is translated on its own and the line is put back together */
+   var parts=key.split(' \u00b7 '),changed=false;
+   parts=parts.map(function(x){var y=arOf(x.trim());if(y!=null){changed=true;return y}return x.trim()});
+   if(changed)v=parts.join(' \u00b7 ');
+  }
+  if(v==null){
+   /* anything still carrying an English time marker gets the Arabic one */
+   var t2=raw.replace(/(\d{1,2}:\d{2})\s*AM/g,'$1 ص').replace(/(\d{1,2}:\d{2})\s*PM/g,'$1 م');
+   if(t2!==raw){node.nodeValue=t2;return}
+  }
+  if(v!=null)node.nodeValue=raw.replace(key,v);
+ });
+ var els=root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label],option'):[];
+ Array.prototype.forEach.call(els,function(el){
+  var ph=el.getAttribute&&el.getAttribute('placeholder');
+  if(ph&&arOf(ph))el.setAttribute('placeholder',arOf(ph));
+  var al=el.getAttribute&&el.getAttribute('aria-label');
+  if(al&&arOf(al))el.setAttribute('aria-label',arOf(al));
+ });
+}
 /* ---- access scope: one screen list per position, nothing shared ---- */
 /* every position keeps its own self-service screens as well as its work on
    other people: SELF5 is added to each manager position below */
@@ -408,13 +1054,14 @@ sa:{name:'Saudi Arabia',cur:'SAR',weekend:[5,6],fx:{from:'USD',to:'SAR'},
 ae:{name:'United Arab Emirates',cur:'AED',weekend:[0,6],fx:{from:'USD',to:'AED'},
  hol:[{d:'2027-01-01',n:'New Year\u2019s Day',ex:1},{d:'2027-12-01',n:'Commemoration Day',ex:1},{d:'2027-12-02',n:'National Day',ex:1}]}};
 const TYPES0=[{k:'annual',label:'Annual leave',days:21},{k:'casual',label:'Casual leave',days:6},{k:'sick',label:'Sick leave',days:0}];
-function setDefault(){const p=PRESETS.eg;return {country:'eg',cur:p.cur,weekend:p.weekend.slice(),hol:p.hol.map(function(h){return {d:h.d,n:h.n,ex:1}}),types:TYPES0.map(function(t){return {k:t.k,label:t.label,days:t.days}}),fx:{on:true,from:p.fx.from,to:p.fx.to,src:'live',fixed:53.9319}}}
+function setDefault(){const p=PRESETS.eg;return {country:'eg',cur:p.cur,weekend:p.weekend.slice(),hol:p.hol.map(function(h){return {d:h.d,n:h.n,ex:1}}),types:TYPES0.map(function(t){return {k:t.k,label:t.label,days:t.days}}),lang:'en',fx:{on:true,from:p.fx.from,to:p.fx.to,src:'live',fixed:53.9319}}}
 let SET=setDefault();
 try{const q=JSON.parse(localStorage.getItem(SETKEY)||'null');
- if(q&&Array.isArray(q.types)&&q.types.length)SET={country:q.country||'eg',cur:q.cur||'EGP',weekend:Array.isArray(q.weekend)&&q.weekend.length?q.weekend:[5,6],hol:Array.isArray(q.hol)?q.hol:[],types:q.types,fx:Object.assign(setDefault().fx,q.fx||{})};
+ if(q&&Array.isArray(q.types)&&q.types.length)SET={country:q.country||'eg',cur:q.cur||'EGP',weekend:Array.isArray(q.weekend)&&q.weekend.length?q.weekend:[5,6],hol:Array.isArray(q.hol)?q.hol:[],types:q.types,lang:q.lang==='ar'?'ar':'en',fx:Object.assign(setDefault().fx,q.fx||{})};
 }catch(e){}
 function setSave(){try{localStorage.setItem(SETKEY,JSON.stringify(SET))}catch(e){}}
-function applySet(){CUR=SET.cur;TYPES={};TOTAL={};SET.types.forEach(function(t){TYPES[t.k]=t.label;TOTAL[t.k]=Number(t.days)||0});if(!('annual' in TOTAL))TOTAL.annual=0}
+function setLang(v){SET.lang=v==='ar'?'ar':'en';setSave();applySet();draw();scrollTo(0,0)}
+function applySet(){CUR=SET.cur;L=SET.lang==='ar'?'ar-EG-u-nu-latn':'en-GB';document.documentElement.lang=SET.lang==='ar'?'ar':'en';document.documentElement.dir=SET.lang==='ar'?'rtl':'ltr';TYPES={};TOTAL={};SET.types.forEach(function(t){TYPES[t.k]=t.label;TOTAL[t.k]=Number(t.days)||0});if(!('annual' in TOTAL))TOTAL.annual=0}
 const isWeekend=w=>SET.weekend.indexOf(w)>-1;
 const isHol=k=>SET.hol.some(function(h){return h.d===k});
 const fxKey=()=>'ess-fx-'+SET.fx.from+'-'+SET.fx.to;
@@ -449,7 +1096,7 @@ S.anns=ANNS.map(function(a){return JSON.parse(JSON.stringify(a))});
 const REC={month:'December',eom:{n:'Sara Hassan',d:'Collections \u00b7 98% KPI, no missed callbacks'},svc:[{n:'Mona Adel',y:5},{n:'Hossam Adel',y:8},{n:'Tarek Sobhy',y:3}]};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.leaves=r.leaves||S.leaves;S.letters=r.letters||S.letters;S.tickets=r.tickets||S.tickets;if(Array.isArray(r.anns)&&r.anns.length)S.anns=r.anns;if(r.day===TODAY){S.inT=r.inT;S.outT=r.outT}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({leaves:S.leaves,letters:S.letters,tickets:S.tickets,anns:S.anns,inT:S.inT,outT:S.outT,day:TODAY}))}catch(e){}}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)}
+function toast(m){const t=document.getElementById('toast');var a=LANG()==='ar'?arOf(m):null;t.textContent=a||m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)}
 // times are stored as 24h "HH:MM" and always displayed in 12h
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 function fmt(t){if(!t)return '--:--';const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+pad(m)+' '+(h<12?'AM':'PM')}
@@ -497,7 +1144,7 @@ function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g
 const key=S.role+'|'+S.tab+'|'+(S.sub||'')+'|'+(S.cat||'')+'|'+(S.hm||'');const moved=key!==lastKey;lastKey=key;const view=document.getElementById('view');
 view.innerHTML=(S.tab==='ann'?'<button class="back" onclick="go(\''+FIRST[S.role]+'\')">‹ Back</button>':(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':''))+v+DEMO_FOOT;
 view.className=moved?(S.role==='emp'?'v-in emp':'v-in mgr'):'v-q';
-const _tabs=navFor();setNav(_tabs);document.getElementById('nav').style.display=_tabs.length?'':'none';greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=curPos().name+' ⇄';tick();afterRender(moved)}
+const _tabs=navFor();setNav(_tabs);document.getElementById('nav').style.display=_tabs.length?'':'none';greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=curPos().name+' ⇄';tick();afterRender(moved);localize(document.body)}
 function go(t){
  if(!canOpen(t)){S.deny={role:S.role,tab:String(t||'')};logDeny(t);draw();scrollTo(0,0);return}
  S.deny=null;S.tab=t;draw();scrollTo(0,0)
@@ -527,7 +1174,7 @@ let lastKey='';
 const RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 const calm=()=>!!RM.matches;
 const PV={};
-function countTo(el,from,to,suf){const dur=520,t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function countTo(el,from,to,suf){const dur=520,t0=performance.now();function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f);else if(LANG()==='ar'){var v=arOf(el.textContent.trim());if(v!=null)el.textContent=v}}requestAnimationFrame(f)}
 function animVals(){
  const view=document.getElementById('view');if(!view)return;
  const k=lastKey,delight=S.role==='emp'&&!calm();
@@ -614,7 +1261,7 @@ function setSub(k){
  view.className=(S.role==='emp'&&!calm())?'v-in emp':'v-q';
  animVals();
 }
-function openM(html){const m=document.getElementById('modal');m.innerHTML=html;m.classList.remove('out');m.classList.add('show')}
+function openM(html){const m=document.getElementById('modal');m.innerHTML=html;m.classList.remove('out');m.classList.add('show');localize(m)}
 function cheer(){if(calm())return;const d=document.createElement('div');d.className='cheer';d.innerHTML='<span>\u2713</span>';document.body.appendChild(d);setTimeout(function(){d.remove()},950)}
 function swap(){if(!ME.admin)return;const i=POS.findIndex(function(p){return p.id===S.pos});const n=POS[(i+1)%POS.length]||POS[0];if(!n)return;S.pos=n.id;S.role=n.base;S.tab=FIRST[S.role]||'ns';S.sub=null;S.cat=null;S.hm=null;S.ps=null;S.deny=null;draw();scrollTo(0,0)}
 const plus=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
@@ -947,7 +1594,7 @@ function subTool(i){const els=[...document.querySelectorAll('#modal textarea,#mo
 Object.assign(ICON,{svc:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'});
 const tile=(fn,ic,n,c)=>`<button class="tile" onclick="${fn}"><span class="ti ${c}"><svg viewBox="0 0 24 24">${ICON[ic]||ICON.pay}</svg></span><span>${n}</span></button>`;
 const navOn=k=>S.tab===k||(S.role==='emp'&&k==='svc'&&['att','leave','letters','it'].includes(S.tab))||(S.role!=='emp'&&k==='me'&&['att','leave','letters','it'].includes(S.tab));
-function dots(e){const w=e.firstElementChild.offsetWidth+12,i=Math.round(e.scrollLeft/w);[...e.nextElementSibling.children].forEach((x,k)=>{x.className=k===i?'on':''})}
+function dots(e){if(!e||!e.firstElementChild)return;const d=e.nextElementSibling;if(!d)return;const w=e.firstElementChild.offsetWidth+12,i=Math.round(Math.abs(e.scrollLeft)/w);[...d.children].forEach((x,k)=>{x.className=k===i?'on':''})}
 function services(){const g=(t,items)=>`<section class="card"><h3>${t}</h3><div class="grid">${items.join('')}</div></section>`;
 return `<div class="ban b0 tall"><small>New</small><b>Request leave, letters and IT help in a few taps</b><span>Everything you need, in one place</span></div>`+g('Requests',[tile("go('leave')",'leave','Leave','c2'),tile("go('letters')",'letters','HR letters','c1'),tile("go('it')",'tk','IT help','c3'),tile("openTool(3)",'ap','HR inquiries','c4')])+g('My records',[tile("go('att')",'att','Attendance','c1'),tile("go('pay')",'pay','Pay and KPI','c2'),tile("go('hub')",'hub','News','c4')])+g('Support and ideas',[tile("openTool(4)",'ap','Speak up','c3'),tile("openTool(5)",'tl','Referral','c1'),tile("openTool(6)",'hub','Request a comm.','c2')])}
 function moreView(){const ini=emp.name.split(' ').map(x=>x[0]).slice(0,2).join('');
@@ -1119,6 +1766,7 @@ function setView(){
    +'<button class="cbtn" onclick="delType('+i+')">Remove</button></div>';
  }).join('');
  return '<h2>Company settings</h2><p class="note">These change the demo itself: the currency on every amount, the working week, the holiday list, the leave types and the exchange rate. Stored on this device; Start over puts them back.</p>'
+ +'<h2>Language</h2><div class="chips"><button class="'+(LANG()==='en'?'on':'')+'" onclick="setLang(\'en\')">English</button><button class="'+(LANG()==='ar'?'on':'')+'" onclick="setLang(\'ar\')">العربية</button></div><p class="note">The whole demo switches language and lays itself out right to left in Arabic.</p>'
  +'<h2>Country</h2><div class="chips">'+['eg','sa','ae'].map(function(k){return '<button class="'+(SET.country===k?'on':'')+'" onclick="setCountry(\''+k+'\')">'+PRESETS[k].name+'</button>'}).join('')+'</div>'
  +'<p class="note">A preset sets the currency, the weekend, the example holidays and the exchange pair. Everything below can be edited by hand after that.</p>'
  +'<h2>Currency</h2><div class="form"><label>Shown on every amount in the app</label><select onchange="setCur(this.value)">'+CURC.map(curOpt).join('')+'</select></div>'
