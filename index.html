@@ -148,6 +148,9 @@ nav[data-n="6"] svg{width:22px;height:22px}
 nav[data-n="7"] button{padding:6px 0}
 nav[data-n="7"] button span{font-size:8.5px;line-height:1.1;letter-spacing:-.15px}
 nav[data-n="7"] svg{width:20px;height:20px}
+nav .nl b{font:inherit;font-weight:inherit;display:block}
+nav .nl .sf{display:none}
+@media (max-width:959px){nav .nl .lf{display:none}nav .nl .sf{display:block}}
 @media (max-width:959px){nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:40px;border:1px solid var(--line);box-shadow:0 16px 40px -14px rgba(36,29,82,.35)}nav button{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;padding:8px 0;border-radius:28px}nav button.on{background:color-mix(in srgb,var(--brand) 9%,transparent);color:var(--brand);font-weight:700}}
 @media (min-width:960px){nav button{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}.tile{width:auto}.scroller .tile{width:110px}}
 .demo{display:block;width:100%;margin:0 0 10px;padding:7px 10px;border:0;border-radius:99px;background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn);font:700 11px inherit;font-family:inherit;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
@@ -1104,7 +1107,7 @@ try{const q=JSON.parse(localStorage.getItem(SETKEY)||'null');
  if(q&&Array.isArray(q.types)&&q.types.length)SET={country:q.country||'eg',cur:q.cur||'EGP',weekend:Array.isArray(q.weekend)&&q.weekend.length?q.weekend:[5,6],hol:Array.isArray(q.hol)?q.hol:[],types:q.types,lang:q.lang==='ar'?'ar':'en',fx:Object.assign(setDefault().fx,q.fx||{})};
 }catch(e){}
 function setSave(){try{localStorage.setItem(SETKEY,JSON.stringify(SET))}catch(e){}}
-function setLang(v){SET.lang=v==='ar'?'ar':'en';setSave();applySet();draw();scrollTo(0,0)}
+function setLang(v){SET.lang=v==='ar'?'ar':'en';setSave();applySet();var nv=document.getElementById('nav');if(nv)nv.dataset.sig='';draw();scrollTo(0,0)}
 function applySet(){CUR=SET.cur;L=SET.lang==='ar'?'ar-EG-u-nu-latn':'en-GB';document.documentElement.lang=SET.lang==='ar'?'ar':'en';document.documentElement.dir=SET.lang==='ar'?'rtl':'ltr';TYPES={};TOTAL={};SET.types.forEach(function(t){TYPES[t.k]=t.label;TOTAL[t.k]=Number(t.days)||0});if(!('annual' in TOTAL))TOTAL.annual=0}
 const isWeekend=w=>SET.weekend.indexOf(w)>-1;
 const isHol=k=>SET.hol.some(function(h){return h.d===k});
@@ -1270,13 +1273,15 @@ function segPill(instant){
  p.style.transform='translateX('+b.offsetLeft+'px)';
  if(off){void p.offsetWidth;p.style.transition=''}
 }
+const NAVSHORT={cs:'Comm.',ss:'Pay',pm:'Who sees'};
+const navLbl=function(t,full){const sh=NAVSHORT[t];return sh&&sh!==full?'<span class="nl" data-lbl="'+full+'"><b class="lf">'+full+'</b><b class="sf">'+sh+'</b></span>':'<span data-lbl="'+full+'">'+full+'</span>'};
 function setNav(list){
  const nav=document.getElementById('nav');
  const sig=list.map(function(x){return x[0]+':'+x[1]}).join('|');
  if(nav.dataset.sig!==sig||!nav.querySelector('.ind')){
   nav.dataset.sig=sig;
   nav.dataset.n=list.length;
-  nav.innerHTML='<i class="ind"></i>'+list.map(function(x){return '<button class="'+(navOn(x[0])?'on':'')+'" onclick="go(\''+x[0]+'\')"><svg viewBox="0 0 24 24">'+(ICON[x[0]]||ICON.pay)+'</svg><span>'+x[1]+'</span></button>'}).join('');
+  nav.innerHTML='<i class="ind"></i>'+list.map(function(x){return '<button class="'+(navOn(x[0])?'on':'')+'" onclick="go(\''+x[0]+'\')"><svg viewBox="0 0 24 24">'+(ICON[x[0]]||ICON.pay)+'</svg>'+navLbl(x[0],x[1])+'</button>'}).join('');
   navPill(true);
   return;
  }
@@ -1284,7 +1289,7 @@ function setNav(list){
  for(let i=0;i<list.length&&i<bs.length;i++){
   bs[i].classList.toggle('on',navOn(list[i][0]));
   const sp=bs[i].querySelector('span');
-  if(sp&&sp.textContent!==list[i][1])sp.textContent=list[i][1];
+  if(sp&&sp.dataset.lbl!==list[i][1]){sp.dataset.lbl=list[i][1];sp.outerHTML=navLbl(list[i][0],list[i][1])}
  }
  navPill(false);
 }
@@ -1315,13 +1320,13 @@ S.others[0].at='Yesterday, 4:12 PM';S.others[1].at='Yesterday, 9:30 AM';S.others
 const TEAM=[{n:'Ahmed Mohamed Ali',kpi:92,me:1},{n:'Sara Hassan',s:'present',i:'08:52',kpi:96},{n:'Omar Khaled',s:'late',i:'09:22',kpi:84},{n:'Mona Adel',s:'leave',kpi:90},{n:'Youssef Nabil',s:'absent',kpi:78},{n:'Nour Ibrahim',s:'present',i:'08:41',kpi:88},{n:'Hana Samir',s:'present',i:'08:58',kpi:94},{n:'Karim Fathy',s:'none',kpi:81}];
 const team=()=>TEAM.map(a=>a.me?{...a,s:S.inT?(S.inT>'09:10'?'late':'present'):'none',i:S.inT}:a);
 const np=()=>S.others.filter(r=>r.status==='pending').length+S.leaves.filter(l=>l.status==='pending').length;
-const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Comm.'],['ss','Pay'],['me','Me']];
+const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function tlTeam(){const t=team(),c=k=>t.filter(a=>a.s===k).length,n=np(),cov=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today · ${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="row"><div class="stat"><b>${c('present')+c('late')}</b><br><span>In, of ${t.length}</span><div class="bar"><i style="width:${cov}%"></i></div></div><div class="stat"><b>${c('late')}</b><br><span>Late</span></div><div class="stat"><b>${c('absent')+c('leave')}</b><br><span>Absent / leave</span></div></div>${n?`<button class="btn" style="margin-top:14px" onclick="go('ap')">${n} request${n>1?'s':''} waiting for approval</button>`:''}<h2>My team</h2><div class="list">${t.map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):''}</small></div>${chip(a.s)}</div>`).join('')}</div>`}
 function tlApprovals(){return inboxView('tl')}
 S.hrLetters=[{n:'Sara Hassan',type:'Salary certificate',to:'Example Bank',date:TODAY,status:'pending',at:'Today, 8:20 AM'},{n:'Omar Khaled',type:'Letter to embassy',to:'Embassy of Italy',date:TODAY,status:'pending',at:'Yesterday, 3:45 PM'}];
 const nl=()=>S.hrLetters.filter(r=>r.status==='pending').length+S.letters.filter(l=>l.status==='pending').length;
-const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Comm.'],['ss','Pay'],['me','Me']];
+const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function hrDash(){const t=team(),c=k=>t.filter(a=>a.s===k).length,rate=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today</h2><div class="row"><div class="stat"><b>${t.length}</b><br><span>Employees (demo team)</span></div><div class="stat"><b>${rate}%</b><br><span>Attendance rate</span><div class="bar"><i style="width:${rate}%"></i></div></div></div><div class="row"><div class="stat"><b>${nl()}</b><br><span>Letters to issue</span></div><div class="stat"><b>${np()}</b><br><span>Leaves awaiting approval</span></div><div class="stat"><b>${c('late')}</b><br><span>Late today</span></div></div><h2>Needs attention</h2><div class="list">${t.filter(a=>a.s==='absent'||a.s==='late').map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):'No check-in'}</small></div>${chip(a.s)}</div>`).join('')||'<div class="empty">Nothing to flag today</div>'}</div>`}
 function hrReq(){return inboxView('hr')}
@@ -1447,7 +1452,7 @@ setInterval(()=>{sim();if(S.role==='emp'&&S.tab==='pay'){softView(pay)}},4000);
 S.itTickets=[{n:'Omar Khaled',t:'Hardware',p:'Urgent',d:'Headset has no sound',status:'open'},{n:'Sara Hassan',t:'Access / Account',p:'Normal',d:'CRM password reset needed',status:'open'},{n:'Hana Samir',t:'Network',p:'Normal',d:'VPN disconnects every hour',status:'progress'}];
 const tks=()=>[...S.itTickets.map((x,i)=>({...x,src:'o',i})),...S.tickets.map((x,i)=>({...x,n:emp.name,src:'m',i}))];
 const nt=()=>tks().filter(x=>x.status!=='resolved').length;
-const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Comm.'],['ss','Pay'],['me','Me']];
+const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 const pchip=p=>`<span class="chip ${p==='Urgent'?'c-bad':p==='Low'?'c-info':'c-warn'}">${p}</span>`;
 function itForm(){return `<h2>Report an IT issue</h2><div class="form"><label>Category</label><select id="tc">${['Hardware','Software','Network','Access / Account','Other'].map(t=>`<option>${t}</option>`).join('')}</select><label>Priority</label><select id="tp"><option>Normal</option><option>Urgent</option><option>Low</option></select><label>What happened?</label><textarea id="td" rows="3"></textarea><button class="btn" onclick="reqTicket()">Submit ticket</button></div><h2>My tickets</h2><div class="list">${S.tickets.slice().reverse().map(x=>`<div class="item"><div class="t">${esc(x.t)} · ${esc(x.p)}<small>${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No tickets yet</div>'}</div>`}
 function reqTicket(){const d=document.getElementById('td').value.trim();if(!d)return toast('Describe the issue first');S.tickets.push({t:document.getElementById('tc').value,p:document.getElementById('tp').value,d,date:TODAY,status:'open'});save();toast('Ticket sent to IT');cheer();draw()}
@@ -1483,7 +1488,7 @@ return `<h2>Live operations</h2><div class="row"><div class="stat"><span>Collect
 function omTeams(){const d=omData().sort((a,b)=>b.pace-a.pace);return `<h2>Teams · ${now.toLocaleDateString(L,{month:'long'})}</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.tl}<small>${x.pres}/${x.size} present · avg KPI ${x.kpi}% · ${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each team with where it should be by today’s date.</p>`}
 S.omReq=[{n:'Karim Adel',t:'Overtime',d:'Friday shift, 6 agents, 4 hours',status:'pending',at:'Today, 7:55 AM'},{n:'Dina Samir',t:'Long leave',d:'Hana Salem, 7 days',status:'pending',at:'Yesterday, 5:20 PM'},{n:'Rania Ali',t:'Headcount',d:'2 extra agents for month end',status:'pending',at:'Monday, 10:40 AM'}];
 const no=()=>S.omReq.filter(r=>r.status==='pending').length;
-const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Comm.'],['ss','Pay'],['me','Me']];
+const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function omApprovals(){return inboxView('om')}
 setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){softView(omDash)}},4000);
 const ROLES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT'};
@@ -1524,7 +1529,7 @@ me:'<circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c0-4.2 3.3-6.6 7.4-6.6s7.4 2
 ow:'<path d="M12 3l9 5v2H3V8zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
 ope:ICON.tl,orq:ICON.letters,otk:ICON.tk,orp:ICON.perf});
 const gate=()=>!ME.ready?'<div class="empty">Loading…</div>':(!ME.admin&&!ME.role)?'<h2>No access yet</h2><p class="note">Your account has not been given a position in this app. Ask the app admin to add you.</p>':null;
-const ADTABS=()=>[['ac','Access'],['set','Settings'],['pm','Who sees'],['rp','Positions'],['cs','Comm.'],['ss','Pay'],['me','Me']];
+const ADTABS=()=>[['ac','Access'],['set','Settings'],['pm','Who sees what'],['rp','Positions'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function refresh(){const a=document.activeElement;if(a&&a.id==='acq')return;draw()}
 function syncPos(){
  let p=posOf(S.pos);
@@ -1644,7 +1649,7 @@ return `<h2>Business overview · ${now.toLocaleDateString(L,{month:'long'})}</h2
 function smOps(){const p=smData().sort((a,b)=>b.pace-a.pace);return `<h2>Portfolios</h2><div class="list">${p.map(x=>`<div class="item"><div class="t">${x.n}<small>Ops manager ${x.om} · ${x.pres}/${x.size} present · KPI ${x.kpi}% · attrition ${x.attr.toFixed(1)}%</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each portfolio with where it should be by today’s date.</p>`}
 S.smReq=[{n:'Hossam',t:'Budget',d:'Month-end overtime, 18K over budget',status:'pending',at:'Today, 8:05 AM'},{n:'Waleed',t:'Headcount',d:'Replace 4 leavers in Early stage',status:'pending',at:'Yesterday, 1:30 PM'},{n:'Nadia (HR)',t:'Policy',d:'Update the commission scheme from next month',status:'pending',at:'Monday, 9:15 AM'}];
 const ns=()=>S.smReq.filter(r=>r.status==='pending').length;
-const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Comm.'],['ss','Pay'],['me','Me']];
+const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function smApprovals(){return inboxView('sm')}
 Object.assign(ICON,{hub:'<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>'});
 const CATS=['All','Benefits & Offers','Events','HR Tools','Recognition'];
@@ -1698,7 +1703,7 @@ function amData(){const ex=expPct();return ACC.map(a=>({...a,coll:Math.round(a.t
 const slaChip=ok=>ok?'<span class="chip c-ok">SLA met</span>':'<span class="chip c-bad">SLA at risk</span>';
 S.amReq=[{n:'Retail Bank B',t:'Campaign',d:'Extend the settlement campaign by one week',status:'pending',at:'Today, 8:40 AM'},{n:'Telecom D',t:'Staffing',d:'Add 3 agents for month end',status:'pending',at:'Yesterday, 2:10 PM'},{n:'Fintech C',t:'Script change',d:'New opening script from the client, from Monday',status:'pending',at:'Monday, 11:50 AM'}];
 const na=()=>S.amReq.filter(r=>r.status==='pending').length;
-const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Comm.'],['ss','Pay'],['me','Me']];
+const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
 function amDash(){const d=amData(),tg=d.reduce((a,x)=>a+x.tgt,0),co=d.reduce((a,x)=>a+x.coll,0),met=d.filter(x=>x.sla).length,iss=d.reduce((a,x)=>a+x.issues,0),att=d.filter(x=>!x.sla||x.pace<95||x.issues>0);
 return `<h2>My accounts</h2><div class="row"><div class="stat"><span>Clients</span><br><b>${d.length}</b></div><div class="stat"><span>SLA met</span><br><b>${met}/${d.length}</b></div><div class="stat"><span>Open issues</span><br><b>${iss}</b></div></div><div class="row" style="margin-top:12px"><div class="stat"><span>Collected so far</span><br><b>${n0(co/1000)}K</b> <span>of ${n0(tg/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,co/tg*100)}%"></i></div></div></div><h2>Needs attention</h2><div class="list">${att.map(x=>`<div class="item"><div class="t">${x.n}<small>${!x.sla?'Contact or promise to pay below target':'Pace '+Math.round(x.pace)+'% of plan'}${x.issues?' \u00b7 '+x.issues+' open issue'+(x.issues>1?'s':''):''}</small></div>${slaChip(x.sla)}</div>`).join('')||'<div class="empty">All accounts healthy</div>'}</div>`}
 function amClients(){const d=amData().sort((a,b)=>b.pace-a.pace);return `<h2>Client accounts</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.n}<small>${x.port} \u00b7 ${x.agents} agents \u00b7 contact ${x.cr.toFixed(1)}% (target ${x.crT}%) \u00b7 promise to pay ${x.ptp}% (target ${x.ptpT}%) \u00b7 review in ${x.next} days</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each client with where it should be by today\u2019s date.</p>`}
