@@ -287,6 +287,41 @@ table.pm tbody tr:active th{background:color-mix(in srgb,var(--ink) 5%,var(--car
 @media (min-width:700px){#tour .tbox{left:50%;right:auto;width:420px;margin-left:-210px;bottom:calc(28px + env(safe-area-inset-bottom,0px))}#tour .tbox.top{top:28px;bottom:auto}}
 @media (prefers-reduced-motion:reduce){#tour,#tour.out,#tour .tbox{animation:none!important}#tour .tshine{transition:none!important}}
 
+
+/* ---- announcements and recognition ---- */
+.ann{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 14px;margin:0 0 12px;box-shadow:0 10px 26px -24px rgba(0,0,0,.45)}
+.ann.imp{border-color:color-mix(in srgb,var(--brand) 30%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 6%,var(--card)),var(--card) 62%)}
+.ann .ah{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ann .ah .av{width:36px;height:36px;font-size:12.5px;font-weight:800}
+.ann .ah b{display:block;font-size:15px;line-height:1.25}
+.ann .ah small{display:block;color:var(--mute);font-size:12.5px}
+.ann .pin{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,transparent);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.ann .pin svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ann p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.ann .af{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.react{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px inherit;font-family:inherit;padding:6px 13px;border-radius:99px;cursor:pointer;transition:transform .15s var(--e),background .2s,border-color .2s,color .2s}
+.react svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.react.on{border-color:transparent;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+.react.on svg{fill:currentColor}
+.react:active{transform:scale(.94)}
+.cbtn{border:0;background:none;color:var(--mute);font:600 13.5px inherit;font-family:inherit;cursor:pointer;padding:6px 2px}
+.cbtn:hover{color:var(--brand)}
+.audchip{font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.cm{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.cm li{font-size:13.5px;line-height:1.45;margin-bottom:7px}
+.cm li b{font-weight:700;margin-right:6px}
+.cmrow{display:flex;gap:8px;margin-top:10px}
+.cmrow input{flex:1;width:auto;border-radius:99px;padding:10px 14px;font-size:14px}
+.cmrow button{border:0;border-radius:99px;background:var(--brand);color:var(--on);font:700 13.5px inherit;font-family:inherit;padding:0 18px;cursor:pointer}
+.rec{background:var(--card);border-radius:30px;padding:22px 20px;margin:0 0 16px;box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
+.rec .eom{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.rec .eom .av{width:52px;height:52px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#4a3d8f,#7a6bc4)}
+.rec .eom b{display:block;font-size:17px;line-height:1.3}
+.rec .eom small{display:block;color:var(--mute);font-size:12.5px}
+.rec .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.rec .svc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rec .svc span{font-size:13px;padding:6px 13px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.rec .svc b{font-weight:700;color:var(--brand)}
 </style>
 <!-- Home-screen app (PWA). Relative paths keep the manifest and the service
      worker inside this folder, so the portfolio's worker at the site root is
@@ -332,10 +367,12 @@ const SCOPE={emp:['home','svc','att','leave','letters','it','pay','hub','more'],
 tl:['tl','ap','perf','cs','ss'].concat(SELF5),om:['od','ot','oa','cs','ss'].concat(SELF5),sm:['sd','so','sa','cs','ss'].concat(SELF5),
 am:['mo','mc','mr','cs','ss'].concat(SELF5),hr:['hd','hr','he','cs','ss'].concat(SELF5),it:['id','tk','as','cs','ss'].concat(SELF5),ad:['ac','pm','rp','cs','ss'].concat(SELF5),
 ow:['ow','ope','orq','otk','orp','cs','ss'].concat(SELF5)};
+/* announcements are readable by every position: the feed is broadcast */
+Object.keys(SCOPE).forEach(function(k){if(SCOPE[k].indexOf('ann')<0)SCOPE[k].push('ann')});
 const DENY_MSG='You are not authorized to view this data';
 const ROLE_LABEL={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
 const ROLE_FULL={emp:'Employee',tl:'Team Leader',om:'Operations Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
-const TABNAME={home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',pm:'Who sees what',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
+const TABNAME={ann:'Announcements',home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',pm:'Who sees what',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
 const canOpen=(t,role)=>{const r=role||S.role;if(!t)return false;if(r==='none')return t==='ns';return (SCOPE[r]||[]).indexOf(t)>-1};
 const DKEY='ess-denied-v1';
 let DENY=[];
@@ -358,8 +395,27 @@ letters:[{type:'Experience certificate',to:WHOM,date:TODAY,status:'ready'}]};
 /* one request of the demo employee's own is already waiting, so a manager's inbox
    has something of his to decide and his own screen shows the answer */
 S.leaves.push({type:'casual',from:ymd(new Date(Date.now()+4*864e5)),to:ymd(new Date(Date.now()+4*864e5)),days:1,status:'pending',at:'Today, 8:05 AM'});
-try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.leaves=r.leaves||S.leaves;S.letters=r.letters||S.letters;S.tickets=r.tickets||S.tickets;if(r.day===TODAY){S.inT=r.inT;S.outT=r.outT}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({leaves:S.leaves,letters:S.letters,tickets:S.tickets,inT:S.inT,outT:S.outT,day:TODAY}))}catch(e){}}
+/* ---- announcements: one company feed, broadcast to an audience ----
+   Seeded so the idea lands immediately: a policy reminder, a holiday notice,
+   a welcome and a targets note. Audience is everyone, one team or one position.
+   Nobody sees who read a post or who reacted, only the count. */
+const TEAMOF={emp:'collections',tl:'collections',om:'operations',sm:'operations',am:'accounts',hr:'hr',it:'it',ad:'admin',ow:'all'};
+const TEAMNAME={collections:'Collections team',operations:'Operations',accounts:'Accounts',hr:'HR',it:'IT',admin:'Admin'};
+const ANNS=[
+{id:'a1',imp:true,b:'Nadia Kamal',r:'hr',at:'Today, 8:10 AM',aud:{k:'all'},re:24,mine:false,
+ t:'A reminder on leave: please give at least five working days notice, and hand over open cases before you go. Requests that arrive the day before cannot always be covered.',
+ cm:[{b:'Mariam Fouad',x:'Noted, thank you. I will remind the team on Monday.'}]},
+{id:'a2',imp:false,b:'Nadia Kamal',r:'hr',at:'Yesterday, 4:35 PM',aud:{k:'all'},re:41,mine:false,
+ t:'Public holiday: the office is closed on Thursday 1 January. Payroll runs one day early that week, so approve any timesheets by Tuesday afternoon.',cm:[]},
+{id:'a3',imp:false,b:'Mariam Fouad',r:'tl',at:'Yesterday, 11:20 AM',aud:{k:'team',id:'collections'},re:18,mine:false,
+ t:'Please welcome Youssef Nabil, who joins the collections team this week from retail banking. Say hello when you pass his desk.',
+ cm:[{b:'Sara Hassan',x:'Welcome Youssef!'},{b:'Omar Khaled',x:'Welcome aboard.'}]},
+{id:'a4',imp:false,b:'Hossam Adel',r:'om',at:'Monday, 9:05 AM',aud:{k:'team',id:'operations'},re:9,mine:false,
+ t:'Quarter targets are loaded in the dashboard. Check yours this week and flag anything that looks off by Friday.',cm:[]}];
+S.anns=ANNS.map(function(a){return JSON.parse(JSON.stringify(a))});
+const REC={month:'December',eom:{n:'Sara Hassan',d:'Collections \u00b7 98% KPI, no missed callbacks'},svc:[{n:'Mona Adel',y:5},{n:'Hossam Adel',y:8},{n:'Tarek Sobhy',y:3}]};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.leaves=r.leaves||S.leaves;S.letters=r.letters||S.letters;S.tickets=r.tickets||S.tickets;if(Array.isArray(r.anns)&&r.anns.length)S.anns=r.anns;if(r.day===TODAY){S.inT=r.inT;S.outT=r.outT}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({leaves:S.leaves,letters:S.letters,tickets:S.tickets,anns:S.anns,inT:S.inT,outT:S.outT,day:TODAY}))}catch(e){}}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)}
 // times are stored as 24h "HH:MM" and always displayed in 12h
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
@@ -388,7 +444,7 @@ const posts=POSTS.slice().sort(byMode('latest')).slice(0,4);
 return `<section class="card today"><div><div class="clock" id="clk"></div><div class="date">${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</div><div class="punchinfo">${info}</div></div>${pill}</section>
 <section class="card"><div class="scroller">${tile("go('att')",'att','Attendance','c1')}${tile("go('leave')",'leave','Leave','c2')}${tile("go('letters')",'letters','HR letters','c3')}${tile("go('it')",'tk','IT help','c4')}${tile("go('pay')",'pay','Pay','c1')}${tile("go('hub')",'hub','Hub','c2')}</div></section>
 <section class="status"><div class="sh"><span class="dot"></span><b>My month</b><button class="circ" onclick="go('pay')">\u203a</button></div><div class="two"><div><b class="n">${left} days left</b><small>of ${TOTAL.annual} annual leave${pa?' \u00b7 '+pa+' pending':''}</small><div class="bar dk"><i style="width:${left/TOTAL.annual*100}%"></i></div></div><div><b class="n r">${c.t.toFixed(0)}% KPI</b><small>of 100</small><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="upd">\u21bb Updated just now</div><button class="bill" onclick="go('pay')"><b>${n0(c.com)} <small>${CUR}</small></b><span>Commission</span><i>\u203a</i></button></section>
-<h2>What\u2019s new</h2><div class="car" onscroll="dots(this)">${posts.map((p,i)=>`<div class="ban b${i%3}"><small>${p.c[0]}</small><b>${p.t}</b><span>${fd(plus(p.d))}</span></div>`).join('')}</div><div class="dots">${posts.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+${annHome()}${recCard()}<h2>What\u2019s new</h2><div class="car" onscroll="dots(this)">${posts.map((p,i)=>`<div class="ban b${i%3}"><small>${p.c[0]}</small><b>${p.t}</b><span>${fd(plus(p.d))}</span></div>`).join('')}</div><div class="dots">${posts.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
 <section class="card"><div class="ch"><h3>Quick tools</h3><button class="lnk" onclick="go('svc')">Explore All</button></div><div class="grid">${TOOLS.map((t,i)=>tile(`openTool(${i})`,t.go?'letters':t.it?'tk':'hub',t.n,['c1','c2','c3','c4'][i%4])).join('')}</div></section>`}
 function attendance(){const rows=month();return `<h2>Attendance · ${now.toLocaleDateString(L,{month:'long',year:'numeric'})}</h2><div class="list">${rows.map(r=>`<div class="item"><div class="t">${r.dt.toLocaleDateString(L,{weekday:'long',day:'numeric'})}<small>${r.i?fmt(r.i)+' – '+(r.o?fmt(r.o):'--:--'):''}</small></div>${chip(r.s)}</div>`).join('')}</div>`}
 
@@ -402,11 +458,11 @@ function letters(){return `<h2>New letter request</h2><div class="form"><label>L
 <label>Addressed to</label><input id="xo" placeholder="e.g. Example Bank"><button class="btn" onclick="reqLetter()">Submit request</button></div>
 <h2>My letters</h2><div class="list">${S.letters.slice().reverse().map((l,i)=>`<div class="item"><div class="t">${esc(l.type)}<small>To ${esc(l.to)} · ${fd(l.date)}</small>${l.status==='rejected'&&l.why?`<small class="why">Declined: ${esc(l.why)}</small>`:''}</div>${l.status==='ready'?`<button class="chip c-info" style="border:0;cursor:pointer;font-family:inherit" onclick="preview(${S.letters.length-1-i})">Preview</button>`:stChip(l.status)}</div>`).join('')||'<div class="empty">No letters yet</div>'}</div>`}
 
-const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
+const ICON={like:'<path d="M12 20s-7-4.4-7-9.2A4 4 0 0112 8.1a4 4 0 017 2.7c0 4.8-7 9.2-7 9.2z"/>',pin:'<path d="M6 3v18M6 4h11l-2 3.6L17 11H6"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',att:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leave:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',letters:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',tl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.3"/>',ap:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',perf:'<path d="M5 20V10M12 20V4M19 20v-7"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',id:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tk:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',as:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
 const TABS=[['home','Home'],['svc','Services'],['pay','Pay'],['hub','Hub'],['more','More']];
-function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}syncPos();if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,pm:pmView,me:meView,ow:owDash,ope:owPeople,orq:owReq,otk:owTk,orp:owRep,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq,rp:posView,ns:noScreens}[S.tab]();
+function draw(){const g=gate();if(g){document.getElementById('view').innerHTML=g;document.getElementById('nav').innerHTML='';document.getElementById('role').style.display='none';return}if(!ME.admin&&ME.role&&S.role!==ME.role){S.role=ME.role;S.tab=FIRST[S.role];S.deny=null}syncPos();if(S.deny&&S.deny.role===S.role)return denied();if(!canOpen(S.tab)){S.deny={role:S.role,tab:S.tab};logDeny(S.tab);return denied()}const v={home,att:attendance,leave,letters,tl:tlTeam,ap:tlApprovals,perf:tlPerf,hd:hrDash,hr:hrReq,he:hrEmp,pay,id:itDash,tk:itTickets,as:itAssets,it:itForm,cs:commView,od:omDash,ot:omTeams,oa:omApprovals,ac:acView,pm:pmView,me:meView,ow:owDash,ope:owPeople,orq:owReq,otk:owTk,orp:owRep,sd:smDash,so:smOps,sa:smApprovals,hub,svc:services,more:moreView,ss:ssView,mo:amDash,mc:amClients,mr:amReq,rp:posView,ns:noScreens,ann:annView}[S.tab]();
 const key=S.role+'|'+S.tab+'|'+(S.sub||'')+'|'+(S.cat||'')+'|'+(S.hm||'');const moved=key!==lastKey;lastKey=key;const view=document.getElementById('view');
-view.innerHTML=(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':'')+v+DEMO_FOOT;
+view.innerHTML=(S.tab==='ann'?'<button class="back" onclick="go(\''+FIRST[S.role]+'\')">‹ Back</button>':(S.role==='emp'&&['att','leave','letters','it'].includes(S.tab)?'<button class="back" onclick="go(\'svc\')">‹ Services</button>':''))+v+DEMO_FOOT;
 view.className=moved?(S.role==='emp'?'v-in emp':'v-in mgr'):'v-q';
 const _tabs=navFor();setNav(_tabs);document.getElementById('nav').style.display=_tabs.length?'':'none';greet();chrome();document.getElementById('role').style.display=ME.admin?'':'none';document.getElementById('role').textContent=curPos().name+' ⇄';tick();afterRender(moved)}
 function go(t){
@@ -856,9 +912,9 @@ return `<div class="ban b0 tall"><small>New</small><b>Request leave, letters and
 function moreView(){const ini=emp.name.split(' ').map(x=>x[0]).slice(0,2).join('');
 const row=(fn,ic,n)=>`<button class="row2" onclick="${fn}"><span class="ti c1"><svg viewBox="0 0 24 24">${ICON[ic]||ICON.pay}</svg></span><span>${n}</span><i>\u203a</i></button>`;
 const b3=(fn,ic,n,c)=>`<button class="big3 ${c}" onclick="${fn}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg><b>${n}</b></button>`;
-return `<section class="card prof"><span class="av big">${ini}</span><div><b>${emp.name}</b><small>ID ${emp.id} \u00b7 ${emp.job}</small></div></section><div class="three">${b3("go('att')",'att','Attendance','c1')}${b3("go('leave')",'leave','Leave','c2')}${b3("go('letters')",'letters','Letters','c3')}</div><section class="card"><h3>Other services</h3>${row("go('it')",'tk','Support')}${row("openTool(4)",'ap','Speak up')}${row("openTool(5)",'tl','Referral form')}${row('toggleTheme()','more','Appearance: light or dark')}</section>${accessLog()}<section class="card"><h3>This demo</h3>${row('tourStart()','hub','Show the tour again')}${row('resetAsk()','ap','Start over')}</section><p class="note" style="text-align:center">Employee Self Service \u00b7 demo version</p>`}
+return `<section class="card prof"><span class="av big">${ini}</span><div><b>${emp.name}</b><small>ID ${emp.id} \u00b7 ${emp.job}</small></div></section><div class="three">${b3("go('att')",'att','Attendance','c1')}${b3("go('leave')",'leave','Leave','c2')}${b3("go('letters')",'letters','Letters','c3')}</div><section class="card"><h3>Other services</h3>${row("go('it')",'tk','Support')}${row("go('ann')",'hub','Announcements')}${row("openTool(4)",'ap','Speak up')}${row("openTool(5)",'tl','Referral form')}${row('toggleTheme()','more','Appearance: light or dark')}</section>${accessLog()}<section class="card"><h3>This demo</h3>${row('tourStart()','hub','Show the tour again')}${row('resetAsk()','ap','Start over')}</section><p class="note" style="text-align:center">Employee Self Service \u00b7 demo version</p>`}
 function toggleTheme(){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
-const TITLES={att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',pm:'Who sees what',me:'Me',ow:'Overview',ope:'People',orq:'Requests',otk:'Tickets',orp:'Reports',ns:'Position'};
+const TITLES={ann:'Announcements',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',pm:'Who sees what',me:'Me',ow:'Overview',ope:'People',orq:'Requests',otk:'Tickets',orp:'Reports',ns:'Position'};
 function chrome(){const h=['home','tl','od','sd','mo','hd','id','ac'].includes(S.tab),q=document.querySelector('.hi'),t=document.getElementById('tt');q.style.display=h?'':'none';t.style.display=h?'none':'';t.textContent=TITLES[S.tab]||(([...TLTABS(),...OMTABS(),...SMTABS(),...AMTABS(),...HRTABS(),...ITTABS(),...ADTABS(),...OWTABS()].find(x=>x[0]===S.tab)||[])[1]||'').replace(/ \(\d+\)$/,'')}
 const SCH=[
 {r:'emp',p:'Agent',job:'Call Center Advisor',g:'G2',lo:900,hi:1200,car:.15,cola:.1,extra:[],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:300,rep:'Team Leader',mob:20,tax:.10},
@@ -1001,6 +1057,91 @@ function apvDecide(src,i,ok,why){
  draw();
 }
 
+/* ---- announcements: one feed, one reaction, one comment box ----
+   Broadcast only: the poster picks everyone, one team or one position, and the
+   feed shows the same post to that audience. No read receipts, no names on
+   reactions, and comments are a short list, not a chat. */
+function annsFor(){
+ const r=S.role;
+ return (S.anns||[]).filter(function(a){
+  const u=a.aud||{k:'all'};
+  if(u.k==='all')return true;
+  if(r==='ow')return true;
+  if(u.k==='pos')return u.id===r;
+  if(u.k==='team')return TEAMOF[r]===u.id;
+  return true;
+ });
+}
+function annOrdered(){
+ const v=annsFor(),ix={};
+ v.forEach(function(a,i){ix[a.id]=i});
+ return v.slice().sort(function(x,y){return ((y.imp?1:0)-(x.imp?1:0))||(ix[x.id]-ix[y.id])});
+}
+function annById(id){const a=(S.anns||[]).filter(function(x){return x.id===id});return a[0]||null}
+function audLabel(u){u=u||{k:'all'};return u.k==='all'?'Everyone':u.k==='team'?(TEAMNAME[u.id]||u.id):(ROLE_FULL[u.id]||u.id)}
+function iniOf(n){return String(n||'').split(' ').map(function(x){return x[0]}).slice(0,2).join('')}
+function canPost(){return ['hr','ad','ow'].indexOf(S.role)>-1}
+function annCard(a,full){
+ const re=a.re||0,cm=a.cm||[],mine=!!a.mine;
+ return '<section class="ann'+(a.imp?' imp':'')+'">'
+ +'<div class="ah"><span class="av">'+esc(iniOf(a.b))+'</span><div><b>'+esc(a.b)+'</b><small>'+esc(ROLE_FULL[a.r]||'')+' \u00b7 '+esc(a.at)+'</small></div>'
+ +(a.imp?'<span class="pin"><svg viewBox="0 0 24 24">'+ICON.pin+'</svg>Important</span>':'')+'</div>'
+ +'<p>'+esc(a.t)+'</p>'
+ +'<div class="af"><button class="react'+(mine?' on':'')+'" onclick="react(\''+a.id+'\')" aria-pressed="'+(mine?'true':'false')+'" aria-label="React to this announcement"><svg viewBox="0 0 24 24">'+ICON.like+'</svg><span>'+re+'</span></button>'
+ +'<span class="audchip">'+esc(audLabel(a.aud))+'</span>'
+ +(full?'':'<button class="cbtn" onclick="go(\'ann\')">'+cm.length+(cm.length===1?' comment':' comments')+'</button>')
+ +'</div>'
+ +(full?'<ul class="cm">'+cm.map(function(c){return '<li><b>'+esc(c.b)+'</b>'+esc(c.x)+'</li>'}).join('')+'</ul>'
+   +'<div class="cmrow"><input id="cm-'+a.id+'" placeholder="Add a comment" maxlength="240" onkeydown="if(event.key===\'Enter\'){event.preventDefault();cmAdd(\''+a.id+'\')}"><button onclick="cmAdd(\''+a.id+'\')">Send</button></div>':'')
+ +'</section>';
+}
+function annHome(){
+ const all=annsFor(),top=annOrdered().slice(0,2);
+ if(!top.length)return '';
+ return '<div class="ch" style="margin-top:26px"><h2 style="margin:0">Announcements</h2><button class="lnk" onclick="go(\'ann\')">See all'+(all.length>2?' ('+all.length+')':'')+'</button></div>'+top.map(function(a){return annCard(a,false)}).join('');
+}
+function annView(){
+ const list=annOrdered();
+ return '<h2>Announcements</h2><p class="note">Company notices, newest first, with the important ones pinned to the top. Everyone in the audience sees the same post. Nobody sees who read it, and reactions show only as a count.</p>'
+ +(canPost()?'<button class="btn" style="margin:2px 0 16px" onclick="askAnn()">New announcement</button>':'')
+ +(list.length?list.map(function(a){return annCard(a,true)}).join(''):'<div class="empty">No announcements yet</div>');
+}
+function askAnn(){
+ const opts=['<option value="all">Everyone</option>']
+  .concat(Object.keys(TEAMNAME).map(function(k){return '<option value="team:'+k+'">Team \u00b7 '+TEAMNAME[k]+'</option>'}))
+  .concat(['emp','tl','om','sm','am','hr','it','ad'].map(function(k){return '<option value="pos:'+k+'">Position \u00b7 '+ROLE_FULL[k]+'</option>'}));
+ openM('<div class="sheet"><b>New announcement</b><p class="note">It lands on the home screen of everyone in the audience, newest first. An important one pins to the top.</p><label>Announcement</label><textarea id="anTxt" rows="4" maxlength="600" placeholder="What do people need to know?"></textarea><label>Who sees it</label><select id="anAud">'+opts.join('')+'</select><label style="display:flex;align-items:center;gap:10px;margin-top:14px"><input type="checkbox" id="anImp" style="width:auto;margin:0"> Mark as important</label><button class="btn" style="margin-top:18px" onclick="postAnn()">Post</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>');
+}
+function postAnn(){
+ const t=document.getElementById('anTxt'),sel=document.getElementById('anAud'),chk=document.getElementById('anImp');
+ const x=t?t.value.trim():'';
+ if(!x)return toast('Write the announcement first');
+ const v=(sel&&sel.value)||'all';
+ const aud=v==='all'?{k:'all'}:{k:v.split(':')[0],id:v.split(':')[1]};
+ S.anns.unshift({id:'a'+Date.now(),imp:!!(chk&&chk.checked),t:x,b:SELF_NAME[S.role]||ROLE_FULL[S.role],r:S.role,at:'Today, '+fmt(hm(new Date())),aud:aud,re:0,mine:false,cm:[]});
+ save();closeM();toast('Posted to '+audLabel(aud));S.tab='ann';draw();scrollTo(0,0);
+}
+function react(id){
+ const a=annById(id);if(!a)return;
+ a.mine=!a.mine;a.re=Math.max(0,(a.re||0)+(a.mine?1:-1));
+ save();draw();
+}
+function cmAdd(id){
+ const el=document.getElementById('cm-'+id),v=el?el.value.trim():'';
+ if(!v)return;
+ const a=annById(id);if(!a)return;
+ a.cm=a.cm||[];a.cm.push({b:SELF_NAME[S.role]||ROLE_FULL[S.role],x:v.slice(0,240)});
+ save();draw();
+ const f=document.getElementById('cm-'+id);if(f)f.focus();
+}
+function recCard(){
+ const e=REC.eom;
+ return '<section class="rec"><div class="sh" style="margin-bottom:16px"><b>Recognition</b><span class="audchip">'+esc(REC.month)+'</span></div>'
+ +'<div class="eom"><span class="av">'+esc(iniOf(e.n))+'</span><div><span class="lab">Employee of the month</span><b>'+esc(e.n)+'</b><small>'+esc(e.d)+'</small></div></div>'
+ +'<span class="lab">Years of service</span><div class="svc">'+REC.svc.map(function(s){return '<span>'+esc(s.n)+' <b>'+s.y+' year'+(s.y>1?'s':'')+'</b></span>'}).join('')+'</div>'
+ +'</section>';
+}
+
 /* ---- who opened my record ----
    The employee side of privacy: a plain list of every open of the record, with
    the person, what they looked at and when. Dummy entries, as the note says. */
@@ -1032,6 +1173,7 @@ function meView(){
  return '<section class="card prof"><span class="av big">'+ini+'</span><div><b>'+esc(name)+'</b><small>'+esc(p.name)+' \u00b7 ID '+(SELF_ID[S.role]||'')+'</small></div></section>'
  +'<div class="three">'+b3("go('att')",'att','Attendance','c1')+b3("go('leave')",'leave','Leave','c2')+b3("go('letters')",'letters','Letters','c3')+'</div>'
  +row("go('it')",'tk','IT help',openTk?openTk+' open':'Nothing open')
+ +row("go('ann')",'hub','Announcements',annsFor().length?annsFor().length+' posted':'Nothing posted')
  +row("go('"+payTab+"')",'pay','My pay',S.role==='emp'?'This month, with commission':'My band and an example month')
  +'<p class="note" style="margin-top:14px">Your own record, the same set every position gets. The screens for other people sit in the tabs beside this one.</p>'
  +accessLog();
