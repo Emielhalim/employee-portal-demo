@@ -914,7 +914,6 @@ const AR_RULES=[
 [/^1 (USD|EUR|GBP) = ([\d.]+) (EGP|SAR|AED) ·?$/, function(m){return '1 '+({USD:'دولار',EUR:'يورو',GBP:'جنيه إسترليني'})[m[1]]+' = '+m[2]+' '+({EGP:'جنيه',SAR:'ريال',AED:'درهم'})[m[3]]}],
 [/^in (\d+)h (\d+)m$/, function(m){return 'بعد '+m[1]+' س '+m[2]+' د'}],
 [/^· published today, (.+)$/, function(m){return '· نُشر اليوم، '+tr(m[1])}],
-[/^Due (.+), in (.+)\.$/, function(m){return 'الاستحقاق '+tr(m[1])+'، بعد '+tr(m[2])}],
 [/^▲ ([\d.]+) piastres$/, function(m){return '▲ '+m[1]+' قرش'}],
 [/^no change$/, function(m){return 'بلا تغيير'}],
 [/^-(\d+)% of full score$/, function(m){return '-'+m[1]+'% من الدرجة الكاملة'}],
@@ -924,6 +923,7 @@ const AR_RULES=[
 [/^EGP ([\d,]+) more to reach EGP ([\d,]+)$/, function(m){return m[1]+' جنيه إضافية للوصول إلى '+m[2]+' جنيه'}],
 [/^EGP collected$/, function(m){return 'محصّل بالجنيه'}],
 [/^Due (.+), in (\d+)h (\d+)m\. (.+)$/, function(m){return 'الاستحقاق '+tr(m[1])+'، بعد '+m[2]+' س '+m[3]+' د · '+tr(m[4])}],
+[/^Due (.+), in (.+)\.$/, function(m){return 'الاستحقاق '+tr(m[1])+'، بعد '+tr(m[2])}],
 [/^Bands for (\d+) positions, EGP ([\d,]+) to EGP ([\d,]+) a month\.$/, function(m){return 'نطاقات '+m[1]+' وظائف، من '+m[2]+' إلى '+m[3]+' جنيه شهريًا.'}]
 ];
 Object.assign(AR,{

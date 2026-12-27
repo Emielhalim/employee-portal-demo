@@ -7,7 +7,7 @@
    The cache name changes on a release that should drop the old copies at once
    (a new icon, the manifest, or a visual update to the app itself). */
 
-var CACHE = 'ess-app-v14';
+var CACHE = 'ess-app-v15';
 var FONT_CACHE = 'ess-fonts';
 
 var ROOT = new URL('./', self.location).href;
