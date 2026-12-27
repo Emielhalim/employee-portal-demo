@@ -145,6 +145,9 @@ input,select,textarea{border-radius:16px}
 nav[data-n="6"] button{padding:6px 1px}
 nav[data-n="6"] button span{font-size:9.5px;line-height:1.15;letter-spacing:-.1px}
 nav[data-n="6"] svg{width:22px;height:22px}
+nav[data-n="7"] button{padding:6px 0}
+nav[data-n="7"] button span{font-size:8.5px;line-height:1.1;letter-spacing:-.15px}
+nav[data-n="7"] svg{width:20px;height:20px}
 @media (max-width:959px){nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:40px;border:1px solid var(--line);box-shadow:0 16px 40px -14px rgba(36,29,82,.35)}nav button{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;padding:8px 0;border-radius:28px}nav button.on{background:color-mix(in srgb,var(--brand) 9%,transparent);color:var(--brand);font-weight:700}}
 @media (min-width:960px){nav button{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}.tile{width:auto}.scroller .tile{width:110px}}
 .demo{display:block;width:100%;margin:0 0 10px;padding:7px 10px;border:0;border-radius:99px;background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn);font:700 11px inherit;font-family:inherit;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
@@ -474,7 +477,7 @@ const AR=Object.assign({},{
 "Demo figures only. The real pay structure is set by HR and payroll.":"أرقام تجريبية فقط. هيكل الأجور الحقيقي تحدده الموارد البشرية وإدارة الرواتب.",
 "Demo version — for testing only":"نسخة تجريبية — للاختبار فقط",
 "Denied attempts":"محاولات مرفوضة",
-"Director":"المدير التنفيذي",
+"Director":"مدير عام",
 "EGP basic range per month":"جنيه نطاق الراتب الأساسي شهريًا",
 "ERP Password Reset":"إعادة تعيين كلمة مرور النظام",
 "Each person opens the app straight into their own position. Anyone who is not listed sees no access.":"كل شخص يفتح التطبيق مباشرة على وظيفته، ومن ليس في القائمة لا يرى شيئًا.",
@@ -690,7 +693,7 @@ const AR=Object.assign({},{
 "Request a comm.":"طلب تعميم",
 "Request leave, letters and IT help in a few taps":"اطلب الإجازة والخطابات والدعم الفني بضغطات قليلة",
 "Requests":"الطلبات",
-"Reset to the nine shipped positions":"العودة إلى الوظائف التسع الأصلية",
+"Reset to the shipped positions":"العودة إلى الوظائف الاثنتي عشرة الأصلية",
 "Resolve":"حل",
 "Resolved":"تم الحل",
 "Retail collections":"تحصيل أفراد",
@@ -766,7 +769,7 @@ const AR=Object.assign({},{
 "These change the demo itself: the currency on every amount, the working week, the holiday list, the leave types and the exchange rate. Stored on this device; Start over puts them back.":"هذه الإعدادات تغيّر العرض نفسه: العملة على كل مبلغ، وأيام العمل، وقائمة العطلات، وأنواع الإجازات، وسعر الصرف. تُحفظ على هذا الجهاز، و«البدء من جديد» يعيدها.",
 "This demo":"هذا العرض",
 "This is the demo switcher":"هذا هو مبدّل الوظائف",
-"This is the structure the demo shows. Rename a position, move it up or down, remove one, or add your own, so it matches the real structure. Saved on this device only: the file everyone else opens still has the nine.":"هذا هو الهيكل الذي يعرضه التطبيق. أعد تسمية وظيفة أو رتّبها أو احذفها أو أضف وظيفتك، ليطابق الهيكل الحقيقي. يُحفظ على هذا الجهاز فقط: الملف الذي يفتحه الآخرون يبقى بالوظائف التسع.",
+"This is the structure the demo shows. Rename a position, move it up or down, remove one, or add your own, so it matches the real structure. Saved on this device only: the file everyone else opens still has the nine.":"هذا هو الهيكل الذي يعرضه التطبيق. أعد تسمية وظيفة أو رتّبها أو احذفها أو أضف وظيفتك، ليطابق الهيكل الحقيقي. يُحفظ على هذا الجهاز فقط: الملف الذي يفتحه الآخرون يبقى بالوظائف الاثنتي عشرة.",
 "This prototype is not connected to any live server, database, company system, or external service. All features, requests, and calculations are for demonstration only. Access rules in this demo are enforced inside the app itself; a real deployment enforces them on the server.":"هذا النموذج غير متصل بأي خادم أو قاعدة بيانات أو نظام شركة أو خدمة خارجية. كل الميزات والطلبات والحسابات للعرض فقط. وقواعد الصلاحيات هنا تُطبَّق داخل التطبيق نفسه، أما التطبيق الحقيقي فيطبّقها على الخادم.",
 "Tickets":"التذاكر",
 "Tickets open":"تذاكر مفتوحة",
@@ -834,7 +837,7 @@ const AR=Object.assign({},{
 "That period is all weekend":"هذه الفترة كلها نهاية أسبوع",
 "Not enough balance":"الرصيد غير كافٍ",
 "Start over?":"البدء من جديد؟",
-"The demo goes back to how it opens: the same starting requests, tickets and letters, the nine shipped positions, and the first-run tour again. It is all stored on this device, so this clears it here.":"يعود العرض إلى حالته الأولى: نفس الطلبات والتذاكر والخطابات، والوظائف التسع، والجولة التعريفية مرة أخرى. كل شيء محفوظ على هذا الجهاز، لذا سيمسح هنا فقط.",
+"The demo goes back to how it opens: the same starting requests, tickets and letters, the twelve shipped positions, and the first-run tour again. It is all stored on this device, so this clears it here.":"يعود العرض إلى حالته الأولى: نفس الطلبات والتذاكر والخطابات، والوظائف الاثنتي عشرة، والجولة التعريفية مرة أخرى. كل شيء محفوظ على هذا الجهاز، لذا سيمسح هنا فقط.",
 "Back to the starting demo":"عدنا إلى بداية العرض",
 "No new notifications":"لا إشعارات جديدة",
 "Switch position":"تغيير الوظيفة",
@@ -968,7 +971,7 @@ Object.assign(AR,{
 "Retail Bank A":"بنك التجزئة أ","Retail Bank B":"بنك التجزئة ب","Fintech C":"فنتك ج","Telecom D":"اتصالات د",
 "Retail collections":"تحصيل أفراد","SME collections":"تحصيل شركات صغيرة","Early stage":"مرحلة مبكرة"
 });
-Object.assign(AR,{"Customer Service Agent":"موظف خدمة عملاء","Customer Service":"خدمة العملاء","reports to":"يتبع","To whom it may concern":"إلى من يهمه الأمر","HR Manager":"مدير الموارد البشرية","IT Manager":"مدير الدعم الفني","Dina’s team":"فريق دينا","Karim’s team":"فريق كريم","Operations":"العمليات","Total KPI":"إجمالي المؤشر","views":"مشاهدة","English":"English","Close":"إغلاق","Next":"التالي","Done":"تم","Date":"التاريخ","Notes (optional)":"ملاحظات (اختياري)","Add a comment":"أضف تعليقًا","Send":"إرسال","Post":"نشر","Cancel":"إلغاء","Remove":"حذف","Refresh":"تحديث","Preview":"معاينة","Start":"ابدأ","Skip":"تخطي","Submit request":"إرسال الطلب","Submit ticket":"إرسال التذكرة","Report an IT issue":"الإبلاغ عن مشكلة تقنية","Request HR Letter":"طلب خطاب من الموارد البشرية","Request a comm.":"طلب تعميم","Quick tools":"أدوات سريعة","Other services":"خدمات أخرى","Show the tour again":"إعادة الجولة التعريفية","Start over":"البدء من جديد","Reset to the nine shipped positions":"العودة إلى الوظائف التسع الأصلية"});
+Object.assign(AR,{"Customer Service Agent":"موظف خدمة عملاء","Customer Service":"خدمة العملاء","reports to":"يتبع","To whom it may concern":"إلى من يهمه الأمر","HR Manager":"مدير الموارد البشرية","IT Manager":"مدير الدعم الفني","Dina’s team":"فريق دينا","Karim’s team":"فريق كريم","Operations":"العمليات","Total KPI":"إجمالي المؤشر","views":"مشاهدة","English":"English","Close":"إغلاق","Next":"التالي","Done":"تم","Date":"التاريخ","Notes (optional)":"ملاحظات (اختياري)","Add a comment":"أضف تعليقًا","Send":"إرسال","Post":"نشر","Cancel":"إلغاء","Remove":"حذف","Refresh":"تحديث","Preview":"معاينة","Start":"ابدأ","Skip":"تخطي","Submit request":"إرسال الطلب","Submit ticket":"إرسال التذكرة","Report an IT issue":"الإبلاغ عن مشكلة تقنية","Request HR Letter":"طلب خطاب من الموارد البشرية","Request a comm.":"طلب تعميم","Quick tools":"أدوات سريعة","Other services":"خدمات أخرى","Show the tour again":"إعادة الجولة التعريفية","Start over":"البدء من جديد","Reset to the shipped positions":"العودة إلى الوظائف الاثنتي عشرة الأصلية"});
 Object.assign(AR,{"Collections":"التحصيل","Business overview":"نظرة عامة على الأعمال","Tamer Nabil’s team":"فريق تامر نبيل","Ahmed":"أحمد","Hesham":"هشام","Mariam":"مريم","Nadia":"نادية","Tarek":"طارق","Youmna":"يمنى","Salma":"سلمى","Hossam":"حسام","Waleed":"وليد","Dina":"دينا","Karim":"كريم","Mona":"منى","Sara":"سارة","Omar":"عمر","Nour":"نور","Hana":"هناء","Youssef":"يوسف","Jan":"يناير","Feb":"فبراير","Mar":"مارس","Apr":"أبريل","May":"مايو","Jun":"يونيو","Jul":"يوليو","Aug":"أغسطس","Sep":"سبتمبر","Oct":"أكتوبر","Nov":"نوفمبر","Dec":"ديسمبر"});
 Object.assign(AR,{"Based on results so far this month. Final amounts come from payroll after month end.":"الأرقام مبنية على النتائج حتى الآن هذا الشهر، والمبالغ النهائية تأتي من الرواتب بعد إقفال الشهر.","Mobile phone deduction":"خصم الهاتف المحمول","You are here":"أنت هنا","Your commission":"عمولتك","estimate":"تقديري","Step":"الخطوة","of":"من","of 100":"من 100","My month":"شهري",
 "Kept on the device, so the figures still work offline.":"محفوظ على الجهاز، فالأرقام تعمل دون اتصال.",
@@ -977,6 +980,7 @@ Object.assign(AR,{"Based on results so far this month. Final amounts come from p
 "Both figures are from the same feed.":"الرقمان من التغذية نفسها.",
 "The earlier figure is from a free daily history feed.":"الرقم السابق من تغذية تاريخية يومية مجانية.",
 "rates by":"الأسعار من","a month":"شهريًا","to":"إلى","of":"من"});
+Object.assign(AR,{"Supervisor":"مشرف","Site Manager":"مدير موقع","Director":"مدير عام","Support functions":"وظائف مساندة","Not on the line. They serve every level and sit outside the approval chain.":"ليست على خط التدرج. تخدم كل المستويات وتقف خارج سلسلة الموافقات.","Not on the line; outside the approval chain.":"ليست على خط التدرج؛ خارج سلسلة الموافقات.","Letter to issue":"خطاب للإصدار","Screens: Supervisor":"شاشات: مشرف","Screens: Operations Manager":"شاشات: مدير عمليات","Screens: Site Manager":"شاشات: مدير موقع","Screens: Director":"شاشات: مدير عام","Who sees":"من يرى","Comm.":"العمولة","HR":"الموارد البشرية","IT":"الدعم الفني","You":"أنت","Account Manager / Supervisor":"مدير حسابات / مشرف","Screens: Account Manager / Supervisor":"شاشات: مدير حسابات / مشرف","The demo\u2019s Account Manager / Supervisor screens":"شاشات مدير حسابات / مشرف في العرض","The line runs bottom to top: Employee, Team Leader, Account Manager / Supervisor, Operations Manager, Senior Manager, Site Manager, Director, Owner. HR, IT and Admin are support functions, grouped after it. Rename, reorder, remove or add, so it matches the real structure. Saved on this device only.":"خط التدرج من الأسفل إلى الأعلى: موظف، قائد فريق، مدير حسابات / مشرف، مدير عمليات، مدير أول، مدير موقع، مدير عام، المالك. الموارد البشرية والدعم الفني والمسؤول وظائف مساندة، مجمّعة بعده. أعد التسمية أو الترتيب أو الحذف أو أضف وظيفة، ليطابق الهيكل الحقيقي. يُحفظ على هذا الجهاز فقط.","The demo’s Supervisor screens":"شاشات مشرف في العرض","The demo’s Operations Manager screens":"شاشات مدير عمليات في العرض","The demo’s Site Manager screens":"شاشات مدير موقع في العرض","The demo’s Director screens":"شاشات مدير عام في العرض"});
 const AR_RULES3=[
 [/^Approvals \((\d+)\)$/, function(m){return 'الموافقات ('+m[1]+')'}],
 [/^Requests \((\d+)\)$/, function(m){return 'الطلبات ('+m[1]+')'}],
@@ -1058,7 +1062,7 @@ function localize(root){
 /* every position keeps its own self-service screens as well as its work on
    other people: SELF5 is added to each manager position below */
 const SELF5=['att','leave','letters','it','me'];
-const SCOPE={emp:['home','svc','att','leave','letters','it','pay','hub','more'],
+const SCOPE={emp:['home','svc','att','leave','letters','it','pay','hub','more'],sv:['tl','ap','perf','cs','ss'].concat(SELF5),stm:['ow','ope','orq','otk','orp','cs','ss'].concat(SELF5),dr:['ow','ope','orq','otk','orp','cs','ss'].concat(SELF5),
 tl:['tl','ap','perf','cs','ss'].concat(SELF5),om:['od','ot','oa','cs','ss'].concat(SELF5),sm:['sd','so','sa','cs','ss'].concat(SELF5),
 am:['mo','mc','mr','cs','ss'].concat(SELF5),hr:['hd','hr','he','cs','ss'].concat(SELF5),it:['id','tk','as','cs','ss'].concat(SELF5),ad:['ac','pm','rp','cs','ss'].concat(SELF5),
 ow:['ow','ope','orq','otk','orp','cs','ss'].concat(SELF5)};
@@ -1066,8 +1070,8 @@ ow:['ow','ope','orq','otk','orp','cs','ss'].concat(SELF5)};
 Object.keys(SCOPE).forEach(function(k){if(SCOPE[k].indexOf('ann')<0)SCOPE[k].push('ann')});
 SCOPE.ad.push('set');SCOPE.ow.push('set');
 const DENY_MSG='You are not authorized to view this data';
-const ROLE_LABEL={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Mgr',am:'Account Mgr',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
-const ROLE_FULL={emp:'Employee',tl:'Team Leader',om:'Operations Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
+const ROLE_LABEL={emp:'Employee',tl:'Team Leader',am:'Account Mgr / Supervisor',sv:'Supervisor',om:'Ops Manager',sm:'Senior Mgr',stm:'Site Manager',dr:'Director',ow:'Owner',hr:'HR',it:'IT',ad:'Admin'};
+const ROLE_FULL={emp:'Employee',tl:'Team Leader',am:'Account Manager / Supervisor',sv:'Supervisor',om:'Operations Manager',sm:'Senior Manager',stm:'Site Manager',dr:'Director',ow:'Owner',hr:'HR',it:'IT',ad:'Admin'};
 const TABNAME={ann:'Announcements',set:'Settings',home:'Home',svc:'Services',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',pay:'Pay',hub:'Hub',more:'More',tl:'Team',ap:'Approvals',perf:'KPIs',cs:'Commission',ss:'Pay scheme',hd:'HR dashboard',hr:'HR requests',he:'Employees',id:'Support desk',tk:'Tickets',as:'Assets',od:'Ops overview',ot:'Teams',oa:'Escalations',ac:'Access',pm:'Who sees what',sd:'Overview',so:'Portfolios',sa:'Approvals',mo:'Overview',mc:'Clients',mr:'Requests'};
 const canOpen=(t,role)=>{const r=role||S.role;if(!t)return false;if(r==='none')return t==='ns';return (SCOPE[r]||[]).indexOf(t)>-1};
 const DKEY='ess-denied-v1';
@@ -1311,13 +1315,13 @@ S.others[0].at='Yesterday, 4:12 PM';S.others[1].at='Yesterday, 9:30 AM';S.others
 const TEAM=[{n:'Ahmed Mohamed Ali',kpi:92,me:1},{n:'Sara Hassan',s:'present',i:'08:52',kpi:96},{n:'Omar Khaled',s:'late',i:'09:22',kpi:84},{n:'Mona Adel',s:'leave',kpi:90},{n:'Youssef Nabil',s:'absent',kpi:78},{n:'Nour Ibrahim',s:'present',i:'08:41',kpi:88},{n:'Hana Samir',s:'present',i:'08:58',kpi:94},{n:'Karim Fathy',s:'none',kpi:81}];
 const team=()=>TEAM.map(a=>a.me?{...a,s:S.inT?(S.inT>'09:10'?'late':'present'):'none',i:S.inT}:a);
 const np=()=>S.others.filter(r=>r.status==='pending').length+S.leaves.filter(l=>l.status==='pending').length;
-const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const TLTABS=()=>[['tl','Team'],['ap','Approvals'+(np()?' ('+np()+')':'')],['perf','KPIs'],['cs','Comm.'],['ss','Pay'],['me','Me']];
 function tlTeam(){const t=team(),c=k=>t.filter(a=>a.s===k).length,n=np(),cov=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today · ${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="row"><div class="stat"><b>${c('present')+c('late')}</b><br><span>In, of ${t.length}</span><div class="bar"><i style="width:${cov}%"></i></div></div><div class="stat"><b>${c('late')}</b><br><span>Late</span></div><div class="stat"><b>${c('absent')+c('leave')}</b><br><span>Absent / leave</span></div></div>${n?`<button class="btn" style="margin-top:14px" onclick="go('ap')">${n} request${n>1?'s':''} waiting for approval</button>`:''}<h2>My team</h2><div class="list">${t.map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):''}</small></div>${chip(a.s)}</div>`).join('')}</div>`}
 function tlApprovals(){return inboxView('tl')}
 S.hrLetters=[{n:'Sara Hassan',type:'Salary certificate',to:'Example Bank',date:TODAY,status:'pending',at:'Today, 8:20 AM'},{n:'Omar Khaled',type:'Letter to embassy',to:'Embassy of Italy',date:TODAY,status:'pending',at:'Yesterday, 3:45 PM'}];
 const nl=()=>S.hrLetters.filter(r=>r.status==='pending').length+S.letters.filter(l=>l.status==='pending').length;
-const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const HRTABS=()=>[['hd','Dashboard'],['hr','Requests'+(nl()?' ('+nl()+')':'')],['he','Employees'],['cs','Comm.'],['ss','Pay'],['me','Me']];
 function hrDash(){const t=team(),c=k=>t.filter(a=>a.s===k).length,rate=Math.round((c('present')+c('late'))/t.length*100);
 return `<h2>Today</h2><div class="row"><div class="stat"><b>${t.length}</b><br><span>Employees (demo team)</span></div><div class="stat"><b>${rate}%</b><br><span>Attendance rate</span><div class="bar"><i style="width:${rate}%"></i></div></div></div><div class="row"><div class="stat"><b>${nl()}</b><br><span>Letters to issue</span></div><div class="stat"><b>${np()}</b><br><span>Leaves awaiting approval</span></div><div class="stat"><b>${c('late')}</b><br><span>Late today</span></div></div><h2>Needs attention</h2><div class="list">${t.filter(a=>a.s==='absent'||a.s==='late').map(a=>`<div class="item"><div class="t">${a.n}<small>${a.i?'Checked in '+fmt(a.i):'No check-in'}</small></div>${chip(a.s)}</div>`).join('')||'<div class="empty">Nothing to flag today</div>'}</div>`}
 function hrReq(){return inboxView('hr')}
@@ -1443,7 +1447,7 @@ setInterval(()=>{sim();if(S.role==='emp'&&S.tab==='pay'){softView(pay)}},4000);
 S.itTickets=[{n:'Omar Khaled',t:'Hardware',p:'Urgent',d:'Headset has no sound',status:'open'},{n:'Sara Hassan',t:'Access / Account',p:'Normal',d:'CRM password reset needed',status:'open'},{n:'Hana Samir',t:'Network',p:'Normal',d:'VPN disconnects every hour',status:'progress'}];
 const tks=()=>[...S.itTickets.map((x,i)=>({...x,src:'o',i})),...S.tickets.map((x,i)=>({...x,n:emp.name,src:'m',i}))];
 const nt=()=>tks().filter(x=>x.status!=='resolved').length;
-const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const ITTABS=()=>[['id','Dashboard'],['tk','Tickets'+(nt()?' ('+nt()+')':'')],['as','Assets'],['cs','Comm.'],['ss','Pay'],['me','Me']];
 const pchip=p=>`<span class="chip ${p==='Urgent'?'c-bad':p==='Low'?'c-info':'c-warn'}">${p}</span>`;
 function itForm(){return `<h2>Report an IT issue</h2><div class="form"><label>Category</label><select id="tc">${['Hardware','Software','Network','Access / Account','Other'].map(t=>`<option>${t}</option>`).join('')}</select><label>Priority</label><select id="tp"><option>Normal</option><option>Urgent</option><option>Low</option></select><label>What happened?</label><textarea id="td" rows="3"></textarea><button class="btn" onclick="reqTicket()">Submit ticket</button></div><h2>My tickets</h2><div class="list">${S.tickets.slice().reverse().map(x=>`<div class="item"><div class="t">${esc(x.t)} · ${esc(x.p)}<small>${esc(x.d)}</small></div>${stChip(x.status)}</div>`).join('')||'<div class="empty">No tickets yet</div>'}</div>`}
 function reqTicket(){const d=document.getElementById('td').value.trim();if(!d)return toast('Describe the issue first');S.tickets.push({t:document.getElementById('tc').value,p:document.getElementById('tp').value,d,date:TODAY,status:'open'});save();toast('Ticket sent to IT');cheer();draw()}
@@ -1479,17 +1483,31 @@ return `<h2>Live operations</h2><div class="row"><div class="stat"><span>Collect
 function omTeams(){const d=omData().sort((a,b)=>b.pace-a.pace);return `<h2>Teams · ${now.toLocaleDateString(L,{month:'long'})}</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.tl}<small>${x.pres}/${x.size} present · avg KPI ${x.kpi}% · ${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each team with where it should be by today’s date.</p>`}
 S.omReq=[{n:'Karim Adel',t:'Overtime',d:'Friday shift, 6 agents, 4 hours',status:'pending',at:'Today, 7:55 AM'},{n:'Dina Samir',t:'Long leave',d:'Hana Salem, 7 days',status:'pending',at:'Yesterday, 5:20 PM'},{n:'Rania Ali',t:'Headcount',d:'2 extra agents for month end',status:'pending',at:'Monday, 10:40 AM'}];
 const no=()=>S.omReq.filter(r=>r.status==='pending').length;
-const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const OMTABS=()=>[['od','Overview'],['ot','Teams'],['oa','Approvals'+(no()?' ('+no()+')':'')],['cs','Comm.'],['ss','Pay'],['me','Me']];
 function omApprovals(){return inboxView('om')}
 setInterval(()=>{if(Math.random()<.6){const v=Math.round(200+Math.random()*900);OM.today+=v;OM.extra+=v}OM.contact=clamp(OM.contact+(Math.random()-.5)*.2,30,40);OM.onCall=Math.round(clamp(OM.onCall+(Math.random()-.5)*3,28,42));if(S.role==='om'&&S.tab==='od'){softView(omDash)}},4000);
 const ROLES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT'};
 /* ---- positions ----
-   The demo ships nine. Whoever runs it can add, rename, reorder and remove
+   The demo ships twelve. Whoever runs it can add, rename, reorder and remove
    them from inside the app; that is saved on the device only, so a fresh copy
-   of the file still opens with the nine. A position's "base" is what decides
+   of the file still opens with the twelve. A position's "base" is what decides
    which screens it can reach, and a new one starts with none. */
-const BASES={emp:'Employee',tl:'Team Leader',om:'Ops Manager',sm:'Senior Manager',am:'Account Manager',hr:'HR',it:'IT',ad:'Admin',ow:'Owner'};
-const DEFPOS=[{id:'emp',name:'Employee',base:'emp'},{id:'tl',name:'Team Leader',base:'tl'},{id:'om',name:'Ops Manager',base:'om'},{id:'sm',name:'Senior Manager',base:'sm'},{id:'am',name:'Account Manager',base:'am'},{id:'hr',name:'HR',base:'hr'},{id:'it',name:'IT',base:'it'},{id:'ad',name:'Admin',base:'ad'},{id:'ow',name:'Owner',base:'ow'}];
+/* The line runs bottom to top; HR, IT and Admin are support functions and sit
+   after it. Each base is a set of screens, so two positions can share one. */
+const BASES={emp:'Employee',tl:'Team Leader',am:'Account Manager / Supervisor',sv:'Supervisor',om:'Operations Manager',sm:'Senior Manager',stm:'Site Manager',dr:'Director',ow:'Owner',hr:'HR',it:'IT',ad:'Admin'};
+const BASE_LEVEL={emp:1,tl:2,am:3,sv:3,om:4,sm:5,stm:6,dr:7,ow:8,hr:0,it:0,ad:0};
+const DEFPOS=[
+{id:'emp',name:'Employee',base:'emp'},
+{id:'tl',name:'Team Leader',base:'tl'},
+{id:'am',name:'Account Manager / Supervisor',base:'am'},
+{id:'om',name:'Operations Manager',base:'om'},
+{id:'sm',name:'Senior Manager',base:'sm'},
+{id:'stm',name:'Site Manager',base:'stm'},
+{id:'dr',name:'Director',base:'dr'},
+{id:'ow',name:'Owner',base:'ow'},
+{id:'hr',name:'HR',base:'hr'},
+{id:'it',name:'IT',base:'it'},
+{id:'ad',name:'Admin',base:'ad'}];
 const POSKEY='ess-positions-v1';
 let POS=(function(){try{const a=JSON.parse(localStorage.getItem(POSKEY)||'null');if(Array.isArray(a)){const seen={},out=[];a.forEach(function(p){if(!p||typeof p.id!=='string'||typeof p.name!=='string'||!p.name.trim()||!BASES[p.base]||seen[p.id])return;seen[p.id]=1;out.push({id:p.id,name:p.name.trim().slice(0,32),base:p.base})});if(out.length){const ad=out.filter(function(p){return p.id==='ad'})[0];if(ad){ad.base='ad';ad.name='Admin'}else out.push({id:'ad',name:'Admin',base:'ad'});return out}}}catch(e){}return DEFPOS.map(function(p){return {id:p.id,name:p.name,base:p.base}})}());
 const savePos=function(){try{localStorage.setItem(POSKEY,JSON.stringify(POS))}catch(e){}};
@@ -1499,14 +1517,14 @@ const baseOf=function(id){const p=posOf(id);return p?p.base:(BASES[id]?id:'none'
 const curPos=function(){return posOf(S.pos)||POS.filter(function(p){return p.base===S.role})[0]||POS[0]||{id:'emp',name:'Employee',base:'emp'}};
 const roleName=function(r){return posName(r)||ROLE_FULL[r]||r||''};
 const roleTabs=function(){return {emp:TABS,tl:TLTABS(),om:OMTABS(),hr:HRTABS(),it:ITTABS(),ad:ADTABS(),sm:SMTABS(),am:AMTABS(),ow:OWTABS()}};
-const FIRST={emp:'home',tl:'tl',om:'od',sm:'sd',am:'mo',hr:'hd',it:'id',ad:'ac',ow:'ow',none:'ns'};
+const FIRST={emp:'home',tl:'tl',am:'mo',sv:'tl',om:'od',sm:'sd',stm:'ow',dr:'ow',ow:'ow',hr:'hd',it:'id',ad:'ac',none:'ns'};
 let ME={ready:false,id:null,name:'',admin:false,role:null,U:null,DB:null,staff:[],names:{}};
 Object.assign(ICON,{ac:ICON.tl,pm:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M9.5 10v10M15 10v10"/>',
 me:'<circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c0-4.2 3.3-6.6 7.4-6.6s7.4 2.4 7.4 6.6"/>',
 ow:'<path d="M12 3l9 5v2H3V8zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
 ope:ICON.tl,orq:ICON.letters,otk:ICON.tk,orp:ICON.perf});
 const gate=()=>!ME.ready?'<div class="empty">Loading…</div>':(!ME.admin&&!ME.role)?'<h2>No access yet</h2><p class="note">Your account has not been given a position in this app. Ask the app admin to add you.</p>':null;
-const ADTABS=()=>[['ac','Access'],['set','Settings'],['pm','Who sees what'],['rp','Positions'],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const ADTABS=()=>[['ac','Access'],['set','Settings'],['pm','Who sees'],['rp','Positions'],['cs','Comm.'],['ss','Pay'],['me','Me']];
 function refresh(){const a=document.activeElement;if(a&&a.id==='acq')return;draw()}
 function syncPos(){
  let p=posOf(S.pos);
@@ -1533,14 +1551,18 @@ function posBaseTxt(p){
  return 'Screens: '+BASES[p.base];
 }
 function posView(){
- const rows=POS.map(function(p){
+ const line=POS.filter(function(p){return (BASE_LEVEL[p.base]||0)>0});
+ const staff=POS.filter(function(p){return (BASE_LEVEL[p.base]||0)===0});
+ const sep='<div class="item pmsep"><div class="t"><b>Support functions</b><small>Not on the line. They serve every level and sit outside the approval chain.</small></div></div>';
+ const rows=(line.concat([null]).concat(staff)).map(function(p){
+  if(!p)return sep;
   const lock=p.id==='ad';
   const nm=lock?'<div class="t" style="flex:1 0 100%"><b>'+esc(p.name)+'</b><small>Built into the demo. Not editable.</small></div>'
-   :'<div class="t" style="flex:1 0 100%"><input value="'+esc(p.name)+'" maxlength="32" aria-label="Position name" onchange="posRename(\''+esc(p.id)+'\',this.value)"><small>'+esc(posBaseTxt(p))+'</small></div>';
+   :'<div class="t" style="flex:1 0 100%"><input value="'+esc(LANG()==='ar'?(arOf(p.name)||p.name):p.name)+'" maxlength="32" aria-label="Position name" onchange="posRename(\''+esc(p.id)+'\',this.value)"><small>'+esc(posBaseTxt(p))+'</small></div>';
   const act=lock?'':'<div class="act"><button class="chip" style="border:0;cursor:pointer;font-family:inherit;background:var(--line)" onclick="posMove(\''+esc(p.id)+'\',-1)" aria-label="Move up">\u2191</button><button class="chip" style="border:0;cursor:pointer;font-family:inherit;background:var(--line)" onclick="posMove(\''+esc(p.id)+'\',1)" aria-label="Move down">\u2193</button><button class="chip c-bad" style="border:0;cursor:pointer;font-family:inherit" onclick="posDelAsk(\''+esc(p.id)+'\')">Remove</button></div>';
   return '<div class="item" style="flex-wrap:wrap">'+nm+act+'</div>';
  });
- return '<h2>Positions</h2><p class="note">This is the structure the demo shows. Rename a position, move it up or down, remove one, or add your own, so it matches the real structure. Saved on this device only: the file everyone else opens still has the nine.</p><div class="list">'+rows.join('')+'</div><button class="row2" style="margin-top:14px" onclick="posAdd()"><span>+ Add a position</span></button><button class="row2" onclick="posResetAsk()"><span>Reset to the nine shipped positions</span></button>';
+ return '<h2>Positions</h2><p class="note">The line runs bottom to top: Employee, Team Leader, Account Manager / Supervisor, Operations Manager, Senior Manager, Site Manager, Director, Owner. HR, IT and Admin are support functions, grouped after it. Rename, reorder, remove or add, so it matches the real structure. Saved on this device only.</p><div class="list">'+rows.join('')+'</div><button class="row2" style="margin-top:14px" onclick="posAdd()"><span>+ Add a position</span></button><button class="row2" onclick="posResetAsk()"><span>Reset to the shipped positions</span></button>';
 }
 function posAdd(){
  const seen={},opts=[];
@@ -1589,14 +1611,14 @@ function posDel(id){
  draw();toast('Position removed');
 }
 function posResetAsk(){
- document.getElementById('modal').innerHTML='<div class="sheet"><b>Reset to the nine shipped positions?</b><p class="note">Your added positions and renames go away, and the nine come back in their original order. Nothing else in the demo changes.</p><button class="btn" style="margin-top:16px" onclick="posReset()">Reset</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>';
+ document.getElementById('modal').innerHTML='<div class="sheet"><b>Reset to the shipped positions?</b><p class="note">Your added positions and renames go away, and the twelve come back in their original order. Nothing else in the demo changes.</p><button class="btn" style="margin-top:16px" onclick="posReset()">Reset</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>';
  document.getElementById('modal').classList.add('show');
 }
 function posReset(){
  try{localStorage.removeItem(POSKEY)}catch(e){}
  POS=DEFPOS.map(function(p){return {id:p.id,name:p.name,base:p.base}});
  if(!posOf(S.pos)){S.pos='emp';S.role='emp';S.tab='home';S.deny=null}
- closeM();draw();toast('Back to the nine shipped positions');
+ closeM();draw();toast('Back to the twelve shipped positions');
 }
 function asgHtml(){return ME.staff.map(x=>`<div class="item"><div class="t">${esc(ME.names[x.id]||'Loading…')}<small>${esc(posName(x.role))}</small></div><div class="act"><button class="c-bad" onclick="acDel('${esc(x.id)}')">Remove</button></div></div>`).join('')||'<div class="empty">Nobody assigned yet</div>'}
 function acView(){return `<h2>People and positions</h2><p class="note">Each person opens the app straight into their own position. Anyone who is not listed sees no access.</p><button class="row2" onclick="go('rp')"><span>The positions themselves</span><i>›</i></button><div class="form"><label>Find a person</label><input id="acq" placeholder="Type a name" oninput="acSearch(this.value)"><div id="res"></div></div><h2>Assigned</h2><div class="list" id="asg">${asgHtml()}</div>`+denyLog()}
@@ -1622,7 +1644,7 @@ return `<h2>Business overview · ${now.toLocaleDateString(L,{month:'long'})}</h2
 function smOps(){const p=smData().sort((a,b)=>b.pace-a.pace);return `<h2>Portfolios</h2><div class="list">${p.map(x=>`<div class="item"><div class="t">${x.n}<small>Ops manager ${x.om} · ${x.pres}/${x.size} present · KPI ${x.kpi}% · attrition ${x.attr.toFixed(1)}%</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each portfolio with where it should be by today’s date.</p>`}
 S.smReq=[{n:'Hossam',t:'Budget',d:'Month-end overtime, 18K over budget',status:'pending',at:'Today, 8:05 AM'},{n:'Waleed',t:'Headcount',d:'Replace 4 leavers in Early stage',status:'pending',at:'Yesterday, 1:30 PM'},{n:'Nadia (HR)',t:'Policy',d:'Update the commission scheme from next month',status:'pending',at:'Monday, 9:15 AM'}];
 const ns=()=>S.smReq.filter(r=>r.status==='pending').length;
-const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const SMTABS=()=>[['sd','Overview'],['so','Portfolios'],['sa','Approvals'+(ns()?' ('+ns()+')':'')],['cs','Comm.'],['ss','Pay'],['me','Me']];
 function smApprovals(){return inboxView('sm')}
 Object.assign(ICON,{hub:'<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>'});
 const CATS=['All','Benefits & Offers','Events','HR Tools','Recognition'];
@@ -1652,15 +1674,16 @@ function toggleTheme(){const r=document.documentElement,d=r.dataset.theme==='dar
 const TITLES={ann:'Announcements',set:'Settings',att:'Attendance',leave:'Leave',letters:'HR letters',it:'IT help',svc:'Services',more:'More',hub:'Hub',pay:'Pay',cs:'Commission',ss:'Pay scheme',rp:'Positions',pm:'Who sees what',me:'Me',ow:'Overview',ope:'People',orq:'Requests',otk:'Tickets',orp:'Reports',ns:'Position'};
 function chrome(){const h=['home','tl','od','sd','mo','hd','id','ac'].includes(S.tab),q=document.querySelector('.hi'),t=document.getElementById('tt');q.style.display=h?'':'none';t.style.display=h?'none':'';t.textContent=TITLES[S.tab]||(([...TLTABS(),...OMTABS(),...SMTABS(),...AMTABS(),...HRTABS(),...ITTABS(),...ADTABS(),...OWTABS()].find(x=>x[0]===S.tab)||[])[1]||'').replace(/ \(\d+\)$/,'')}
 const SCH=[
-{r:'emp',p:'Agent',job:'Call Center Advisor',g:'G2',lo:900,hi:1200,car:.15,cola:.1,extra:[],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:300,rep:'Team Leader',mob:20,tax:.10},
-{r:'emp',p:'Senior Agent',job:'Senior Call Center Advisor',g:'G3',lo:1200,hi:1550,car:.15,cola:.1,extra:[['Mentoring allowance',120]],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:500,rep:'Team Leader',mob:20,tax:.11},
-{r:'tl',p:'Team Leader',job:'Collections Team Leader',g:'G4',lo:1800,hi:2400,car:.2,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Team achievement bonus, up to USD 900 by team pace',vx:600,rep:'Operations Manager',mob:0,tax:.12},
-{r:'om',p:'Operations Manager',job:'Operations Manager',g:'G6',lo:3200,hi:4300,car:800,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Portfolio bonus, up to 25% of basic by pace',vx:800,rep:'Senior Manager',mob:0,tax:.15},
-{r:'am',p:'Account Manager',job:'Client Account Manager',g:'G6',lo:3000,hi:4000,car:800,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Account performance bonus, up to 25% of basic by client SLA',vx:700,rep:'Senior Manager',mob:0,tax:.14},
-{r:'sm',p:'Senior Manager',job:'Senior Operations Manager',g:'G7',lo:5200,hi:7000,car:1200,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Annual bonus, up to 2 times monthly basic',vx:1000,rep:'Director',mob:0,tax:.18},
-{r:'hr',p:'HR Specialist',job:'HR Specialist',g:'G3',lo:1500,hi:2100,car:.15,cola:.1,extra:[],ot:'Not eligible',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'HR Manager',mob:0,tax:.11},
-{r:'it',p:'IT Support Engineer',job:'IT Support Engineer',g:'G4',lo:1800,hi:2500,car:.15,cola:.1,extra:[['On-call allowance',150]],ot:'Eligible for on-call work',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'IT Manager',mob:0,tax:.12}];
-function ssBody(){const all=S.role==='hr'||S.role==='ad'||S.role==='ow',list=all?SCH:SCH.filter(x=>x.r===S.role),cur=list.find(x=>x.p===S.ps)||list[0],b=Math.round((cur.lo+cur.hi)/2),car=cur.car<=1?b*cur.car:cur.car,cola=b*cur.cola,ex=cur.extra.reduce((a,e)=>a+e[1],0),kv=b*cur.kpi*.85,gross=b+car+cola+ex+kv+cur.vx,si=Math.min(b*.11,300),tax=(gross-si)*cur.tax,mf=gross*.0005,net=gross-si-tax-cur.mob-mf;
+{id:'emp',r:'emp',p:'Employee',job:'Call Center Advisor',g:'G2',lo:900,hi:1200,car:.15,cola:.1,extra:[],ot:'Eligible, paid per hour',kpi:.4,vr:'Commission by collection band, USD 100 to 1,600',vx:300,rep:'Team Leader',mob:20,tax:.10},
+{id:'tl',r:'tl',p:'Team Leader',job:'Collections Team Leader',g:'G4',lo:1800,hi:2400,car:.2,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Team achievement bonus, up to USD 900 by team pace',vx:600,rep:'Operations Manager',mob:0,tax:.12},
+{id:'am',r:'am',p:'Account Manager / Supervisor',job:'Client Account Manager',g:'G6',lo:3000,hi:4000,car:800,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Account performance bonus, up to 25% of basic by client SLA',vx:700,rep:'Operations Manager',mob:0,tax:.14},
+{id:'om',r:'om',p:'Operations Manager',job:'Operations Manager',g:'G6',lo:3200,hi:4300,car:800,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Portfolio bonus, up to 25% of basic by pace',vx:800,rep:'Senior Manager',mob:0,tax:.15},
+{id:'sm',r:'sm',p:'Senior Manager',job:'Senior Operations Manager',g:'G7',lo:5200,hi:7000,car:1200,cola:.1,extra:[],ot:'Not eligible',kpi:.5,vr:'Annual bonus, up to 2 times monthly basic',vx:1000,rep:'Site Manager',mob:0,tax:.18},
+{id:'stm',r:'stm',p:'Site Manager',job:'Site Manager',g:'G8',lo:7500,hi:9500,car:1500,cola:.1,extra:[],ot:'Not eligible',kpi:.4,vr:'Annual bonus, up to 2.5 times monthly basic',vx:1400,rep:'Director',mob:0,tax:.20},
+{id:'dr',r:'dr',p:'Director',job:'Director',g:'G9',lo:10000,hi:13000,car:2000,cola:.1,extra:[],ot:'Not eligible',kpi:.4,vr:'Annual bonus, up to 3 times monthly basic',vx:1800,rep:'Owner',mob:0,tax:.22},
+{id:'hr',r:'hr',p:'HR Specialist',job:'HR Specialist',g:'G3',lo:1500,hi:2100,car:.15,cola:.1,extra:[],ot:'Not eligible',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'HR Manager',mob:0,tax:.11},
+{id:'it',r:'it',p:'IT Support Engineer',job:'IT Support Engineer',g:'G4',lo:1800,hi:2500,car:.15,cola:.1,extra:[['On-call allowance',150]],ot:'Eligible for on-call work',kpi:.3,vr:'No commission, KPI variable only',vx:0,rep:'IT Manager',mob:0,tax:.12}];
+function ssBody(){const all=S.role==='hr'||S.role==='ad'||S.role==='ow',list=all?SCH:(SCH.filter(x=>x.id===curPos().id).length?SCH.filter(x=>x.id===curPos().id) :(SCH.filter(x=>x.r===S.role).length?SCH.filter(x=>x.r===S.role):SCH.filter(x=>x.r==='am'))),cur=list.find(x=>x.p===S.ps)||list[0],b=Math.round((cur.lo+cur.hi)/2),car=cur.car<=1?b*cur.car:cur.car,cola=b*cur.cola,ex=cur.extra.reduce((a,e)=>a+e[1],0),kv=b*cur.kpi*.85,gross=b+car+cola+ex+kv+cur.vx,si=Math.min(b*.11,300),tax=(gross-si)*cur.tax,mf=gross*.0005,net=gross-si-tax-cur.mob-mf;
 return (list.length>1?`<div class="chips" style="margin-top:12px">${list.map(x=>`<button class="${x.p===cur.p?'on':''}" onclick="S.ps='${x.p}';draw()">${x.p}</button>`).join('')}</div>`:'')+
 `<section class="status" style="margin-top:12px"><div class="sh"><b>${cur.p}</b><span class="chip c-info">${cur.g}</span></div><div class="two"><div><b class="n">${n0(cur.lo)} \u2013 ${n0(cur.hi)}</b><small>${CUR} basic range per month</small></div><div><b class="n r">${cur.rep}</b><small>Reports to</small></div></div></section>
 <h2>Fixed pay</h2><div class="list">${rr('Basic salary',CUR+' '+n0(cur.lo)+' \u2013 '+n0(cur.hi))}${rr('Car allowance',cur.car<=1?Math.round(cur.car*100)+'% of basic':CUR+' '+n0(cur.car))}${rr('Cost of living (COLA)',Math.round(cur.cola*100)+'% of basic')}${cur.extra.map(e=>rr(e[0],CUR+' '+n0(e[1]))).join('')}${rr('Overtime',cur.ot)}</div>
@@ -1675,7 +1698,7 @@ function amData(){const ex=expPct();return ACC.map(a=>({...a,coll:Math.round(a.t
 const slaChip=ok=>ok?'<span class="chip c-ok">SLA met</span>':'<span class="chip c-bad">SLA at risk</span>';
 S.amReq=[{n:'Retail Bank B',t:'Campaign',d:'Extend the settlement campaign by one week',status:'pending',at:'Today, 8:40 AM'},{n:'Telecom D',t:'Staffing',d:'Add 3 agents for month end',status:'pending',at:'Yesterday, 2:10 PM'},{n:'Fintech C',t:'Script change',d:'New opening script from the client, from Monday',status:'pending',at:'Monday, 11:50 AM'}];
 const na=()=>S.amReq.filter(r=>r.status==='pending').length;
-const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Commission'],['ss','Pay scheme'],['me','Me']];
+const AMTABS=()=>[['mo','Overview'],['mc','Clients'],['mr','Requests'+(na()?' ('+na()+')':'')],['cs','Comm.'],['ss','Pay'],['me','Me']];
 function amDash(){const d=amData(),tg=d.reduce((a,x)=>a+x.tgt,0),co=d.reduce((a,x)=>a+x.coll,0),met=d.filter(x=>x.sla).length,iss=d.reduce((a,x)=>a+x.issues,0),att=d.filter(x=>!x.sla||x.pace<95||x.issues>0);
 return `<h2>My accounts</h2><div class="row"><div class="stat"><span>Clients</span><br><b>${d.length}</b></div><div class="stat"><span>SLA met</span><br><b>${met}/${d.length}</b></div><div class="stat"><span>Open issues</span><br><b>${iss}</b></div></div><div class="row" style="margin-top:12px"><div class="stat"><span>Collected so far</span><br><b>${n0(co/1000)}K</b> <span>of ${n0(tg/1000)}K ${CUR}</span><div class="bar"><i style="width:${Math.min(100,co/tg*100)}%"></i></div></div></div><h2>Needs attention</h2><div class="list">${att.map(x=>`<div class="item"><div class="t">${x.n}<small>${!x.sla?'Contact or promise to pay below target':'Pace '+Math.round(x.pace)+'% of plan'}${x.issues?' \u00b7 '+x.issues+' open issue'+(x.issues>1?'s':''):''}</small></div>${slaChip(x.sla)}</div>`).join('')||'<div class="empty">All accounts healthy</div>'}</div>`}
 function amClients(){const d=amData().sort((a,b)=>b.pace-a.pace);return `<h2>Client accounts</h2><div class="list">${d.map(x=>`<div class="item"><div class="t">${x.n}<small>${x.port} \u00b7 ${x.agents} agents \u00b7 contact ${x.cr.toFixed(1)}% (target ${x.crT}%) \u00b7 promise to pay ${x.ptp}% (target ${x.ptpT}%) \u00b7 review in ${x.next} days</small><div class="bar"><i style="width:${Math.min(100,x.coll/x.tgt*100)}%"></i></div><small>${CUR} ${n0(x.coll/1000)}K of ${n0(x.tgt/1000)}K</small></div>${paceChip(x.pace)}</div>`).join('')}</div><p class="note">Pace compares each client with where it should be by today\u2019s date.</p>`}
@@ -1715,6 +1738,13 @@ document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='
    HR's letter requests, an operations manager's escalations. Each row carries
    only what the decision needs, who asked, what for, when, and the one fact
    that settles it, so the approver never reads the person's whole record. */
+/* The ladder, bottom to top. A request goes to the position one level up, so
+   the chain follows the structure instead of a fixed role. HR, IT and Admin are
+   support functions with no level, and they never sit in the approval chain. */
+function nextUp(lvl){
+ for(let L=(lvl||0)+1;L<=8;L++){const p=POS.filter(function(x){return BASE_LEVEL[x.base]===L})[0];if(p)return p.id}
+ return 'ow';
+}
 function inboxFor(role){
  const out=[];
  const add=function(o){out.push(o)};
@@ -1728,13 +1758,19 @@ function inboxFor(role){
    fact:fd(l.from)+' \u2013 '+fd(l.to)+' \u00b7 '+l.days+' day'+(l.days>1?'s':'')+' \u00b7 '+left+' annual left',
    when:l.at||'today'};
  };
- if(role==='tl'){
+ /* the demo's people all sit on the first rung, so their requests go to whoever
+    is directly above them on the ladder */
+ const owner=(role&&posOf(role))?role:curPos().id;
+ if(nextUp(1)===owner){
   S.others.forEach(function(l,i){if(l.status==='pending')add(leaveRow(l,i,'o',l.n))});
   S.leaves.forEach(function(l,i){if(l.status==='pending')add(leaveRow(l,i,'m',emp.name))});
- }
- if(role==='hr'){
   S.hrLetters.forEach(function(l,i){if(l.status==='pending')add({src:'h',i:i,who:l.n,kind:'Letter',what:l.type,fact:'addressed to '+l.to,when:l.at||'today'})});
   S.letters.forEach(function(l,i){if(l.status==='pending')add({src:'l',i:i,who:emp.name,kind:'Letter',what:l.type,fact:'addressed to '+l.to,when:l.at||'today'})});
+ }
+ /* HR issues what the ladder has approved */
+ if(curPos().base==='hr'){
+  S.hrLetters.forEach(function(l,i){if(l.status==='approved')add({src:'h',i:i,who:l.n,kind:'Letter to issue',what:l.type,fact:'addressed to '+l.to,when:l.at||'today'})});
+  S.letters.forEach(function(l,i){if(l.status==='approved')add({src:'l',i:i,who:emp.name,kind:'Letter to issue',what:l.type,fact:'addressed to '+l.to,when:l.at||'today'})});
  }
  const plain=function(arr,src){arr.forEach(function(r,i){if(r.status==='pending')add({src:src,i:i,who:r.n,kind:r.t,what:r.d,fact:'',when:r.at||'today'})})};
  if(role==='om')plain(S.omReq,'om');
@@ -1760,7 +1796,7 @@ function inboxView(role){
  }).join('')+'</div>';
 }
 function itemOf(src,i){
- const all=inboxFor(S.role);
+ const all=inboxFor(S.pos);
  for(let k=0;k<all.length;k++)if(all[k].src===src&&all[k].i===i)return all[k];
  return null;
 }
@@ -1785,7 +1821,7 @@ function apvDecide(src,i,ok,why){
  const r=(map[src]||[])[i];
  if(!r)return;
  const letter=(src==='h'||src==='l');
- r.status=ok?(letter?'ready':'approved'):'rejected';
+ r.status=ok?(letter?(curPos().base==='hr'?'ready':'approved'):'approved'):'rejected';
  if(!ok&&why)r.why=why;
  save();
  toast(ok?(letter?'Letter issued':'Approved'):'Declined');
@@ -1984,16 +2020,18 @@ function accessLog(){
    Each position has its own record as well as its work on other people: a
    check-in, leave requests, HR letters, IT tickets and its own pay. This is the
    hub for them, so a team leader can do what an agent does. */
-const SELF_NAME={emp:'Ahmed Mohamed Ali',tl:'Mariam Fouad',om:'Hossam Adel',sm:'Hesham Fathy',am:'Youmna Sherif',hr:'Nadia Kamal',it:'Tarek Sobhy',ad:'Admin',ow:'Owner'};
+const SELF_NAME={emp:'Ahmed Mohamed Ali',tl:'Mariam Fouad',om:'Hossam Adel',sm:'Hesham Fathy',am:'Youmna Sherif',sv:'Rania Ali',stm:'Farah Tarek',dr:'Mahmoud Gamal',hr:'Nadia Kamal',it:'Tarek Sobhy',ad:'Admin',ow:'Owner'};
+const POS_NAME={sv:'Rania Ali',stm:'Farah Tarek',dr:'Mahmoud Gamal'};
+const POS_ID={sv:'40112',stm:'50007',dr:'50001'};
 const SELF_ID={emp:'10458',tl:'20317',om:'30144',sm:'40021',am:'30208',hr:'20556',it:'20731',ad:'10001',ow:'10000'};
 function meView(){
- const p=curPos(),name=SELF_NAME[S.role]||p.name;
+ const p=curPos(),name=POS_NAME[S.pos]||SELF_NAME[S.role]||p.name;
  const ini=name.split(' ').map(function(x){return x[0]}).slice(0,2).join('');
  const openTk=S.tickets.filter(function(x){return x.status!=='resolved'}).length;
  const payTab=S.role==='emp'?'pay':'ss';
  const b3=function(fn,ic,n,c){return '<button class="big3 '+c+'" onclick="'+fn+'"><svg viewBox="0 0 24 24">'+(ICON[ic]||ICON.pay)+'</svg><b>'+n+'</b></button>'};
  const row=function(fn,ic,n,sub){return '<button class="row2" onclick="'+fn+'"><span class="ti c1"><svg viewBox="0 0 24 24">'+(ICON[ic]||ICON.pay)+'</svg></span><span>'+n+(sub?'<small style="display:block;color:var(--mute);font-size:12px;font-weight:400">'+sub+'</small>':'')+'</span><i>\u203a</i></button>'};
- return '<section class="card prof"><span class="av big">'+ini+'</span><div><b>'+esc(name)+'</b><small>'+esc(p.name)+' \u00b7 ID '+(SELF_ID[S.role]||'')+'</small></div></section>'
+ return '<section class="card prof"><span class="av big">'+ini+'</span><div><b>'+esc(name)+'</b><small>'+esc(p.name)+' \u00b7 ID '+(POS_ID[S.pos]||SELF_ID[S.role]||'')+'</small></div></section>'
  +'<div class="three">'+b3("go('att')",'att','Attendance','c1')+b3("go('leave')",'leave','Leave','c2')+b3("go('letters')",'letters','Letters','c3')+'</div>'
  +row("go('it')",'tk','IT help',openTk?openTk+' open':'Nothing open')
  +row("go('ann')",'hub','Announcements',annsFor().length?annsFor().length+' posted':'Nothing posted')
@@ -2021,9 +2059,20 @@ function owDash(){
  +'<button class="row2" onclick="go(\'orp\')"><span>Reports</span><i>\u203a</i></button>';
 }
 function owPeople(){
- return '<h2>People</h2><p class="note">Everyone in the demo company: their position, today and their leave balance.</p><div class="list">'
- +team().map(function(a,k){const b=a.me?[TOTAL.annual-used('annual'),TOTAL.casual-used('casual')]:BAL[k];return '<div class="item"><div class="t">'+a.n+'<small>Customer Service Agent \u00b7 '+b[0]+' annual, '+b[1]+' casual left</small></div>'+chip(a.s)+'</div>'}).join('')
- +'</div>';
+ const rows=[];
+ POS.forEach(function(p){
+  if((BASE_LEVEL[p.base]||0)===0&&p===POS.filter(function(q){return (BASE_LEVEL[q.base]||0)===0})[0])
+   rows.push('<div class="item pmsep"><div class="t"><b>Support functions</b><small>Not on the line. They serve every level and sit outside the approval chain.</small></div></div>');
+  if(p.base==='emp'){
+   team().forEach(function(a,k){const b=a.me?[TOTAL.annual-used('annual'),TOTAL.casual-used('casual')]:BAL[k];
+    rows.push('<div class="item"><div class="t">'+esc(a.n)+'<small>'+esc(p.name)+' \u00b7 '+b[0]+' annual, '+b[1]+' casual left</small></div>'+chip(a.s)+'</div>')});
+   return;
+  }
+  const known=SELF_NAME[p.base]&&p.base!=='none';
+  const who=known?SELF_NAME[p.base]:PM_TXT.none;
+  rows.push('<div class="item"><div class="t">'+esc(who)+'<small>'+esc(p.name)+'</small></div>'+(p.id==='ow'?'<span class="chip c-ok">You</span>':'')+'</div>');
+ });
+ return '<h2>People</h2><p class="note">Everyone in the demo company: their position, today and their leave balance.</p><div class="list">'+rows.join('')+'</div>';
 }
 function owReq(){
  const lv=owAll(),lt=owLetters();
@@ -2060,14 +2109,17 @@ const PM_OTHERS_LEVEL={
  tl:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
  om:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
  sm:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
- am:{att:'none',leave:'none',letters:'none',it:'none',pay:'none',rec:'none',rep:'own'},
+ am:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
  hr:{att:'all',leave:'all',letters:'all',it:'none',pay:'bands',rec:'all',rep:'all'},
  it:{att:'none',leave:'none',letters:'none',it:'all',pay:'none',rec:'none',rep:'none'},
  ad:{att:'none',leave:'none',letters:'none',it:'none',pay:'bands',rec:'all',rep:'none'},
+ sv:{att:'team',leave:'team',letters:'none',it:'none',pay:'none',rec:'none',rep:'team'},
+ stm:{att:'all',leave:'all',letters:'all',it:'all',pay:'bands',rec:'all',rep:'all'},
+ dr:{att:'all',leave:'all',letters:'all',it:'all',pay:'bands',rec:'all',rep:'all'},
  ow:{att:'all',leave:'all',letters:'all',it:'all',pay:'bands',rec:'all',rep:'all'},
  none:{att:'none',leave:'none',letters:'none',it:'none',pay:'none',rec:'none',rep:'none'}};
 /* the pay a position can open for itself */
-const PM_PAY={emp:'ownpay',tl:'ownband',om:'ownband',sm:'ownband',am:'ownband',hr:'allbands',it:'ownband',ad:'allbands',ow:'allbands',none:'none'};
+const PM_PAY={emp:'ownpay',tl:'ownband',am:'ownband',sv:'ownband',om:'ownband',sm:'ownband',stm:'allbands',dr:'allbands',ow:'allbands',hr:'allbands',it:'ownband',ad:'allbands',none:'none'};
 function pmOpen(id){
  const p=posOf(id);if(!p)return;
  S.pos=p.id;S.role=p.base;S.tab=FIRST[p.base]||'ns';S.sub=null;S.cat=null;S.hm=null;S.ps=null;S.deny=null;
@@ -2083,15 +2135,21 @@ function pmTable(cols,rows){
  return '<div class="pmframe"><div class="pmwrap"><table class="pm"><thead><tr><th scope="col">Position</th>'+cols.map(function(c){return '<th scope="col">'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>';
 }
 function pmKey(items){return '<div class="pmkey">'+items.map(function(k){return '<span><i class="pmsw pm-'+(PM_CLS[k[0]]||k[0])+'"></i>'+k[1]+'</span>'}).join('')+'</div>'}
+/* the matrix follows the ladder, with the support functions after a divider */
+function pmRowsWithSep(rows,span){
+ const line=POS.filter(function(p){return (BASE_LEVEL[p.base]||0)>0}).length;
+ const sep='<tr class="pmseprow"><th scope="row" colspan="'+span+'"><b>Support functions</b><small>Not on the line; outside the approval chain.</small></th></tr>';
+ return rows.slice(0,line).join('')+sep+rows.slice(line).join('');
+}
 function pmView(){
  const selfRows=POS.map(function(p){
   const pay=PM_PAY[p.base]||'none';
   return pmTr(p,PM_SELF.map(function(c){return pmCell(c[0]==='pay'?pay:'yes')}).join(''));
- }).join('');
+ });
  const otherRows=POS.map(function(p){
   const lv=PM_OTHERS_LEVEL[p.base]||PM_OTHERS_LEVEL.none;
   return pmTr(p,PM_OTHERS.map(function(c){return pmCell(lv[c[0]]||'none')}).join(''));
- }).join('');
+ });
  return '<h2>Who sees what</h2><p class="note">Every position in the demo, what it does for itself and what it sees of other people. Tap a row to open the app as that position.</p>'
  +'<section class="status pmask"><b>Privacy, in plain words</b><ul class="privacy">'
  +'<li>No one sees another person\u2019s payslip. Each position sees its own pay only.</li>'
@@ -2100,21 +2158,21 @@ function pmView(){
  +'<li>The owner sees totals and pay bands, never an individual\u2019s payslip.</li>'
  +'</ul></section>'
  +'<section class="card pmcard"><h3>For myself</h3><p class="note pmk">Every position, the owner included, keeps its own record: check-in, leave, letters and IT tickets. The pay column is what it can open for itself.</p>'
- +pmTable(PM_SELF,selfRows)
+ +pmTable(PM_SELF,pmRowsWithSep(selfRows,PM_SELF.length+1))
  +'<p class="note" style="margin:12px 2px 0">A payslip is the month\u2019s own figures. A band is the position\u2019s range with an example month. HR, Admin and the Owner see every band; nobody sees another person\u2019s payslip.</p></section>'
  +'<section class="card pmcard"><h3>For other people</h3><p class="note pmk">What each position sees of everyone else. Swipe the table sideways for the last areas.</p>'
  +pmKey([['all','All'],['team','Team'],['own','Own area'],['bands','Bands'],['none','None']])
- +pmTable(PM_OTHERS,otherRows)
+ +pmTable(PM_OTHERS,pmRowsWithSep(otherRows,PM_OTHERS.length+1))
  +'<p class="note" style="margin:12px 2px 0">These are the rules the demo enforces inside the app. A real deployment enforces the same rules on the server. Admin can also switch into any position from the badge at the top, which is how a visitor looks around.</p></section>';
 }
 
 /* ---- start over ----
    Puts the demo back to what a first visitor gets: no requests, tickets or
-   letters, the nine shipped positions, no saved rate, no denied attempts, and
+   letters, the twelve shipped positions, no saved rate, no denied attempts, and
    the first-run tour again. Only this device's copy is cleared. */
 const RESET_KEYS=[KEY,DKEY,POSKEY,FX_KEY,SETKEY,'ess-tour-v1'];
 function resetAsk(){
- openM('<div class="sheet"><b>Start over?</b><p class="note">The demo goes back to how it opens: the same starting requests, tickets and letters, the nine shipped positions, and the first-run tour again. It is all stored on this device, so this clears it here.</p><button class="btn" style="margin-top:16px" onclick="resetGo()">Start over</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>');
+ openM('<div class="sheet"><b>Start over?</b><p class="note">The demo goes back to how it opens: the same starting requests, tickets and letters, the twelve shipped positions, and the first-run tour again. It is all stored on this device, so this clears it here.</p><button class="btn" style="margin-top:16px" onclick="resetGo()">Start over</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Cancel</button></div>');
 }
 function resetGo(){
  try{RESET_KEYS.forEach(function(k){localStorage.removeItem(k)});Object.keys(localStorage).forEach(function(k){if(k.indexOf('ess-fx')===0)localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
