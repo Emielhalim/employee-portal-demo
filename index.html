@@ -893,7 +893,27 @@ const AR_RULES=[
 [/^(.+), (\d+) days$/, function(m){return tr(m[1])+'، '+m[2]+' أيام'}],
 [/^(.+) · (\d+) حاضر · المؤشر (\d+)% · التسرب ([\d.]+)%$/, function(m){return m[1]+' · '+m[2]+' حاضر · المؤشر '+m[3]+'% · التسرب '+m[4]+'%'}],
 [/^STEP (\d+) OF (\d+)$/i, function(m){return 'الخطوة '+m[1]+' من '+m[2]}],
-[/^Step (\d+) of (\d+)$/i, function(m){return 'الخطوة '+m[1]+' من '+m[2]}]
+[/^Step (\d+) of (\d+)$/i, function(m){return 'الخطوة '+m[1]+' من '+m[2]}],
+[/^(\d+)% KPI$/, function(m){return 'مؤشر أداء '+m[1]+'%'}],
+[/^(EGP|SAR|AED) ([\d,]+)K of ([\d,]+)K$/, function(m){return m[2]+' ألف من '+m[3]+' ألف '+({EGP:'جنيه',SAR:'ريال',AED:'درهم'})[m[1]]}],
+[/^(EGP|SAR|AED) ([\d,]+) of ([\d,]+)$/, function(m){return m[2]+' من '+m[3]+' '+({EGP:'جنيه',SAR:'ريال',AED:'درهم'})[m[1]]}],
+[/^(EGP|SAR|AED) ([\d,]+) · (.+)$/, function(m){return m[2]+' '+({EGP:'جنيه',SAR:'ريال',AED:'درهم'})[m[1]]+' · '+tr(m[3])}],
+[/^weight (\d+)%$/, function(m){return 'الوزن '+m[1]+'%'}],
+[/^now ([\d.]+)%$/, function(m){return 'الآن '+m[1]+'%'}],
+[/^Target (.+)$/, function(m){return 'المستهدف '+tr(m[1])}],
+[/^Due (.+), in (.+)\. (.+)$/, function(m){return 'الاستحقاق '+tr(m[1])+'، بعد '+tr(m[2])+' · '+tr(m[3])}],
+[/^Below ([\d,]+) EGP$/, function(m){return 'أقل من '+m[1]+' جنيه'}],
+[/^([\d,]+) – ([\d,]+) EGP$/, function(m){return m[1]+' – '+m[2]+' جنيه'}],
+[/^([\d,]+)\+ EGP$/, function(m){return m[1]+'+ جنيه'}],
+[/^EGP ([\d,]+) – ([\d,]+)$/, function(m){return m[1]+' – '+m[2]+' جنيه'}],
+[/^EGP ([\d,]+)$/, function(m){return m[1]+' جنيه'}],
+[/^now ([\d.]+)%$/, function(m){return 'الآن '+m[1]+'%'}],
+[/^now ([\d.]+)% or less$/, function(m){return m[1]+'% أو أقل'}],
+[/^1 (USD|EUR|GBP) = ([\d.]+) (EGP|SAR|AED)$/, function(m){return '1 '+({USD:'دولار',EUR:'يورو',GBP:'جنيه إسترليني'})[m[1]]+' = '+m[2]+' '+({EGP:'جنيه',SAR:'ريال',AED:'درهم'})[m[3]]}],
+[/^(.+) to (.+) a month\.$/, function(m){return tr(m[1])+' إلى '+tr(m[2])+' شهريًا.'}],
+[/^1 (USD|EUR|GBP) = ([\d.]+) (EGP|SAR|AED) ·?$/, function(m){return '1 '+({USD:'دولار',EUR:'يورو',GBP:'جنيه إسترليني'})[m[1]]+' = '+m[2]+' '+({EGP:'جنيه',SAR:'ريال',AED:'درهم'})[m[3]]}],
+[/^in (\d+)h (\d+)m$/, function(m){return 'بعد '+m[1]+' س '+m[2]+' د'}],
+[/^· published today, (.+)$/, function(m){return '· نُشر اليوم، '+tr(m[1])}]
 ];
 Object.assign(AR,{
 "United Arab Emirates":"الإمارات العربية المتحدة","Saudi Arabia":"السعودية",
@@ -939,7 +959,13 @@ Object.assign(AR,{
 });
 Object.assign(AR,{"Customer Service Agent":"موظف خدمة عملاء","Customer Service":"خدمة العملاء","reports to":"يتبع","To whom it may concern":"إلى من يهمه الأمر","HR Manager":"مدير الموارد البشرية","IT Manager":"مدير الدعم الفني","Dina’s team":"فريق دينا","Karim’s team":"فريق كريم","Operations":"العمليات","Total KPI":"إجمالي المؤشر","views":"مشاهدة","English":"English","Close":"إغلاق","Next":"التالي","Done":"تم","Date":"التاريخ","Notes (optional)":"ملاحظات (اختياري)","Add a comment":"أضف تعليقًا","Send":"إرسال","Post":"نشر","Cancel":"إلغاء","Remove":"حذف","Refresh":"تحديث","Preview":"معاينة","Start":"ابدأ","Skip":"تخطي","Submit request":"إرسال الطلب","Submit ticket":"إرسال التذكرة","Report an IT issue":"الإبلاغ عن مشكلة تقنية","Request HR Letter":"طلب خطاب من الموارد البشرية","Request a comm.":"طلب تعميم","Quick tools":"أدوات سريعة","Other services":"خدمات أخرى","Show the tour again":"إعادة الجولة التعريفية","Start over":"البدء من جديد","Reset to the nine shipped positions":"العودة إلى الوظائف التسع الأصلية"});
 Object.assign(AR,{"Collections":"التحصيل","Business overview":"نظرة عامة على الأعمال","Tamer Nabil’s team":"فريق تامر نبيل","Ahmed":"أحمد","Hesham":"هشام","Mariam":"مريم","Nadia":"نادية","Tarek":"طارق","Youmna":"يمنى","Salma":"سلمى","Hossam":"حسام","Waleed":"وليد","Dina":"دينا","Karim":"كريم","Mona":"منى","Sara":"سارة","Omar":"عمر","Nour":"نور","Hana":"هناء","Youssef":"يوسف","Jan":"يناير","Feb":"فبراير","Mar":"مارس","Apr":"أبريل","May":"مايو","Jun":"يونيو","Jul":"يوليو","Aug":"أغسطس","Sep":"سبتمبر","Oct":"أكتوبر","Nov":"نوفمبر","Dec":"ديسمبر"});
-Object.assign(AR,{"Step":"الخطوة","of":"من"});
+Object.assign(AR,{"Step":"الخطوة","of":"من","of 100":"من 100","My month":"شهري",
+"Kept on the device, so the figures still work offline.":"محفوظ على الجهاز، فالأرقام تعمل دون اتصال.",
+"The rate feed could not be reached, so the last saved figure is showing.":"لم يتم الوصول إلى تغذية الأسعار، لذا يظهر آخر رقم محفوظ.",
+"The rate feed could not be reached and nothing is saved yet, so a reference figure is showing.":"لم يتم الوصول إلى تغذية الأسعار ولا يوجد رقم محفوظ، لذا يظهر رقم مرجعي.",
+"Both figures are from the same feed.":"الرقمان من التغذية نفسها.",
+"The earlier figure is from a free daily history feed.":"الرقم السابق من تغذية تاريخية يومية مجانية.",
+"rates by":"الأسعار من","a month":"شهريًا","to":"إلى","of":"من"});
 const AR_RULES3=[
 [/^Approvals \((\d+)\)$/, function(m){return 'الموافقات ('+m[1]+')'}],
 [/^Requests \((\d+)\)$/, function(m){return 'الطلبات ('+m[1]+')'}],
@@ -966,8 +992,8 @@ const AR_RULES3=[
 [/^Pace (\d+)% of plan · Attrition ([\d.]+)%$/, function(m){return 'المعدل '+m[1]+'% من الخطة · التسرب '+m[2]+'%'}],
 [/^Pace (\d+)% of plan$/, function(m){return 'المعدل '+m[1]+'% من الخطة'}],
 [/^(\d+)\/(\d+) present · avg KPI (\d+)% · EGP ([\d,]+)K of ([\d,]+)K$/, function(m){return m[1]+'/'+m[2]+' حاضر · متوسط المؤشر '+m[3]+'% · '+m[4]+' ألف من '+m[5]+' ألف جنيه'}],
-[/^Ops manager (.+) · (\d+)\/(\d+) present · KPI (\d+)% · attrition ([\d.]+)%$/, function(m){return 'مدير العمليات '+m[1]+' · '+m[2]+'/'+m[3]+' حاضر · المؤشر '+m[4]+'% · التسرب '+m[5]+'%'}],
-[/^(.+) · (\d+) agents · contact ([\d.]+)% \(target (\d+)%\) · promise to pay (\d+)% \(target (\d+)%\) · review in (\d+) days$/, function(m){return m[1]+' · '+m[2]+' موظفًا · التواصل '+m[3]+'% (المستهدف '+m[4]+'%) · الوعد بالسداد '+m[5]+'% (المستهدف '+m[6]+'%) · المراجعة بعد '+m[7]+' يوم'}],
+[/^Ops manager (.+) · (\d+)\/(\d+) present · KPI (\d+)% · attrition ([\d.]+)%$/, function(m){return 'مدير العمليات '+tr(m[1])+' · '+m[2]+'/'+m[3]+' حاضر · المؤشر '+m[4]+'% · التسرب '+m[5]+'%'}],
+[/^(.+) · (\d+) agents · contact ([\d.]+)% \(target (\d+)%\) · promise to pay (\d+)% \(target (\d+)%\) · review in (\d+) days$/, function(m){return tr(m[1])+' · '+m[2]+' موظفًا · التواصل '+m[3]+'% (المستهدف '+m[4]+'%) · الوعد بالسداد '+m[5]+'% (المستهدف '+m[6]+'%) · المراجعة بعد '+m[7]+' يوم'}],
 [/^published today, (.+)$/, function(m){return 'نُشر اليوم، '+m[1]}],
 [/^(\d+) views$/, function(m){return m[1]+' مشاهدة'}],
 [/^(.+) over the band below$/, function(m){return m[1]+' فوق الشريحة الأدنى'}],
@@ -1007,7 +1033,7 @@ function localize(root){
    var t2=raw.replace(/(\d{1,2}:\d{2})\s*AM/g,'$1 ص').replace(/(\d{1,2}:\d{2})\s*PM/g,'$1 م');
    if(t2!==raw){node.nodeValue=t2;return}
   }
-  if(v!=null)node.nodeValue=raw.replace(key,v);
+  if(v!=null){var out=raw.replace(key,v);if(LANG()==='ar')out=out.replace(/(\d{1,2}:\d{2})\s*AM/g,'$1 ص').replace(/(\d{1,2}:\d{2})\s*PM/g,'$1 م');node.nodeValue=out}
  });
  var els=root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label],option'):[];
  Array.prototype.forEach.call(els,function(el){
@@ -1126,7 +1152,7 @@ const info=S.inT?'Checked in '+fmt(S.inT)+(S.outT?' \u00b7 out '+fmt(S.outT):'')
 const posts=POSTS.slice().sort(byMode('latest')).slice(0,4);
 return `<section class="card today"><div><div class="clock" id="clk"></div><div class="date">${now.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})}</div><div class="punchinfo">${info}</div></div>${pill}</section>
 <section class="card"><div class="scroller">${tile("go('att')",'att','Attendance','c1')}${tile("go('leave')",'leave','Leave','c2')}${tile("go('letters')",'letters','HR letters','c3')}${tile("go('it')",'tk','IT help','c4')}${tile("go('pay')",'pay','Pay','c1')}${tile("go('hub')",'hub','Hub','c2')}</div></section>
-<section class="status"><div class="sh"><span class="dot"></span><b>My month</b><button class="circ" onclick="go('pay')">\u203a</button></div><div class="two"><div><b class="n">${left} days left</b><small>of ${TOTAL.annual} annual leave${pa?' \u00b7 '+pa+' pending':''}</small><div class="bar dk"><i style="width:${left/TOTAL.annual*100}%"></i></div></div><div><b class="n r">${c.t.toFixed(0)}% KPI</b><small>of 100</small><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="upd">\u21bb Updated just now</div><button class="bill" onclick="go('pay')"><b>${n0(c.com)} <small>${CUR}</small></b><span>Commission</span><i>\u203a</i></button></section>
+<section class="status"><div class="sh"><span class="dot"></span><b>My month</b><button class="circ" onclick="go('pay')">\u203a</button></div><div class="two"><div><b class="n">${left}${LANG()==='ar'?' يوم متبقٍ':' days left'}</b><small>${LANG()==='ar'?'من':'of'} ${TOTAL.annual} ${LANG()==='ar'?'يوم إجازة سنوية':'annual leave'}${pa?' \u00b7 '+pa+' pending':''}</small><div class="bar dk"><i style="width:${left/TOTAL.annual*100}%"></i></div></div><div><b class="n r">${c.t.toFixed(0)}% ${LANG()==='ar'?'مؤشر أداء':'KPI'}</b><small>${LANG()==='ar'?'من 100':'of 100'}</small><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="upd">\u21bb Updated just now</div><button class="bill" onclick="go('pay')"><b>${n0(c.com)} <small>${CUR}</small></b><span>Commission</span><i>\u203a</i></button></section>
 ${annHome()}${recCard()}<h2>What\u2019s new</h2><div class="car" onscroll="dots(this)">${posts.map((p,i)=>`<div class="ban b${i%3}"><small>${p.c[0]}</small><b>${p.t}</b><span>${fd(plus(p.d))}</span></div>`).join('')}</div><div class="dots">${posts.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
 <section class="card"><div class="ch"><h3>Quick tools</h3><button class="lnk" onclick="go('svc')">Explore All</button></div><div class="grid">${TOOLS.map((t,i)=>tile(`openTool(${i})`,t.go?'letters':t.it?'tk':'hub',t.n,['c1','c2','c3','c4'][i%4])).join('')}</div></section>`}
 function attendance(){const rows=month();return `<h2>Attendance · ${now.toLocaleDateString(L,{month:'long',year:'numeric'})}</h2><div class="list">${rows.map(r=>`<div class="item"><div class="t">${r.dt.toLocaleDateString(L,{weekday:'long',day:'numeric'})}<small>${r.i?fmt(r.i)+' – '+(r.o?fmt(r.o):'--:--'):''}</small></div>${chip(r.s)}</div>`).join('')}</div>`}
@@ -1419,7 +1445,8 @@ const seg=()=>{const T=[['kpi','KPIs'],['comm','Commission'],['sal','Salary'],['
 function calc(){const K=kpi(),t=K.tot,base=commOf(LV.coll),com=K.gate?base*.95:base,nb=COMM.find(b=>b[0]>LV.coll),kv=PAY.basic*.4*t/100,gross=PAY.basic+PAY.car+PAY.cola+PAY.ot+com+kv,mf=gross*.0005,tax=(gross-PAY.si)*.118,net=gross-PAY.si-tax-PAY.mobile-mf;return {K,t,base,com,nb,kv,gross,mf,tax,net}}
 const snap=()=>{const k=calc();return `<h2>Month to date</h2><div class="row"><div class="stat"><span>Total KPI</span><br><b>${k.t.toFixed(0)}%</b></div><div class="stat"><span>Commission</span><br><b>${money(k.com)}</b></div></div><button class="btn ghost" style="margin-top:12px" onclick="go('pay')">View pay details</button>`};
 function scheme(cur){const T=[[0,0],...COMM];return `<h2>Commission scheme</h2><div class="list">${T.map((b,i)=>{const lab=i===0?'Below '+n0(T[1][0]):i===T.length-1?n0(b[0])+'+':n0(b[0])+' – '+n0(T[i+1][0]-1),st=i?b[1]-T[i-1][1]:0;return `<div class="item"${i===cur?' style="background:color-mix(in srgb,var(--brand) 10%,transparent)"':''}><div class="t">${lab} ${CUR}${i===cur?' <span class="chip c-ok">You are here</span>':''}</div><div style="text-align:end"><b>${money(b[1])}</b><br><small style="color:var(--mute)">${i?'+'+n0(st)+' over the band below':'Entry band'}</small></div></div>`}).join('')}</div><p class="note">Commission is set by the bucket your total monthly collection falls in. Lateness over 10 minutes in the month cuts it by 5%.</p>`+fxStamp()}
-function payKpi(c){const K=c.K,ap=absPct();return `<div class="row"><div class="stat"><b>${c.t.toFixed(0)}%</b><br><span>Total KPI · updated ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})}</span><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="list" style="margin-top:12px">${mr('Collection',CUR+' '+n0(LV.coll)+' · weight 45%',K.p.coll+' / 45',K.p.coll/45*100)}${mr('Quality','Target 94% · now '+LV.q.toFixed(1)+'% · weight 10%',K.p.q+' / 10',K.p.q*10)}${mr('Positive connect','Target 16% · now '+LV.pos.toFixed(1)+'% · weight 10%',K.p.pos+' / 10',K.p.pos*10)}${mr('Absenteeism','Target 5% or less · now '+ap.toFixed(1)+'% · weight 25%',K.p.abs+' / 25',K.p.abs*4)}${mr('Conformance','Target 99.75% · now '+LV.conf.toFixed(2)+'% · weight 10%',K.p.conf+' / 10',K.p.conf*10)}${K.gate?rr('Gatekeeper: tardiness ('+K.lm+' min late)','-5'):''}</div><h2>Scoring rules</h2><div class="list">${rr('Collection 15K–21K','15 pts')}${rr('Collection 21.1K–27K','25 pts')}${rr('Collection 27.1K–33K','35 pts')}${rr('Collection 33.1K–38.9K','40 pts')}${rr('Collection 39K','45 pts, +1 per extra 1K')}${rr('Tardiness over 10 min a month','-5 pts, -5% commission')}${rr('Under 90 accounts a day','-10%')}${rr('Valid dispute case','-10% of full score')}</div><p class="note">The last two are listed for reference. The app does not apply them yet.</p>`}
+function kpiLine(target,now,weight){return LANG()==='ar'?('المستهدف '+target+' · الآن '+now+' · الوزن '+weight):('Target '+target+' · now '+now+' · weight '+weight)}
+function payKpi(c){const K=c.K,ap=absPct();return `<div class="row"><div class="stat"><b>${c.t.toFixed(0)}%</b><br><span>Total KPI · updated ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})}</span><div class="bar"><i style="width:${Math.min(100,c.t)}%"></i></div></div></div><div class="list" style="margin-top:12px">${mr('Collection',CUR+' '+n0(LV.coll)+' · weight 45%',K.p.coll+' / 45',K.p.coll/45*100)}${mr('Quality',kpiLine('94%',LV.q.toFixed(1)+'%','10%'),K.p.q+' / 10',K.p.q*10)}${mr('Positive connect',kpiLine('16%',LV.pos.toFixed(1)+'%','10%'),K.p.pos+' / 10',K.p.pos*10)}${mr('Absenteeism',kpiLine('5% أو أقل',ap.toFixed(1)+'%','25%'),K.p.abs+' / 25',K.p.abs*4)}${mr('Conformance',kpiLine('99.75%',LV.conf.toFixed(2)+'%','10%'),K.p.conf+' / 10',K.p.conf*10)}${K.gate?rr('Gatekeeper: tardiness ('+K.lm+' min late)','-5'):''}</div><h2>Scoring rules</h2><div class="list">${rr('Collection 15K–21K','15 pts')}${rr('Collection 21.1K–27K','25 pts')}${rr('Collection 27.1K–33K','35 pts')}${rr('Collection 33.1K–38.9K','40 pts')}${rr('Collection 39K','45 pts, +1 per extra 1K')}${rr('Tardiness over 10 min a month','-5 pts, -5% commission')}${rr('Under 90 accounts a day','-10%')}${rr('Valid dispute case','-10% of full score')}</div><p class="note">The last two are listed for reference. The app does not apply them yet.</p>`}
 function payComm(c){const T=[[0,0],...COMM],cur=T.filter(b=>LV.coll>=b[0]).length-1,nb=c.nb;return `<div class="row"><div class="stat"><span>Your commission</span><br><b>${money(c.com)}</b><br>${fxAlt(c.com)}</div><div class="stat"><span>Collection</span><br><b>${n0(LV.coll)}</b><br><span>${CUR} collected</span></div></div><p class="note">${nb?CUR+' '+n0(nb[0]-LV.coll)+' more to reach '+CUR+' '+n0(nb[1]):'Top band reached'}${c.K.gate?' · 5% tardiness deduction applied':''}</p>`+scheme(cur)+fxStamp()}
 function paySal(c){return `<h2>${now.toLocaleDateString(L,{month:'long',year:'numeric'})} · estimate</h2><div class="row"><div class="stat"><span>Total payment</span><br><b>${money(c.gross)}</b><br>${fxAlt(c.gross)}</div><div class="stat"><span>Net pay</span><br><b style="color:var(--brand)">${money(c.net)}</b><br>${fxAlt(c.net)}</div></div><div class="list" style="margin-top:12px">${rr('Basic salary',amt2(PAY.basic))}${rr('Car allowance',amt2(PAY.car))}${rr('COLA',amt2(PAY.cola))}${rr('Overtime',amt2(PAY.ot))}${rr('Commission',amt2(c.com))}${rr('KPI variable',amt2(c.kv))}${rr('Total payment',amt2(c.gross),1)}${rr('Social insurance (employee)','-'+amt2(PAY.si))}${rr('Income tax (estimate)','-'+amt2(c.tax))}${rr('Mobile phone deduction','-'+amt2(PAY.mobile))}${rr('Staff welfare fund','-'+amt2(c.mf))}${rr('Net pay',amt2(c.net),1)}</div><p class="note">Based on results so far this month. Final amounts come from payroll after month end.</p>`+fxStamp()}
 function pay(){const c=calc();return fxBox()+seg()+({kpi:payKpi,comm:payComm,sal:paySal,scheme:ssBody}[S.sub||'kpi'])(c)}
@@ -1639,7 +1666,7 @@ function amReq(){return inboxView('am')}
 Object.assign(ICON,{mo:ICON.perf,mc:ICON.tl,mr:ICON.ap,ss:ICON.letters});
 function tlPerf(){const t=TEAM.slice().sort((a,b)=>b.kpi-a.kpi),avg=Math.round(t.reduce((a,x)=>a+x.kpi,0)/t.length);
 return `<h2>KPI score · this month</h2><div class="row"><div class="stat"><b>${avg}%</b><br><span>Team average</span></div><div class="stat"><b>${t.filter(a=>a.kpi<85).length}</b><br><span>Below 85%, need coaching</span></div></div><div class="list" style="margin-top:14px">${t.map(a=>`<div class="item"><div class="t">${a.n}<div class="bar"><i style="width:${a.kpi}%;${a.kpi<85?'background:var(--warn)':''}"></i></div></div><b>${a.kpi}%</b></div>`).join('')}</div>`}
-function tick(){const e=document.getElementById('clk');if(e)e.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}
+function tick(){const e=document.getElementById('clk');if(!e)return;const ar=LANG()==='ar';e.textContent=new Date().toLocaleTimeString(ar?'ar-EG-u-nu-latn':'en-US',{hour:ar?'2-digit':'numeric',minute:'2-digit',second:'2-digit',hour12:!ar})}
 setInterval(tick,1000);
 function gp(){const h=now.getHours();return [h<12?'Good morning':h<18?'Good afternoon':'Good evening',ME.name&&!ME.admin?ME.name.split(' ')[0]:({emp:emp.name.split(' ')[0],tl:'Mariam',hr:'Nadia',it:'Tarek',om:'Hossam',sm:'Hesham',am:'Youmna',ad:'Admin',ow:'Owner'})[S.role]||curPos().name]}
 function greet(){const g=gp();document.getElementById('hi').textContent='Hi '+g[1];document.getElementById('hs').textContent=S.role==='emp'?'ID '+emp.id:curPos().name}
