@@ -891,7 +891,9 @@ const AR_RULES=[
 [/^Target (.+) · now ([\d.]+)% · الوزن (\d+)%$/, function(m){return 'المستهدف '+m[1]+' · الآن '+m[2]+'% · الوزن '+m[3]+'%'}],
 [/^(.+)'s team$/, function(m){return 'فريق '+tr(m[1])}],
 [/^(.+), (\d+) days$/, function(m){return tr(m[1])+'، '+m[2]+' أيام'}],
-[/^(.+) · (\d+) حاضر · المؤشر (\d+)% · التسرب ([\d.]+)%$/, function(m){return m[1]+' · '+m[2]+' حاضر · المؤشر '+m[3]+'% · التسرب '+m[4]+'%'}]
+[/^(.+) · (\d+) حاضر · المؤشر (\d+)% · التسرب ([\d.]+)%$/, function(m){return m[1]+' · '+m[2]+' حاضر · المؤشر '+m[3]+'% · التسرب '+m[4]+'%'}],
+[/^STEP (\d+) OF (\d+)$/i, function(m){return 'الخطوة '+m[1]+' من '+m[2]}],
+[/^Step (\d+) of (\d+)$/i, function(m){return 'الخطوة '+m[1]+' من '+m[2]}]
 ];
 Object.assign(AR,{
 "United Arab Emirates":"الإمارات العربية المتحدة","Saudi Arabia":"السعودية",
@@ -937,6 +939,7 @@ Object.assign(AR,{
 });
 Object.assign(AR,{"Customer Service Agent":"موظف خدمة عملاء","Customer Service":"خدمة العملاء","reports to":"يتبع","To whom it may concern":"إلى من يهمه الأمر","HR Manager":"مدير الموارد البشرية","IT Manager":"مدير الدعم الفني","Dina’s team":"فريق دينا","Karim’s team":"فريق كريم","Operations":"العمليات","Total KPI":"إجمالي المؤشر","views":"مشاهدة","English":"English","Close":"إغلاق","Next":"التالي","Done":"تم","Date":"التاريخ","Notes (optional)":"ملاحظات (اختياري)","Add a comment":"أضف تعليقًا","Send":"إرسال","Post":"نشر","Cancel":"إلغاء","Remove":"حذف","Refresh":"تحديث","Preview":"معاينة","Start":"ابدأ","Skip":"تخطي","Submit request":"إرسال الطلب","Submit ticket":"إرسال التذكرة","Report an IT issue":"الإبلاغ عن مشكلة تقنية","Request HR Letter":"طلب خطاب من الموارد البشرية","Request a comm.":"طلب تعميم","Quick tools":"أدوات سريعة","Other services":"خدمات أخرى","Show the tour again":"إعادة الجولة التعريفية","Start over":"البدء من جديد","Reset to the nine shipped positions":"العودة إلى الوظائف التسع الأصلية"});
 Object.assign(AR,{"Collections":"التحصيل","Business overview":"نظرة عامة على الأعمال","Tamer Nabil’s team":"فريق تامر نبيل","Ahmed":"أحمد","Hesham":"هشام","Mariam":"مريم","Nadia":"نادية","Tarek":"طارق","Youmna":"يمنى","Salma":"سلمى","Hossam":"حسام","Waleed":"وليد","Dina":"دينا","Karim":"كريم","Mona":"منى","Sara":"سارة","Omar":"عمر","Nour":"نور","Hana":"هناء","Youssef":"يوسف","Jan":"يناير","Feb":"فبراير","Mar":"مارس","Apr":"أبريل","May":"مايو","Jun":"يونيو","Jul":"يوليو","Aug":"أغسطس","Sep":"سبتمبر","Oct":"أكتوبر","Nov":"نوفمبر","Dec":"ديسمبر"});
+Object.assign(AR,{"Step":"الخطوة","of":"من"});
 const AR_RULES3=[
 [/^Approvals \((\d+)\)$/, function(m){return 'الموافقات ('+m[1]+')'}],
 [/^Requests \((\d+)\)$/, function(m){return 'الطلبات ('+m[1]+')'}],
